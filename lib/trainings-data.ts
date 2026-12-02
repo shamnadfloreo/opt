@@ -1,0 +1,512 @@
+export const FLOREO_LOGO_DATA_URI =
+  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2aWV3Qm94PSIwIDAgNDI5LjgyIDExNC4wNSI+PGRlZnM+PHN0eWxlPiAgICAgIC5zdDAgeyAgICAgICAgZmlsbDogIzQ2YmM5NjsgICAgICB9ICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMy42MiwyOC43MnY0LjUxSDB2MTYuMzVoMTMuNjJ2NjIuMTRoMjAuMTJ2LTYyLjE0aDEzLjZ2LTE2LjM1aC0xMy42di00LjQ1YzAtMy4xNCwzLjA0LTEwLjM4LDEwLjA2LTEwLjM4aDIxLjU5djkzLjMyaDIwLjEyVjBoLTQwLjk4QzE3LjE5LDAsMTMuNjIsMjAuNDQsMTMuNjIsMjguNzJaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMTE1LjI0IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDUiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjc5LDMwLjAyaC0yLjA2Yy0yMC44NywwLTQwLjE4LDEzLjY1LTQwLjE4LDQxLjkxdi4yMWMwLDI4LjI1LDE5LjMsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zMS00MS45MS00MC4xOC00MS45MVpNMTYyLjIsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUtLjAyLjc2LS4wMy0xMi4zLS4zMy0xOS40NC04LjY4LTE5LjQ0LTI1LjYydi0uMTNjMC0xNi45NCw3LjE0LTI1LjI5LDE5LjQ0LTI1LjYyLS4yNSwwLS41LS4wMy0uNzYtLjAzaDEuNTJjLS4yNiwwLS41LjAyLS43Ni4wMywxMi4zLjMzLDE5LjQ0LDguNjgsMTkuNDQsMjUuNjJ2LjEzWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zODkuNjQsMzAuMDJoLTIuMDZjLTIwLjg3LDAtNDAuMTgsMTMuNjUtNDAuMTgsNDEuOTF2LjIxYzAsMjguMjUsMTkuMzEsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zLTQxLjkxLTQwLjE4LTQxLjkxWk00MDguMDUsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUxLS4wMi43Ni0uMDMtMTIuMy0uMzMtMTkuNDQtOC42OC0xOS40NC0yNS42MnYtLjEzYzAtMTYuOTQsNy4xNC0yNS4yOSwxOS40NC0yNS42Mi0uMjUsMC0uNS0uMDMtLjc2LS4wM2gxLjUyYy0uMjYsMC0uNTEuMDItLjc2LjAzLDEyLjMuMzMsMTkuNDQsOC42OCwxOS40NCwyNS42MnYuMTNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTIzOC4wNCwzMC4wMmMtOC42MywwLTEzLjk3LDQuOTMtMTcuOCwxMS4zMnYtOC4xMmgtMjAuMTJ2NzguNDloMjAuMTJ2LTQ3Ljg1YzAtMTEuNDEsOC41OS0xNy41NywxOC44My0xNy44NSw0LjU4LjEyLDguNDMsMS4zNiwxMS40OCwzLjczdi0xOC40OWMtMy4zOC0uOC02Ljg4LTEuMjMtMTAuNDQtMS4yM2gtMi4wNloiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjk3LjQ2LDMwLjAyaC0xLjk5Yy0yMC4xNywwLTM4LjgzLDEzLjY1LTM4LjgzLDQxLjkxdi4yMWMwLDI4LjI1LDE4LjY2LDQxLjkxLDM4LjgzLDQxLjkxaDMuNDJjMTQuODQsMCwyOC45LTYuOTEsMzUuNzctMjEuMDZsLTE3LjQ5LTYuMzFjLTMuNSw2Ljk3LTkuOTcsMTAuNDktMTguODMsMTAuN2gtMS40M2MtMTEuNDItLjMtMTguNTgtNi44OC0yMC4wOC0yMC4xNGw1OS4yNC4wM2MuMTQtMS42NS4yMi0zLjM2LjIxLTUuMTN2LS4yMWMwLTI4LjI1LTE4LjY2LTQxLjkxLTM4LjgzLTQxLjkxWk0zMTYuMzEsNjIuMjVoLTM4LjgzYzIuMzgtMTAuNjQsOS4xOS0xNS45NywxOS40My0xNi4yNCwxMC4yNC4yNywxNy4wNyw1LjU4LDE5LjQ1LDE2LjI0aC0uMDRaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMzYxLjA5IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDQiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48L3N2Zz4=';
+
+export const FLOREO_CONTACT = {
+  email: 'trainings@floreo.in',
+  phone: '+91 73564 71121',
+  address:
+    'Floreo – #2508, Tower 2, Hilite Business Park, Palazhi, Kozhikode, Kerala 673014, India',
+};
+
+export const IMAGES = {
+  optHeroTrainer: '/images/services/people_learning.png',
+  optAboutTherapy: '/images/services/185.jpg.jpeg',
+  trainerMonicaPurdy: '/images/training-certification.jpeg',
+  videoThumbFeatured: '/images/services/women_in_studio.png',
+  galleryWorkshop1: '/images/courses/p1.jpg.jpeg',
+  galleryWorkshop2: '/images/courses/p2.jpg.jpeg',
+  optGalleryVenue: '/images/services/working_on_desk.png',
+  optGalleryGroup: '/images/services/190.png',
+  galleryWorkshop3: '/images/courses/p3.jpg.jpeg',
+  portrait1: '/images/home/avatar-1.png',
+  portrait2: '/images/home/avatar-2.png',
+  portrait3: '/images/services/195.png',
+  pecsHeroCommunication: '/images/services/people_learning.png',
+  pecsAboutCards: '/images/courses/p4.jpg.jpeg',
+  trainerLouiseMaggs: '/images/Hafswa-Aslam.jpeg',
+  trainerJuliaHoffman: '/images/Shamjida.png',
+  pecsVideoDemo: '/images/services/190.png',
+} as const;
+
+export interface VideoItem {
+  id: string;
+  title: string;
+  shortTitle: string;
+  duration: string;
+  caption: string;
+  thumbnail: string;
+  alt: string;
+}
+
+export interface GalleryItem {
+  src: string;
+  title: string;
+  subtitle: string;
+  caption: string;
+  alt: string;
+  wide?: boolean;
+}
+
+export const OPT_COHORTS = [
+  {
+    id: 'opt-level-1',
+    badge: 'OPT Level 1',
+    statusNote: 'Seats: Announced on release',
+    title: 'OPT Level 1: Assessment & Programme Plan',
+    trainerName: 'Monica Purdy · TalkTools®',
+    trainerRole: 'Faculty Trainer',
+    trainerImage: IMAGES.trainerMonicaPurdy,
+    date: 'Date to be announced',
+    venue: 'Location to be announced',
+    mode: 'Duration TBA · Live Online / Hybrid',
+    fee: 'Fee announced upon release',
+    description:
+      'Foundational clinical workshop introducing oral placement assessment, tactile-proprioceptive hierarchy, and structured programme planning for speech and feeding goals.',
+    interestValue: 'OPT Level 1',
+  },
+  {
+    id: 'opt-progression',
+    badge: 'Subsequent OPT Level',
+    statusNote: 'Cohort details pending',
+    title: 'OPT Clinical Progression Workshop',
+    trainerName: 'Monica Purdy · TalkTools®',
+    trainerRole: 'Faculty Trainer',
+    trainerImage: IMAGES.trainerMonicaPurdy,
+    date: 'Date to be announced',
+    venue: 'Location to be announced',
+    mode: 'Duration TBA · Live Online',
+    fee: 'Fee announced upon release',
+    description:
+      'Designed for practitioners continuing along the OPT training pathway, extending clinical application across complex speech and feeding caseloads.',
+    interestValue: 'Other OPT Levels',
+  },
+];
+
+export const OPT_LEVELS = [
+  {
+    stage: 'Stage 1',
+    highlighted: true,
+    title: 'OPT Level 1',
+    description:
+      'Core foundation introducing oral placement assessment, tactile-proprioceptive principles, and structured programme planning.',
+    footer: 'Open for individual registration',
+    icon: 'arrow' as const,
+  },
+  {
+    stage: 'Stage 2',
+    highlighted: false,
+    title: 'Intermediate OPT Levels',
+    description:
+      'Sequential clinical progression modules announced by Floreo Trainings based on cohort demand and faculty scheduling.',
+    footer: 'Syllabus shared per announced cohort',
+    icon: 'arrow' as const,
+  },
+  {
+    stage: 'Stage 3',
+    highlighted: false,
+    title: 'Advanced Clinical Practice',
+    description:
+      'Continued specialisation and case integration for experienced clinicians completing sequential OPT training pathways.',
+    footer: 'Available per published programme',
+    icon: 'check' as const,
+  },
+];
+
+export const OPT_CURRICULUM = [
+  {
+    title: 'Speech clarity support',
+    description:
+      'Understand how jaw, lip, and tongue stability contribute to speech sound production and how tactile cues support articulation goals.',
+    icon: 'speech' as const,
+  },
+  {
+    title: 'Oral-motor movement development',
+    description:
+      'Learn systematic observation of oral-motor strength, grading, and dissociation to inform individualised therapy planning.',
+    icon: 'motor' as const,
+  },
+  {
+    title: 'Feeding-related strategies',
+    description:
+      'Explore structured techniques that support safe, efficient biting, chewing, and swallowing readiness within clinical scope.',
+    icon: 'feeding' as const,
+  },
+  {
+    title: 'Practical clinical application',
+    description:
+      'Sequence tools, document measurable clinical observations, and coach caregivers on consistent home-programme implementation.',
+    icon: 'notes' as const,
+  },
+];
+
+export const OPT_FEATURED_VIDEO: VideoItem = {
+  id: 'opt-featured',
+  title: 'Experience OPT: Featured Faculty Session Overview',
+  shortTitle: 'Inside an International OPT Workshop',
+  duration: '04:20',
+  caption:
+    'Featured trainer session demonstrating how Oral Placement Therapy principles are taught and applied.',
+  thumbnail: IMAGES.videoThumbFeatured,
+  alt: 'Featured OPT training video',
+};
+
+export const OPT_TRAINER_VIDEO: VideoItem = {
+  id: 'opt-trainer-monica',
+  title: 'Monica Purdy: Introduction to Oral Placement Therapy Training',
+  shortTitle: 'Watch Monica Purdy on OPT Clinical Practice',
+  duration: '03:45',
+  caption:
+    'TalkTools Faculty Trainer Monica Purdy introduces the clinical goals and practical structure of OPT training.',
+  thumbnail: IMAGES.videoThumbFeatured,
+  alt: 'Monica Purdy training video thumbnail',
+};
+
+export const OPT_VIDEOS: VideoItem[] = [
+  {
+    id: 'opt-v1',
+    title: 'Trainer Explanations: Oral-Motor Foundations',
+    shortTitle: 'Trainer Explanations',
+    duration: '02:35',
+    caption: 'Faculty explanation of tactile-proprioceptive cues in speech and feeding.',
+    thumbnail: IMAGES.optHeroTrainer,
+    alt: 'Trainer explanations video thumbnail',
+  },
+  {
+    id: 'opt-v2',
+    title: 'Practical Demonstrations: Tool Hierarchy',
+    shortTitle: 'Practical Demonstrations',
+    duration: '03:10',
+    caption: 'Step-by-step demonstration of clinical oral placement assessment techniques.',
+    thumbnail: IMAGES.optAboutTherapy,
+    alt: 'Practical demonstrations video thumbnail',
+  },
+  {
+    id: 'opt-v3',
+    title: 'Previous OPT Workshops: Cohort Recap',
+    shortTitle: 'Previous OPT Workshops',
+    duration: '02:50',
+    caption: 'Highlights from clinicians collaborating during previous Floreo OPT workshops.',
+    thumbnail: IMAGES.galleryWorkshop1,
+    alt: 'Previous OPT workshops video thumbnail',
+  },
+  {
+    id: 'opt-v4',
+    title: 'Training Highlights: Hands-On Practice',
+    shortTitle: 'Training Highlights',
+    duration: '01:55',
+    caption: 'Key clinical moments and participant Q&A from recent training cohorts.',
+    thumbnail: IMAGES.galleryWorkshop2,
+    alt: 'Training highlights video thumbnail',
+  },
+];
+
+export const OPT_GALLERY: GalleryItem[] = [
+  {
+    src: IMAGES.optGalleryVenue,
+    title: 'Training Venue',
+    subtitle: 'Floreo OPT Workshop Series',
+    caption: 'Training Venue · Floreo OPT Workshop Series',
+    alt: 'Training venue hall',
+  },
+  {
+    src: IMAGES.galleryWorkshop1,
+    title: 'Trainer & Participant Session',
+    subtitle: 'Interactive Clinical Seminar',
+    caption: 'Trainer & Participant Session · Clinical Seminar',
+    alt: 'Trainer and participant session',
+  },
+  {
+    src: IMAGES.galleryWorkshop2,
+    title: 'Practical Learning Session',
+    subtitle: 'Hands-On Clinical Practice',
+    caption: 'Practical Learning Session · Tactile Assessment Practice',
+    alt: 'Practical learning session',
+  },
+  {
+    src: IMAGES.optGalleryGroup,
+    title: 'Cohort Group Photograph',
+    subtitle: 'Practitioners & Faculty',
+    caption: 'Group Photograph · Multidisciplinary Cohort',
+    alt: 'Workshop group photograph',
+  },
+  {
+    src: IMAGES.galleryWorkshop3,
+    title: 'Workshop Highlights',
+    subtitle: 'Multidisciplinary Case Collaboration',
+    caption: 'Workshop Highlights · Case Study Collaboration',
+    alt: 'Workshop highlights case study',
+    wide: true,
+  },
+];
+
+export const OPT_TESTIMONIALS = [
+  {
+    id: 'opt-t1',
+    quote:
+      '“The structured approach to oral placement assessment gave our speech therapy team clear, practical next steps for clients with complex motor speech needs.”',
+    role: 'Senior Speech Pathologist',
+    org: 'Early Intervention Clinic · India',
+    avatar: IMAGES.portrait1,
+  },
+  {
+    id: 'opt-t2',
+    quote:
+      '“Learning directly from TalkTools® faculty through Floreo Trainings bridged international clinical standards with our daily feeding and communication sessions.”',
+    role: 'Pediatric OT Lead',
+    org: 'Multidisciplinary Centre · Gulf Region',
+    avatar: IMAGES.portrait2,
+  },
+  {
+    id: 'opt-t3',
+    quote:
+      '“Every demonstration was grounded in clinical reasoning. Our clinicians immediately felt more confident collaborating across speech and feeding goals.”',
+    role: 'Clinical Director',
+    org: 'Child Development Practice · India',
+    avatar: IMAGES.portrait3,
+  },
+];
+
+export const PECS_PHASES = [
+  {
+    phase: 'Phase I',
+    highlighted: true,
+    title: 'How to Communicate',
+    description:
+      'Learners initiate communication by exchanging a single picture for a highly desired item or activity with a communicative partner.',
+    icon: 'touch' as const,
+  },
+  {
+    phase: 'Phase II',
+    highlighted: false,
+    title: 'Distance and Persistence',
+    description:
+      "Learners generalise picture exchange across different environments, adults, and distances, persisting to gain a partner's attention.",
+    icon: 'distance' as const,
+  },
+  {
+    phase: 'Phase III',
+    highlighted: false,
+    title: 'Picture Discrimination',
+    description:
+      'Learners select the specific picture representing what they want from multiple symbols in their communication book.',
+    icon: 'grid' as const,
+  },
+  {
+    phase: 'Phase IV',
+    highlighted: false,
+    title: 'Sentence Structure',
+    description:
+      'Learners construct multi-picture requests on a sentence strip using an "I want" starter paired with attributes and item symbols.',
+    icon: 'strip' as const,
+  },
+  {
+    phase: 'Phase V',
+    highlighted: false,
+    title: 'Answering Questions',
+    description:
+      'Learners respond directly to "What do you want?" using their sentence strip while maintaining spontaneous requesting.',
+    icon: 'question' as const,
+  },
+  {
+    phase: 'Phase VI',
+    highlighted: false,
+    title: 'Commenting',
+    description:
+      'Learners comment on their surroundings in response to questions such as "What do you see?" or "What do you hear?" as well as spontaneously.',
+    icon: 'comment' as const,
+  },
+];
+
+export const PECS_TRAINERS = [
+  {
+    name: 'Louise Maggs',
+    role: 'Clinical Director at Pyramid Educational Consultants',
+    shortRole: 'Clinical Director, Pyramid',
+    image: IMAGES.trainerLouiseMaggs,
+    alt: 'Louise Maggs, Clinical Director at Pyramid Educational Consultants',
+    bio: 'Leads international PECS® and Pyramid Approach to Education training programmes, supporting clinical teams and educators across global cohorts.',
+    videoSubtitle: 'Watch Louise Maggs on PECS® Level 1',
+    video: {
+      id: 'pecs-louise',
+      title: 'Louise Maggs: Delivering Official PECS® Level 1 Training',
+      shortTitle: 'Trainer Introduction Video',
+      duration: '03:25',
+      caption:
+        'Louise Maggs introduces the structure and clinical focus of PECS® Level 1 Foundation Training.',
+      thumbnail: IMAGES.pecsVideoDemo,
+      alt: 'Louise Maggs video thumbnail',
+    },
+  },
+  {
+    name: 'Julia Hoffman',
+    role: "Supervisor and Trainer with Pyramid's faculty",
+    shortRole: 'Supervisor & Trainer, Pyramid',
+    image: IMAGES.trainerJuliaHoffman,
+    alt: "Julia Hoffman, Supervisor and Trainer with Pyramid's faculty",
+    bio: 'Guides practitioners through hands-on PECS® implementation, error-correction procedures, and practical classroom and clinic integration.',
+    videoSubtitle: 'Watch Julia Hoffman on PECS® Practice',
+    video: {
+      id: 'pecs-julia',
+      title: 'Julia Hoffman: Practical PECS® Implementation',
+      shortTitle: 'Trainer Introduction Video',
+      duration: '03:05',
+      caption:
+        'Julia Hoffman shares how Level 1 Foundation Training translates into everyday communication practice.',
+      thumbnail: IMAGES.pecsVideoDemo,
+      alt: 'Julia Hoffman video thumbnail',
+    },
+  },
+];
+
+export const PECS_PATHWAY = [
+  {
+    step: 'Step 1',
+    variant: 'active' as const,
+    title: 'PECS Level 1 Foundation Training',
+    description:
+      'Complete the official foundation workshop and receive a Certificate of Attendance.',
+  },
+  {
+    step: 'Step 2',
+    variant: 'default' as const,
+    title: 'Knowledge Examination',
+    description:
+      'Complete the applicable Level 1 knowledge examination following the workshop.',
+  },
+  {
+    step: 'Step 3',
+    variant: 'default' as const,
+    title: 'Successful Completion',
+    description:
+      'Meet all assessment criteria for the applicable training and examination.',
+  },
+  {
+    step: 'Credential',
+    variant: 'credential' as const,
+    title: 'PECS Level 1 Certified Implementer™',
+    description:
+      'Awarded separately upon successful completion of both training and examination.',
+  },
+];
+
+export const PECS_FEATURED_VIDEO: VideoItem = {
+  id: 'pecs-featured',
+  title: 'Experience PECS® Level 1 Foundation Training',
+  shortTitle: 'Inside PECS® Level 1 Foundation Training',
+  duration: '04:10',
+  caption:
+    'An overview of the PECS® Level 1 workshop format, trainer guidance, and hands-on practice.',
+  thumbnail: IMAGES.pecsVideoDemo,
+  alt: 'Featured PECS Level 1 training video',
+};
+
+export const PECS_VIDEOS: VideoItem[] = [
+  {
+    id: 'pecs-v1',
+    title: 'Trainer Introduction Video',
+    shortTitle: 'Trainer Introduction',
+    duration: '03:25',
+    caption: 'Faculty introduction to PECS® Level 1 goals.',
+    thumbnail: IMAGES.pecsHeroCommunication,
+    alt: 'Trainer introduction video',
+  },
+  {
+    id: 'pecs-v2',
+    title: 'PECS® Training Explanation',
+    shortTitle: 'PECS® Explanation',
+    duration: '02:55',
+    caption: 'Overview of the six-phase PECS® communication protocol.',
+    thumbnail: IMAGES.pecsAboutCards,
+    alt: 'PECS training explanation',
+  },
+  {
+    id: 'pecs-v3',
+    title: 'Practical Demonstrations',
+    shortTitle: 'Practical Demonstrations',
+    duration: '03:15',
+    caption: 'Hands-on picture exchange demonstration and prompting strategies.',
+    thumbnail: IMAGES.galleryWorkshop2,
+    alt: 'Practical demonstrations',
+  },
+  {
+    id: 'pecs-v4',
+    title: 'Previous Workshop Highlights',
+    shortTitle: 'Workshop Highlights',
+    duration: '02:20',
+    caption: 'Highlights from previous Floreo PECS® cohorts.',
+    thumbnail: IMAGES.galleryWorkshop1,
+    alt: 'Previous workshop highlights',
+  },
+];
+
+export const PECS_GALLERY: GalleryItem[] = [
+  {
+    src: IMAGES.optGalleryVenue,
+    title: 'Previous PECS® Workshop',
+    subtitle: 'Floreo Trainings Archive',
+    caption: 'Previous PECS® Workshop · Archive',
+    alt: 'Previous PECS workshop',
+  },
+  {
+    src: IMAGES.galleryWorkshop1,
+    title: 'Trainer & Participant Session',
+    subtitle: 'Interactive Learning',
+    caption: 'Trainer & Participant Collaboration · Archive',
+    alt: 'Trainer and participants',
+  },
+  {
+    src: IMAGES.galleryWorkshop2,
+    title: 'Hands-On Activities',
+    subtitle: 'Protocol Practice',
+    caption: 'Hands-On Training Activities · Archive',
+    alt: 'Hands-on training activities',
+  },
+  {
+    src: IMAGES.optGalleryGroup,
+    title: 'Group Photograph',
+    subtitle: 'Practitioner Cohort',
+    caption: 'Cohort Group Photograph · Archive',
+    alt: 'Group photograph',
+  },
+  {
+    src: IMAGES.galleryWorkshop3,
+    title: 'Workshop Moments',
+    subtitle: 'Clinical Case Collaboration',
+    caption: 'Workshop Moments · Multidisciplinary Review',
+    alt: 'Workshop moments',
+    wide: true,
+  },
+];
+
+export const PECS_TESTIMONIALS = [
+  {
+    quote:
+      'Participant reflection slot — reserved for verified feedback from speech-language therapists completing PECS® Level 1 Foundation Training.',
+    role: 'Speech-Language Therapist',
+    org: 'Cohort Participant',
+    avatar: IMAGES.portrait1,
+  },
+  {
+    quote:
+      'Participant reflection slot — reserved for verified feedback from special educators implementing the six phases in school settings.',
+    role: 'Special Educator',
+    org: 'Cohort Participant',
+    avatar: IMAGES.portrait2,
+  },
+  {
+    quote:
+      'Participant reflection slot — reserved for verified feedback from clinical teams and early-intervention practitioners.',
+    role: 'Clinical Team Lead',
+    org: 'Cohort Participant',
+    avatar: IMAGES.portrait3,
+  },
+];
+
+export const PECS_AUDIENCE = [
+  { title: 'Speech-Language Therapists', icon: 'speech' as const },
+  { title: 'Occupational Therapists', icon: 'ot' as const },
+  { title: 'Special Educators', icon: 'school' as const },
+  { title: 'Behaviour Therapists', icon: 'psychology' as const },
+  { title: 'Child Development Professionals', icon: 'child' as const },
+  { title: 'Clinical Teams', icon: 'groups' as const },
+];

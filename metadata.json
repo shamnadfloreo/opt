@@ -1,0 +1,8 @@
+{
+  "name": "Floreo Trainings",
+  "description": "International clinical professional training programmes in Oral Placement Therapy (OPT) and PECS Level 1 Foundation Training by Floreo Trainings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
