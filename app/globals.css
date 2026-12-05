@@ -40,11 +40,11 @@
   --color-light-outline: #687A79;
   --color-light-outline-variant: #D6E6DB;
 
-  --font-display: var(--font-instrument-sans), "Instrument Sans", sans-serif;
-  --font-headline: var(--font-instrument-sans), "Instrument Sans", sans-serif;
-  --font-title: var(--font-instrument-sans), "Instrument Sans", sans-serif;
-  --font-body: var(--font-instrument-sans), "Instrument Sans", sans-serif;
-  --font-label: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-display: "Segoe UI", sans-serif;
+  --font-headline: "Segoe UI", sans-serif;
+  --font-title: "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", sans-serif;
+  --font-label: "Segoe UI", sans-serif;
   --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
 
   --radius-sm: 6px;
@@ -61,4 +61,24 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+
+.ctaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #46BC96;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ctaBtn:hover {
+  background-color: #32896D;
+  transform: scale(1.02);
 }

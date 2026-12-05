@@ -4,12 +4,13 @@ export const FLOREO_LOGO_DATA_URI =
 export const FLOREO_CONTACT = {
   email: 'trainings@floreo.in',
   phone: '+91 73564 71121',
+  whatsapp: '+91 73564 71121',
   address:
     'Floreo – #2508, Tower 2, Hilite Business Park, Palazhi, Kozhikode, Kerala 673014, India',
 };
 
 export const IMAGES = {
-  optHeroTrainer: '/images/services/people_learning.png',
+  optHeroTrainer: '/images/home/web-banner-2.jpg.jpeg',
   optAboutTherapy: '/images/services/185.jpg.jpeg',
   trainerMonicaPurdy: '/images/training-certification.jpeg',
   videoThumbFeatured: '/images/services/women_in_studio.png',
@@ -26,6 +27,7 @@ export const IMAGES = {
   trainerLouiseMaggs: '/images/Hafswa-Aslam.jpeg',
   trainerJuliaHoffman: '/images/Shamjida.png',
   pecsVideoDemo: '/images/services/190.png',
+  optHeroTrainerMobile: '/images/mobile banner image/280.png',
 } as const;
 
 export interface VideoItem {
@@ -36,6 +38,7 @@ export interface VideoItem {
   caption: string;
   thumbnail: string;
   alt: string;
+  vimeoUrl?: string;
 }
 
 export interface GalleryItem {
@@ -51,7 +54,7 @@ export const OPT_COHORTS = [
   {
     id: 'opt-level-1',
     badge: 'OPT Level 1',
-    statusNote: 'Seats: Announced on release',
+   
     title: 'OPT Level 1: Assessment & Programme Plan',
     trainerName: 'Monica Purdy · TalkTools®',
     trainerRole: 'Faculty Trainer',
@@ -67,7 +70,6 @@ export const OPT_COHORTS = [
   {
     id: 'opt-progression',
     badge: 'Subsequent OPT Level',
-    statusNote: 'Cohort details pending',
     title: 'OPT Clinical Progression Workshop',
     trainerName: 'Monica Purdy · TalkTools®',
     trainerRole: 'Faculty Trainer',
@@ -170,6 +172,7 @@ export const OPT_VIDEOS: VideoItem[] = [
     caption: 'Faculty explanation of tactile-proprioceptive cues in speech and feeding.',
     thumbnail: IMAGES.optHeroTrainer,
     alt: 'Trainer explanations video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
   },
   {
     id: 'opt-v2',
@@ -179,6 +182,7 @@ export const OPT_VIDEOS: VideoItem[] = [
     caption: 'Step-by-step demonstration of clinical oral placement assessment techniques.',
     thumbnail: IMAGES.optAboutTherapy,
     alt: 'Practical demonstrations video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
   },
   {
     id: 'opt-v3',
@@ -188,6 +192,7 @@ export const OPT_VIDEOS: VideoItem[] = [
     caption: 'Highlights from clinicians collaborating during previous Floreo OPT workshops.',
     thumbnail: IMAGES.galleryWorkshop1,
     alt: 'Previous OPT workshops video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
   },
   {
     id: 'opt-v4',
@@ -197,6 +202,47 @@ export const OPT_VIDEOS: VideoItem[] = [
     caption: 'Key clinical moments and participant Q&A from recent training cohorts.',
     thumbnail: IMAGES.galleryWorkshop2,
     alt: 'Training highlights video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'opt-v5',
+    title: 'Jaw Stability & Grading Strategies',
+    shortTitle: 'Jaw Stability & Grading',
+    duration: '03:20',
+    caption: 'Guided look at building jaw stability as the foundation for speech clarity and feeding.',
+    thumbnail: IMAGES.galleryWorkshop3,
+    alt: 'Jaw stability and grading strategies video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'opt-v6',
+    title: 'Feeding Therapy & Sensory Readiness',
+    shortTitle: 'Feeding & Sensory Readiness',
+    duration: '02:45',
+    caption: 'How tactile input supports safe biting, chewing, and oral-sensory tolerance in practice.',
+    thumbnail: IMAGES.optGalleryVenue,
+    alt: 'Feeding therapy and sensory readiness video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'opt-v7',
+    title: 'Caregiver Coaching & Home Programmes',
+    shortTitle: 'Caregiver Coaching',
+    duration: '02:15',
+    caption: 'Practical ways clinicians partner with families for consistent daily OPT carry-over.',
+    thumbnail: IMAGES.optGalleryGroup,
+    alt: 'Caregiver coaching video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'opt-v8',
+    title: 'Case Study Review & Clinical Reasoning',
+    shortTitle: 'Case Study Review',
+    duration: '03:40',
+    caption: 'Walkthrough of real client progress, goal tracking, and multidisciplinary decision-making.',
+    thumbnail: IMAGES.videoThumbFeatured,
+    alt: 'Case study review video thumbnail',
+    vimeoUrl: 'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
   },
 ];
 

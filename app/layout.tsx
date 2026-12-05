@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans, Source_Code_Pro } from 'next/font/google';
+import { Source_Code_Pro } from 'next/font/google';
 import './globals.css';
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-instrument-sans',
-  display: 'swap',
-});
 
 const sourceCodePro = Source_Code_Pro({
   subsets: ['latin'],
@@ -38,11 +31,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${sourceCodePro.variable}`}
+      className={sourceCodePro.variable}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-bloom-white text-prime-gray font-body antialiased selection:bg-blossom-green selection:text-on-blossom-green"
+        className="min-h-screen bg-bloom-white  font-body antialiased selection:bg-blossom-green selection:text-on-blossom-green"
       >
         {children}
       </body>

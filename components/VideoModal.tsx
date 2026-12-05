@@ -23,7 +23,7 @@ function VideoModalContent({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97, y: 8 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-3xl overflow-hidden rounded-[20px] border border-light-outline-variant bg-prime-gray text-on-prime-gray shadow-xl"
+      className="w-full max-w-3xl overflow-hidden rounded-[10px] border border-light-outline-variant bg-prime-gray text-on-prime-gray shadow-xl"
     >
       <div className="flex items-center justify-between gap-4 border-b border-secondary-20 px-6 py-4">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -50,7 +50,10 @@ function VideoModalContent({
 
       <div className="aspect-video w-full bg-black">
         <iframe
-          src="https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0"
+          src={
+            video.vimeoUrl ??
+            'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0'
+          }
           title={video.title}
           className="h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture"

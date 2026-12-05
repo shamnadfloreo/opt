@@ -2,28 +2,37 @@ import Link from 'next/link';
 import { FLOREO_CONTACT, FLOREO_LOGO_DATA_URI } from '@/lib/trainings-data';
 
 interface SiteFooterProps {
-  activeProgramme: 'opt' | 'pecs';
+  activeProgramme: 'index' | 'opt' | 'pecs';
 }
 
 export function SiteFooter({ activeProgramme }: SiteFooterProps) {
-  const navItems =
-    activeProgramme === 'opt'
+  const navItems: { label: string; href: string; isRoute?: boolean }[] =
+    activeProgramme === 'index'
       ? [
-          { label: 'About OPT', href: '#about-opt' },
-          { label: 'Upcoming Programmes', href: '#upcoming-opt' },
-          { label: 'OPT Levels', href: '#levels' },
-          { label: 'Meet Your Trainer', href: '#trainer' },
-          { label: 'Previous Trainings', href: '#gallery' },
+          { label: 'All Trainings', href: '/', isRoute: true },
+          { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
           { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+          { label: 'Upcoming Cohorts', href: '#upcoming' },
+          { label: 'International Faculty', href: '#faculty' },
+          { label: 'Enquiry & Registration', href: '#enquiry' },
         ]
-      : [
-          { label: 'About PECS®', href: '#about-pecs' },
-          { label: 'Upcoming Training', href: '#upcoming-pecs' },
-          { label: 'Six Phases', href: '#phases' },
-          { label: 'Meet the Trainers', href: '#trainers' },
-          { label: 'Certification Pathway', href: '#pathway' },
-          { label: 'OPT – Oral Placement Therapy', href: '/', isRoute: true },
-        ];
+      : activeProgramme === 'opt'
+        ? [
+            { label: 'All Trainings', href: '/', isRoute: true },
+            { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
+            { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+            { label: 'About OPT', href: '#about-opt' },
+            { label: 'Upcoming Programmes', href: '#upcoming-opt' },
+            { label: 'Previous Trainings', href: '#gallery' },
+          ]
+        : [
+            { label: 'All Trainings', href: '/', isRoute: true },
+            { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
+            { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+            { label: 'About PECS®', href: '#about-pecs' },
+            { label: 'Upcoming Training', href: '#upcoming-pecs' },
+            { label: 'Certification Pathway', href: '#pathway' },
+          ];
 
   return (
     <footer className="bg-prime-gray py-16 text-on-prime-gray">
@@ -55,7 +64,7 @@ export function SiteFooter({ activeProgramme }: SiteFooterProps) {
                 <div>
                   <a
                     href="#enquiry"
-                    className="inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-[13px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90"
+                    className="ctaBtn w-fit"
                   >
                     Training Enquiry
                   </a>
