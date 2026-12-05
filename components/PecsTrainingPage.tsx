@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Accessibility,
+  ArrowLeft,
   ArrowRight,
   Award,
   Baby,
@@ -10,7 +11,6 @@ import {
   Download,
   Footprints,
   GraduationCap,
-  Handshake,
   Info,
   LayoutGrid,
   ListChecks,
@@ -87,6 +87,41 @@ export function PecsTrainingPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
   const [brochureNotice, setBrochureNotice] = useState<string | null>(null);
+  const [testimonialOffset, setTestimonialOffset] = useState<number>(0);
+  const [isVideoPaused, setIsVideoPaused] = useState<boolean>(false);
+  const videoScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const orderedTestimonials = PECS_TESTIMONIALS.map(
+    (_, idx) =>
+      PECS_TESTIMONIALS[(idx + testimonialOffset) % PECS_TESTIMONIALS.length]
+  );
+
+  function scrollVideos(direction: 'left' | 'right') {
+    const container = videoScrollRef.current;
+    if (!container) return;
+    const step = 312;
+    if (direction === 'right') {
+      const atEnd =
+        container.scrollLeft + container.clientWidth >= container.scrollWidth - 8;
+      if (atEnd) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else if (container.scrollLeft <= 8) {
+      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+    } else {
+      container.scrollBy({ left: -step, behavior: 'smooth' });
+    }
+  }
+
+  useEffect(() => {
+    if (isVideoPaused || activeVideo) return;
+    const timer = window.setInterval(() => {
+      scrollVideos('right');
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [isVideoPaused, activeVideo]);
 
   function handleActionScroll(interest: string) {
     setSelectedInterest(interest);
@@ -151,63 +186,49 @@ export function PecsTrainingPage() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-bloom-white text-prime-gray">
+    <div id="top" className="min-h-screen bg-bloom-white text-[#303E36]">
       <SiteHeader activeProgramme="pecs" />
 
       <main>
-        {/* SECTION 1: HERO */}
-        <section className="bg-bloom-white py-16 lg:py-24">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
-            <div className="flex flex-col gap-6 lg:col-span-6">
-              <p className="text-xs font-semibold tracking-wider text-primary-30">
-                International Professional Training
-              </p>
-              <h1 className="text-[32px] font-bold leading-[38px] tracking-[-0.5px] text-prime-gray text-balance md:text-[52px] md:leading-[60px] md:tracking-[-1px]">
-                Empowering Communication. Building Possibilities.
-              </h1>
-              <p className="max-w-prose text-lg leading-7 text-light-on-surface-variant text-pretty">
-                Learn the Picture Exchange Communication System through official PECS®
-                Level 1 Foundation Training, delivered in partnership with Pyramid Educational
-                Consultants.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <a
-                  href="#upcoming-pecs"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-6 py-3.5 text-[15px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
-                >
-                  Explore Upcoming Training
-                </a>
-                <a
-                  href="#trainers"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-prime-gray bg-transparent px-6 py-3.5 text-[15px] font-semibold text-prime-gray transition-colors duration-150 hover:bg-secondary-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
-                >
-                  Meet the Trainers
-                </a>
-              </div>
-            </div>
+        {/* SECTION 1: HERO SECTION */}
+        <section className="relative isolate flex min-h-[700px] w-full flex-col overflow-hidden bg-[#B2EAD3]">
+          <ResilientImage
+            src={IMAGES.pecsHeroCommunication}
+            alt=""
+            containerClassName="absolute inset-0 -z-20 h-full w-full"
+            sizes="100vw"
+            priority
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#B2EAD3]/95 via-[#B2EAD3]/80 to-[#B2EAD3]/30" />
 
-            <div className="relative lg:col-span-6">
-              <div className="overflow-hidden rounded-[24px] border border-light-outline-variant bg-light-surface-container-lowest p-2">
-                <ResilientImage
-                  src={IMAGES.pecsHeroCommunication}
-                  alt="Therapist and special educator using picture communication cards in a learning environment"
-                  containerClassName="aspect-[4/3] w-full rounded-[16px]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-              </div>
+          <div className="relative z-10 flex flex-1 items-center">
+            <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
+              <div className="flex max-w-[650px] flex-col gap-2">
+                <p className="text-[16px] font-semibold tracking-normal text-primary-30">
+                  International professional training
+                </p>
 
-              <div className="mt-4 flex items-center gap-4 rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest px-6 py-4 shadow-md sm:absolute sm:bottom-6 sm:left-6 sm:mt-0">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-95 text-primary-30">
-                  <Handshake className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-light-on-surface-variant">
-                    Official Collaboration
-                  </p>
-                  <p className="text-base font-semibold text-prime-gray">
-                    In partnership with Pyramid Educational Consultants
-                  </p>
+                <h1 className="text-[42px] font-bold leading-[1.12] tracking-[-0.5px] text-prime-gray text-balance md:text-[76px] md:leading-[84px] md:tracking-[-1px]">
+                  Empowering Communication. Building Possibilities.
+                </h1>
+
+                <p className="text-[20px] font-bold tracking-wider text-primary-30">
+                  Official Pyramid® Curriculum &amp; Live Faculty Training.
+                </p>
+
+                <p className="max-w-prose text-[20px] leading-[30px] text-light-on-surface-variant text-pretty">
+                  Learn the Picture Exchange Communication System through official PECS®
+                  Level 1 Foundation Training, delivered in partnership with Pyramid Educational
+                  Consultants.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <a href="#upcoming-pecs" className="ctaBtn">
+                    Explore Upcoming Training
+                  </a>
+                  <a href="#trainers" className="ctaBtn">
+                    Meet the Trainers
+                  </a>
                 </div>
               </div>
             </div>
@@ -217,162 +238,172 @@ export function PecsTrainingPage() {
         {/* SECTION 2: ABOUT PECS */}
         <section
           id="about-pecs"
-          className="border-y border-light-outline-variant bg-light-surface-container-lowest py-16"
+          className="bg-[#FCF9EC] py-14"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
-            <div className="flex flex-col gap-4 lg:col-span-6">
-              <p className="text-[13px] font-semibold text-primary-30">About PECS®</p>
-              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+            <div className="overflow-hidden rounded-[10px] lg:col-span-6">
+              <ResilientImage
+                src={IMAGES.pecsAboutCards}
+                alt="Picture Exchange Communication System binder and visual communication cards"
+                containerClassName="aspect-[4/2.7] w-full"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+
+            <div className="flex flex-col gap-3 lg:col-span-6">
+              <p className="text-[16px] font-semibold text-primary-30">About PECS®</p>
+              <h2 className="text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Understanding PECS®
               </h2>
-              <p className="max-w-prose text-lg leading-7 text-prime-gray text-pretty">
+              <p className="max-w-prose text-[20px] leading-[30px] text-pretty">
                 The Picture Exchange Communication System (PECS) is a structured approach to
                 functional communication for individuals with limited or emerging speech. This
                 foundation training introduces the complete protocol through structured
                 learning and hands-on practice.
               </p>
-              <p className="max-w-prose text-base leading-[26px] text-light-on-surface-variant text-pretty">
+              <p className="max-w-prose text-[20px] leading-[30px] text-light-on-surface-variant text-pretty">
                 Grounded in the Pyramid Approach to Education, PECS® begins by teaching
                 learners to initiate communication by exchanging a picture for a desired
                 item—building spontaneous, functional communication across home, school, and
                 clinical environments.
               </p>
-            </div>
-
-            <div className="overflow-hidden rounded-[24px] border border-light-outline-variant bg-bloom-white p-2 lg:col-span-6">
-              <ResilientImage
-                src={IMAGES.pecsAboutCards}
-                alt="Picture Exchange Communication System binder and visual communication cards"
-                containerClassName="aspect-[4/3] w-full rounded-[16px]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-4 py-2.5">
+                  <span className="text-[18px] font-semibold">
+                    Speech &amp; Language Clinicians
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-4 py-2.5">
+                  <span className="text-[18px] font-semibold">
+                    Special Educators &amp; Teams
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* SECTION 3: UPCOMING TRAINING */}
-        <section id="upcoming-pecs" className="bg-bloom-white py-16">
+        <section id="upcoming-pecs" className="bg-[#B2EAD3] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">Next Cohort</p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
-                Upcoming PECS® Level 1 Training
-              </h2>
-            </div>
-
-            <article className="grid grid-cols-1 gap-8 rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest p-8 shadow-sm lg:grid-cols-12">
-              <div className="flex flex-col justify-between gap-6 lg:col-span-7">
-                <div>
-                  <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-primary-30">
-                    <span>Level 1</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Official Pyramid® Curriculum</span>
-                  </div>
-                  <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray">
-                    PECS® Level 1 Foundation Training
-                  </h3>
-                  <p className="mt-4 max-w-prose text-base leading-[26px] text-light-on-surface-variant">
-                    A comprehensive foundation workshop covering the six phases of PECS®,
-                    reinforcement principles, error correction strategies, and practical
-                    implementation across clinical and educational teams.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {PECS_TRAINERS.map((trainer) => (
-                    <div
-                      key={trainer.name}
-                      className="flex items-center gap-4 rounded-[12px] border border-light-outline-variant bg-bloom-white p-4"
-                    >
-                      <ResilientImage
-                        src={trainer.image}
-                        alt={trainer.name}
-                        containerClassName="h-14 w-14 shrink-0 rounded-full"
-                        className="object-top"
-                        sizes="56px"
-                      />
-                      <div>
-                        <p className="text-base font-semibold text-prime-gray">
-                          {trainer.name}
-                        </p>
-                        <p className="text-sm text-light-on-surface-variant">
-                          {trainer.shortRole}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+            <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-[16px] font-semibold text-primary-30">Next cohort</p>
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
+                  Upcoming PECS® Level 1 Training
+                </h2>
               </div>
 
-              <div className="flex flex-col justify-between gap-6 rounded-[16px] border border-light-outline-variant bg-bloom-white p-6 lg:col-span-5">
-                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                  <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-2">
-                    <dt className="text-xs font-semibold text-light-on-surface-variant">
-                      Date
-                    </dt>
-                    <dd className="text-right text-base font-semibold text-prime-gray">
-                      Date to be announced
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-2">
-                    <dt className="text-xs font-semibold text-light-on-surface-variant">
-                      Venue
-                    </dt>
-                    <dd className="text-right text-base font-semibold text-prime-gray">
-                      Venue to be announced
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-2">
-                    <dt className="text-xs font-semibold text-light-on-surface-variant">
-                      Duration
-                    </dt>
-                    <dd className="text-right text-base font-semibold text-prime-gray">
-                      Duration TBA
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-2">
-                    <dt className="text-xs font-semibold text-light-on-surface-variant">
-                      Training Mode
-                    </dt>
-                    <dd className="text-right text-base font-semibold text-prime-gray">
-                      Live Online / TBA
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4">
-                    <dt className="text-xs font-semibold text-light-on-surface-variant">
-                      Training Fee
-                    </dt>
-                    <dd className="text-right text-base font-semibold text-prime-gray">
-                      Fee announced upon release
-                    </dd>
-                  </div>
-                </dl>
+            </div>
 
-                <div className="flex flex-col gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
+            <article className="flex flex-col justify-between rounded-[10px] bg-[#FCF9EC] p-8 transition-shadow duration-150 hover:shadow-md">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="flex flex-col justify-between gap-6 lg:col-span-7">
+                  <div>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-primary-30">
+                        Level 1 · Official Pyramid® Curriculum
+                      </span>
+
+                    </div>
+                    <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
+                      PECS® Level 1 Foundation Training
+                    </h3>
+                    <p className="mt-4 max-w-prose text-[18px] leading-[28px] text-light-on-surface-variant">
+                      A comprehensive foundation workshop covering the six phases of PECS®,
+                      reinforcement principles, error correction strategies, and practical
+                      implementation across clinical and educational teams.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {PECS_TRAINERS.map((trainer) => (
+                      <div
+                        key={trainer.name}
+                        className="flex items-center gap-4 rounded-[10px] bg-bloom-white p-4"
+                      >
+                        <ResilientImage
+                          src={trainer.image}
+                          alt={trainer.name}
+                          containerClassName="h-14 w-14 shrink-0 rounded-full"
+                          className="object-top"
+                          sizes="56px"
+                        />
+                        <div>
+                          <p className="text-[18px] font-semibold">
+                            {trainer.name}
+                          </p>
+                          <p className="text-xs font-semibold text-light-on-surface-variant">
+                            {trainer.shortRole}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between gap-6 rounded-[10px] bg-bloom-white p-6 lg:col-span-5">
+                  <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <dt className="text-xs font-semibold text-light-on-surface-variant">
+                        Date
+                      </dt>
+                      <dd className="text-[18px] font-semibold">
+                        Date to be announced
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-light-on-surface-variant">
+                        Venue / Location
+                      </dt>
+                      <dd className="text-[18px] font-semibold">
+                        Venue to be announced
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-light-on-surface-variant">
+                        Duration &amp; Mode
+                      </dt>
+                      <dd className="text-[18px] font-semibold">
+                        Duration TBA · Live Online
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-light-on-surface-variant">
+                        Training Fee
+                      </dt>
+                      <dd className="text-[18px] font-semibold">
+                        Fee announced upon release
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="flex flex-col gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleActionScroll('PECS Level 1')}
+                        className="ctaBtn flex-1 whitespace-nowrap shrink-0"
+                      >
+                        Register Now
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleActionScroll('PECS Level 1')}
+                        className="ctaBtn flex-1 whitespace-nowrap shrink-0"
+                      >
+                        Pay Now
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => handleActionScroll('PECS Level 1')}
-                      className="flex-1 inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-3 text-[15px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90 whitespace-nowrap shrink-0"
+                      onClick={handleDownloadBrochure}
+                      className="ctaBtn gap-2 whitespace-nowrap shrink-0"
                     >
-                      Register Now
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleActionScroll('PECS Level 1')}
-                      className="flex-1 inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-3 text-[15px] font-semibold text-on-prime-gray transition-colors duration-150 hover:bg-secondary-20 whitespace-nowrap shrink-0"
-                    >
-                      Pay Now
+                      <Download className="h-4 w-4 text-primary-30" aria-hidden="true" />
+                      <span>Download Brochure</span>
                     </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleDownloadBrochure}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 text-[13px] font-semibold text-prime-gray transition-colors duration-150 hover:bg-secondary-95 whitespace-nowrap shrink-0"
-                  >
-                    <Download className="h-4 w-4 text-primary-30" aria-hidden="true" />
-                    <span>Download Brochure</span>
-                  </button>
                 </div>
               </div>
             </article>
@@ -382,17 +413,17 @@ export function PecsTrainingPage() {
         {/* SECTION 4: SIX PHASES OF PECS */}
         <section
           id="phases"
-          className="border-y border-light-outline-variant bg-secondary-95 py-16"
+          className="bg-[#FCF9EC] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                What You Will Learn
+              <p className="text-[16px] font-semibold text-primary-30">
+                What you will learn
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Explore the Six Phases of PECS®
               </h2>
-              <p className="mt-2 text-base leading-[26px] text-light-on-surface-variant">
+              <p className="mt-2 text-[20px] leading-[30px] text-light-on-surface-variant">
                 A structured six-phase progression guiding learners from their first
                 spontaneous picture exchange to commenting and sentence expansion.
               </p>
@@ -402,7 +433,7 @@ export function PecsTrainingPage() {
               {PECS_PHASES.map((phase) => (
                 <article
                   key={phase.phase}
-                  className="flex flex-col justify-between rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest p-8"
+                  className="flex flex-col justify-between rounded-[10px] bg-[#B2EAD3] p-8"
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between">
@@ -417,10 +448,10 @@ export function PecsTrainingPage() {
                       </span>
                       <PhaseIcon kind={phase.icon} />
                     </div>
-                    <h3 className="text-lg font-semibold text-prime-gray">
+                    <h3 className="text-[20px] font-bold leading-7">
                       {phase.title}
                     </h3>
-                    <p className="mt-1.5 text-base leading-[26px] text-light-on-surface-variant">
+                    <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                       {phase.description}
                     </p>
                   </div>
@@ -431,13 +462,13 @@ export function PecsTrainingPage() {
         </section>
 
         {/* SECTION 5: MEET THE TRAINERS */}
-        <section id="trainers" className="bg-prime-gray py-16 text-on-prime-gray">
+        <section id="trainers" className="bg-prime-gray py-14 text-on-prime-gray">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-blossom-green">
-                Meet the Trainers
+              <p className="text-[16px] font-semibold text-blossom-green">
+                Meet the trainers
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-bloom-white text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-bloom-white text-balance">
                 Learn from Experienced International Faculty
               </h2>
             </div>
@@ -446,24 +477,24 @@ export function PecsTrainingPage() {
               {PECS_TRAINERS.map((trainer) => (
                 <article
                   key={trainer.name}
-                  className="flex flex-col justify-between gap-6 rounded-[16px] border border-secondary-20 bg-secondary-20 p-8"
+                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-secondary-20 p-8"
                 >
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                     <ResilientImage
                       src={trainer.image}
                       alt={trainer.alt}
-                      containerClassName="aspect-[3/4] w-full shrink-0 rounded-[16px] sm:w-44"
+                      containerClassName="aspect-[3/4] w-full shrink-0 rounded-[10px] sm:w-44"
                       className="object-top"
                       sizes="(max-width: 640px) 100vw, 176px"
                     />
                     <div className="flex flex-col gap-2">
-                      <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-bloom-white">
+                      <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px] text-bloom-white">
                         {trainer.name}
                       </h3>
-                      <p className="text-base font-semibold text-blossom-green">
+                      <p className="text-[18px] font-semibold text-blossom-green">
                         {trainer.role}
                       </p>
-                      <p className="text-base leading-[26px] text-secondary-90">
+                      <p className="text-[18px] leading-[28px] text-secondary-90">
                         {trainer.bio}
                       </p>
                     </div>
@@ -472,17 +503,17 @@ export function PecsTrainingPage() {
                   <button
                     type="button"
                     onClick={() => setActiveVideo(trainer.video)}
-                    className="flex items-center justify-between gap-4 rounded-[12px] border border-secondary-10 bg-prime-gray p-4 text-left transition-colors duration-150 hover:border-blossom-green"
+                    className="flex items-center justify-between gap-4 rounded-[10px] bg-prime-gray p-4 text-left transition-colors duration-150"
                   >
                     <div className="flex items-center gap-4">
                       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                         <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-base font-semibold text-bloom-white">
+                        <p className="text-[18px] font-semibold text-bloom-white">
                           {trainer.video.shortTitle}
                         </p>
-                        <p className="text-sm text-secondary-90">
+                        <p className="text-[18px] text-secondary-90">
                           {trainer.videoSubtitle}
                         </p>
                       </div>
@@ -498,35 +529,29 @@ export function PecsTrainingPage() {
         </section>
 
         {/* SECTION 6: CERTIFICATION PATHWAY */}
-        <section id="pathway" className="bg-light-surface-container-lowest py-16">
+        <section id="pathway" className="bg-[#FCF9EC] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                Certification Pathway
+              <p className="text-[16px] font-semibold text-primary-30">
+                Certification pathway
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Your PECS® Level 1 Learning Journey
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {PECS_PATHWAY.map((item) => (
                 <div
                   key={item.step}
-                  className={
-                    item.variant === 'credential'
-                      ? 'flex flex-col justify-between rounded-[16px] border border-blossom-green bg-secondary-95 p-6'
-                      : 'flex flex-col justify-between rounded-[16px] border border-light-outline-variant bg-bloom-white p-6'
-                  }
+                  className="flex flex-col justify-between rounded-[10px] bg-[#B2EAD3] p-8"
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={
-                        item.variant === 'active'
+                        item.variant === 'active' || item.variant === 'credential'
                           ? 'text-xs font-semibold text-primary-30'
-                          : item.variant === 'credential'
-                            ? 'text-xs font-semibold text-prime-gray'
-                            : 'text-xs font-semibold text-light-on-surface-variant'
+                          : 'text-xs font-semibold text-light-on-surface-variant'
                       }
                     >
                       {item.step}
@@ -537,19 +562,19 @@ export function PecsTrainingPage() {
                       <ArrowRight className="h-5 w-5 text-primary-30" aria-hidden="true" />
                     )}
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-prime-gray">
+                  <h3 className="mt-4 text-[20px] font-bold">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-[22px] text-light-on-surface-variant">
+                  <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                     {item.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 flex items-start gap-4 rounded-[16px] border border-light-outline-variant bg-bloom-white p-6">
+            <div className="mt-6 flex items-start gap-4 rounded-[10px] bg-[#B2EAD3] p-6">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary-30" aria-hidden="true" />
-              <p className="text-base leading-[26px] text-prime-gray">
+              <p className="text-[18px] leading-[28px]">
                 Participants receive a Certificate of Attendance upon completion of the
                 workshop. The Certified Implementer credential is awarded separately upon
                 successful completion of the applicable training and Level 1 knowledge
@@ -562,27 +587,24 @@ export function PecsTrainingPage() {
         {/* SECTION 7: FEATURED TRAINING VIDEO */}
         <section
           id="videos"
-          className="border-y border-light-outline-variant bg-bloom-white py-16"
+          className="bg-[#B2EAD3] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Featured Training Video
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Featured training video
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                   Experience PECS® Training
                 </h2>
               </div>
-              <p className="text-sm text-light-on-surface-variant">
-                Select any video thumbnail to preview the session.
-              </p>
             </div>
 
             <button
               type="button"
               onClick={() => setActiveVideo(PECS_FEATURED_VIDEO)}
-              className="group mb-6 grid w-full grid-cols-1 overflow-hidden rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-150 hover:shadow-md lg:grid-cols-12"
+              className="group mb-6 grid w-full grid-cols-1 overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md lg:grid-cols-12"
             >
               <div className="relative lg:col-span-7">
                 <ResilientImage
@@ -591,7 +613,7 @@ export function PecsTrainingPage() {
                   containerClassName="aspect-video h-full w-full"
                   sizes="(max-width: 1024px) 100vw, 58vw"
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30 rounded-[10px]">
                   <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green shadow-md transition-transform duration-150 group-hover:scale-105">
                     <Play className="h-7 w-7 fill-current ml-0.5" aria-hidden="true" />
                   </span>
@@ -601,66 +623,95 @@ export function PecsTrainingPage() {
                 <span className="text-xs font-semibold text-primary-30 tabular-nums">
                   Featured Video · {PECS_FEATURED_VIDEO.duration}
                 </span>
-                <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray">
+                <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
                   {PECS_FEATURED_VIDEO.shortTitle}
                 </h3>
-                <p className="text-base leading-[26px] text-light-on-surface-variant">
+                <p className="text-[18px] leading-[28px] text-light-on-surface-variant">
                   See how Pyramid Educational Consultants faculty guide clinicians through all
                   six phases with live demonstrations and feedback.
                 </p>
               </div>
             </button>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PECS_VIDEOS.map((video) => (
-                <button
-                  key={video.id}
-                  type="button"
-                  onClick={() => setActiveVideo(video)}
-                  className="group flex flex-col overflow-hidden rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-150 hover:shadow-md"
-                >
-                  <div className="relative w-full">
-                    <ResilientImage
-                      src={video.thumbnail}
-                      alt={video.alt}
-                      containerClassName="aspect-video w-full"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
-                        <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+            {/* Scrollable Video Thumbnails */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsVideoPaused(true)}
+              onMouseLeave={() => setIsVideoPaused(false)}
+            >
+              <button
+                type="button"
+                aria-label="Scroll videos left"
+                onClick={() => scrollVideos('left')}
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-left-15"
+              >
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div
+                ref={videoScrollRef}
+                className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {PECS_VIDEOS.map((video) => (
+                  <button
+                    key={video.id}
+                    type="button"
+                    onClick={() => setActiveVideo(video)}
+                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[300px]"
+                  >
+                    <div className="relative w-full">
+                      <ResilientImage
+                        src={video.thumbnail}
+                        alt={video.alt}
+                        containerClassName="aspect-video w-full"
+                        sizes="(max-width: 640px) 280px, 300px"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
+                          <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <span className="absolute bottom-2 right-2 rounded-sm bg-prime-gray/85 px-2 py-0.5 font-mono text-xs font-semibold text-bloom-white tabular-nums">
+                        {video.duration}
                       </span>
                     </div>
-                    <span className="absolute bottom-2 right-2 rounded-sm bg-prime-gray/85 px-2 py-0.5 font-mono text-xs font-semibold text-bloom-white tabular-nums">
-                      {video.duration}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <p className="text-base font-semibold text-prime-gray">
-                      {video.shortTitle}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                    <div className="flex flex-1 flex-col gap-1 p-4">
+                      <p className="text-[20px] font-bold">
+                        {video.shortTitle}
+                      </p>
+                      <p className="text-[18px] leading-[26px] text-light-on-surface-variant">
+                        {video.caption}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Scroll videos right"
+                onClick={() => scrollVideos('right')}
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-15"
+              >
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </section>
 
         {/* SECTION 8: PREVIOUS TRAININGS */}
-        <section id="gallery" className="bg-light-surface-container-lowest py-16">
+        <section id="gallery" className="bg-[#FCF9EC] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Previous Trainings
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Previous trainings
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                   Learning Together. Growing Together.
                 </h2>
               </div>
-              <p className="text-sm text-light-on-surface-variant">
-                Click any image to view in full-screen lightbox.
-              </p>
+
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -669,28 +720,18 @@ export function PecsTrainingPage() {
                   key={item.title}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className={`group overflow-hidden rounded-[16px] border border-light-outline-variant bg-bloom-white text-left focus-visible:outline-2 focus-visible:outline-prime-gray ${
-                    item.wide ? 'sm:col-span-2 lg:col-span-2' : ''
-                  }`}
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-[10px] bg-[#B2EAD3] text-left focus-visible:outline-2 focus-visible:outline-prime-gray"
                 >
                   <ResilientImage
                     src={item.src}
                     alt={item.alt}
-                    containerClassName={
-                      item.wide
-                        ? 'aspect-[4/3] w-full lg:aspect-[16/6]'
-                        : 'aspect-[4/3] w-full'
-                    }
-                    className="transition-transform duration-200 group-hover:scale-[1.02]"
-                    sizes={
-                      item.wide
-                        ? '(max-width: 1024px) 100vw, 66vw'
-                        : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-                    }
+                    containerClassName="aspect-square w-full shrink-0 overflow-hidden"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="p-4">
-                    <p className="text-base font-semibold text-prime-gray">{item.title}</p>
-                    <p className="text-sm text-light-on-surface-variant">
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="text-[18px] font-semibold">{item.title}</p>
+                    <p className="text-[18px] text-light-on-surface-variant">
                       {item.subtitle}
                     </p>
                   </div>
@@ -703,58 +744,82 @@ export function PecsTrainingPage() {
         {/* SECTION 9: TESTIMONIALS */}
         <section
           id="testimonials"
-          className="border-y border-light-outline-variant bg-secondary-95 py-16"
+          className="bg-[#B2EAD3] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                Participant Feedback
-              </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
-                Hear from Our Participants
-              </h2>
-              <p className="mt-2 text-sm text-light-on-surface-variant">
-                Verified participant quotes and attributions are published with permission for
-                each completed cohort.
-              </p>
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Participant feedback
+                </p>
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
+                  Hear from Our Participants
+                </h2>
+              </div>
+
+              <div className="hidden items-center gap-2 lg:flex">
+                <button
+                  type="button"
+                  aria-label="Previous testimonial"
+                  onClick={() =>
+                    setTestimonialOffset(
+                      (prev) =>
+                        (prev - 1 + PECS_TESTIMONIALS.length) % PECS_TESTIMONIALS.length
+                    )
+                  }
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                >
+                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next testimonial"
+                  onClick={() =>
+                    setTestimonialOffset((prev) => (prev + 1) % PECS_TESTIMONIALS.length)
+                  }
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                >
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {PECS_TESTIMONIALS.map((item) => (
-                <article
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {orderedTestimonials.map((item) => (
+                <blockquote
                   key={item.role}
-                  className="flex flex-col justify-between gap-4 rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest p-8"
+                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-[#FCF9EC] p-8"
                 >
-                  <p className="text-base leading-[26px] text-light-on-surface-variant">
+                  <p className="text-[18px] leading-[28px] text-pretty">
                     {item.quote}
                   </p>
-                  <div className="flex items-center gap-4 border-t border-light-outline-variant pt-4">
+                  <footer className="flex items-center gap-4 pt-4">
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
-                      containerClassName="h-11 w-11 shrink-0 rounded-full"
+                      containerClassName="h-12 w-12 shrink-0 rounded-full"
                       className="object-top"
-                      sizes="44px"
+                      sizes="48px"
                     />
                     <div>
-                      <p className="text-base font-semibold text-prime-gray">{item.role}</p>
-                      <p className="text-sm text-light-on-surface-variant">{item.org}</p>
+                      <p className="text-[18px] font-semibold">{item.role}</p>
+                      <p className="text-[18px] text-light-on-surface-variant">{item.org}</p>
                     </div>
-                  </div>
-                </article>
+                  </footer>
+                </blockquote>
               ))}
             </div>
           </div>
         </section>
 
         {/* SECTION 10: WHO SHOULD ATTEND */}
-        <section id="audience" className="bg-light-surface-container-lowest py-16">
+        <section id="audience" className="bg-[#FCF9EC] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                Who Should Attend
+              <p className="text-[16px] font-semibold text-primary-30">
+                Who should attend
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                 Who Is This Training For?
               </h2>
             </div>
@@ -763,12 +828,12 @@ export function PecsTrainingPage() {
               {PECS_AUDIENCE.map((item) => (
                 <div
                   key={item.title}
-                  className="flex items-center gap-4 rounded-[16px] border border-light-outline-variant bg-bloom-white p-6"
+                  className="flex items-center gap-4 rounded-[10px] bg-[#B2EAD3] p-6"
                 >
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-secondary-95 text-primary-30">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-secondary-95 text-primary-30">
                     <AudienceIcon kind={item.icon} />
                   </span>
-                  <p className="text-base font-semibold text-prime-gray">{item.title}</p>
+                  <p className="text-[18px] font-semibold">{item.title}</p>
                 </div>
               ))}
             </div>
@@ -788,7 +853,7 @@ export function PecsTrainingPage() {
           selectedInterest={selectedInterest}
           onInterestChange={setSelectedInterest}
           externalNotice={brochureNotice}
-          surfaceVariant="bloom"
+          surfaceVariant="white"
         />
       </main>
 

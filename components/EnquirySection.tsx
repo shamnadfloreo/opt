@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Phone, MessageCircle } from 'lucide-react';
 import { FLOREO_CONTACT } from '@/lib/trainings-data';
 
 interface EnquirySectionProps {
-  programme: 'OPT' | 'PECS';
+  programme: 'OPT' | 'PECS' | 'GENERAL';
   heading: string;
   description: string;
   interestOptions: string[];
@@ -40,9 +40,9 @@ export function EnquirySection({
     feedback ??
     (externalNotice
       ? {
-          title: 'Brochure & Programme Details',
-          detail: externalNotice,
-        }
+        title: 'Brochure & Programme Details',
+        detail: externalNotice,
+      }
       : null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -88,8 +88,8 @@ export function EnquirySection({
 
   const sectionBg =
     surfaceVariant === 'white'
-      ? 'bg-light-surface-container-lowest'
-      : 'border-t border-light-outline-variant bg-bloom-white';
+      ? 'bg-[#FCF9EC]'
+      : 'bg-bloom-white';
 
   const cardBg =
     surfaceVariant === 'white'
@@ -99,26 +99,26 @@ export function EnquirySection({
   const inputBg =
     surfaceVariant === 'white'
       ? 'bg-light-surface-container-lowest'
-      : 'bg-bloom-white';
+      : 'bg-[#FCF9EC]';
 
   return (
     <section id="enquiry" className={`${sectionBg} py-16`}>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:col-span-5">
           <div className="flex flex-col gap-4">
-            <p className="text-[13px] font-semibold tracking-wide text-primary-30">
-              Enquiry &amp; Registration
+            <p className="text-[16px] font-semibold tracking-wide text-primary-30">
+              Enquiry &amp; registration
             </p>
-            <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+            <h2 className="text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
               {heading}
             </h2>
-            <p className="text-base leading-[26px] text-light-on-surface-variant text-pretty">
+            <p className="text-[20px] leading-[30px] text-light-on-surface-variant text-pretty">
               {description}
             </p>
           </div>
 
           <div
-            className={`flex flex-col gap-4 rounded-[16px] border border-light-outline-variant ${cardBg} p-6`}
+            className={`flex flex-col gap-4 rounded-[10px] py-8 `}
           >
             <div className="flex items-center gap-4">
               <Mail className="h-5 w-5 shrink-0 text-primary-30" aria-hidden="true" />
@@ -128,33 +128,51 @@ export function EnquirySection({
                 </p>
                 <a
                   href={`mailto:${FLOREO_CONTACT.email}`}
-                  className="text-base font-semibold text-prime-gray transition-colors hover:text-primary-30"
+                  className="text-base font-semibold transition-colors hover:text-primary-30"
                 >
                   {FLOREO_CONTACT.email}
                 </a>
               </div>
             </div>
+
             <div className="flex items-center gap-4">
               <Phone className="h-5 w-5 shrink-0 text-primary-30" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-light-on-surface-variant">
                   Phone
                 </p>
-                <p className="text-base font-semibold text-prime-gray tabular-nums">
+                <p className="text-base font-semibold tabular-nums">
                   {FLOREO_CONTACT.phone}
                 </p>
               </div>
             </div>
+
+            {/* <div className="flex items-center gap-4">
+              <MessageCircle className="h-5 w-5 shrink-0 text-primary-30" aria-hidden="true" />
+              <div>
+                <p className="text-xs font-semibold text-light-on-surface-variant">
+                  WhatsApp
+                </p>
+                <a
+                  href={`https://wa.me/${FLOREO_CONTACT.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base font-semibold transition-colors hover:text-primary-30"
+                >
+                  {FLOREO_CONTACT.whatsapp}
+                </a>
+              </div>
+            </div> */}
           </div>
         </div>
 
         <div
-          className={`rounded-[16px] border border-light-outline-variant ${cardBg} p-8 lg:col-span-7`}
+          className={`rounded-[10px] p-8 lg:col-span-7`}
         >
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-prime-gray">
+                <span className="text-[13px] font-semibold ">
                   Full Name
                 </span>
                 <input
@@ -163,12 +181,12 @@ export function EnquirySection({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className={`w-full rounded-[12px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+                  className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-prime-gray">
+                <span className="text-[13px] font-semibold ">
                   Email Address
                 </span>
                 <input
@@ -178,14 +196,14 @@ export function EnquirySection({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="clinician@example.org"
                   inputMode="email"
-                  className={`w-full rounded-[12px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+                  className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
                 />
               </label>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-prime-gray">
+                <span className="text-[13px] font-semibold ">
                   Phone Number
                 </span>
                 <input
@@ -195,19 +213,19 @@ export function EnquirySection({
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98000 00000"
                   inputMode="tel"
-                  className={`w-full rounded-[12px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+                  className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-prime-gray">
+                <span className="text-[13px] font-semibold ">
                   Training Interested In
                 </span>
                 <select
                   required
                   value={selectedInterest}
                   onChange={(e) => onInterestChange(e.target.value)}
-                  className={`w-full rounded-[12px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base text-prime-gray focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+                  className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
                 >
                   <option value="" disabled>
                     Select an option
@@ -222,7 +240,7 @@ export function EnquirySection({
             </div>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-prime-gray">
+              <span className="text-[13px] font-semibold ">
                 Message
               </span>
               <textarea
@@ -230,7 +248,7 @@ export function EnquirySection({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your clinical role, team size, or questions..."
-                className={`w-full rounded-[12px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+                className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
               />
             </label>
 
@@ -238,7 +256,7 @@ export function EnquirySection({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-7 py-3.5 text-[15px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
+                className="ctaBtn gap-2 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
               >
                 {isSubmitting ? 'Submitting...' : 'Send Enquiry'}
               </button>
@@ -247,7 +265,7 @@ export function EnquirySection({
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-[12px] border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+                className="rounded-[10px] border border-red-300 bg-red-50 p-4 text-sm text-red-900"
               >
                 {errorMsg}
               </div>
@@ -256,9 +274,9 @@ export function EnquirySection({
             {displayedFeedback && (
               <div
                 role="status"
-                className="rounded-[12px] border border-blossom-green bg-secondary-95 p-4"
+                className="rounded-[10px] border border-blossom-green bg-secondary-95 p-4"
               >
-                <p className="text-base font-semibold text-prime-gray">
+                <p className="text-base font-semibold ">
                   {displayedFeedback.title}
                 </p>
                 <p className="mt-1 text-sm text-light-on-surface-variant">

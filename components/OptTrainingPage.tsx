@@ -31,6 +31,8 @@ import { ResilientImage } from './ResilientImage';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { VideoModal } from './VideoModal';
+import { useEffect, useRef } from "react";
+
 
 function CurriculumIcon({ kind }: { kind: 'speech' | 'motor' | 'feeding' | 'notes' }) {
   switch (kind) {
@@ -50,6 +52,35 @@ export function OptTrainingPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
   const [testimonialOffset, setTestimonialOffset] = useState<number>(0);
+  const [isVideoPaused, setIsVideoPaused] = useState<boolean>(false);
+  const videoScrollRef = useRef<HTMLDivElement | null>(null);
+
+  function scrollVideos(direction: 'left' | 'right') {
+    const container = videoScrollRef.current;
+    if (!container) return;
+    const step = 312;
+    if (direction === 'right') {
+      const atEnd =
+        container.scrollLeft + container.clientWidth >= container.scrollWidth - 8;
+      if (atEnd) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else if (container.scrollLeft <= 8) {
+      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+    } else {
+      container.scrollBy({ left: -step, behavior: 'smooth' });
+    }
+  }
+
+  useEffect(() => {
+    if (isVideoPaused || activeVideo) return;
+    const timer = window.setInterval(() => {
+      scrollVideos('right');
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [isVideoPaused, activeVideo]);
 
   const orderedTestimonials = OPT_TESTIMONIALS.map(
     (_, idx) =>
@@ -65,64 +96,71 @@ export function OptTrainingPage() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-bloom-white text-prime-gray">
+    <div id="top" className="min-h-screen bg-bloom-white ">
       <SiteHeader activeProgramme="opt" />
 
       <main>
         {/* SECTION 1: HERO SECTION */}
-        <section className="bg-bloom-white py-16 lg:py-24">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
-            <div className="flex flex-col gap-6 lg:col-span-6">
-              <p className="text-xs font-semibold tracking-wider text-primary-30">
-                International Professional Training
-              </p>
-              <h1 className="text-[32px] font-bold leading-[38px] tracking-[-0.5px] text-prime-gray text-balance md:text-[52px] md:leading-[60px] md:tracking-[-1px]">
-                Build Clinical Skills. Empower Better Communication.
-              </h1>
-              <p className="max-w-prose text-lg leading-7 text-light-on-surface-variant text-pretty">
-                Explore Oral Placement Therapy training with internationally recognised
-                TalkTools® faculty. Develop practical knowledge and techniques that
-                support speech clarity and feeding-related goals.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <a
-                  href="#upcoming-opt"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-6 py-3.5 text-[15px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
-                >
-                  Explore Upcoming Trainings
-                </a>
-                <a
-                  href="#trainer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-prime-gray bg-transparent px-6 py-3.5 text-[15px] font-semibold text-prime-gray transition-colors duration-150 hover:bg-secondary-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray whitespace-nowrap shrink-0"
-                >
-                  Meet Our Trainer
-                </a>
-              </div>
-            </div>
+        <section className="relative isolate flex min-h-[700px] w-full flex-col overflow-hidden bg-[#B2EAD3]">
 
-            <div className="relative lg:col-span-6">
-              <div className="overflow-hidden rounded-[24px] border border-light-outline-variant bg-light-surface-container-lowest p-2">
-                <ResilientImage
-                  src={IMAGES.optHeroTrainer}
-                  alt="Speech-language pathology trainer conducting a practical Oral Placement Therapy clinical training session"
-                  containerClassName="aspect-[4/3] w-full rounded-[16px]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-              </div>
+          {/* Mobile background image */}
+          <ResilientImage
+            src={IMAGES.optHeroTrainerMobile}
+            alt=""
+            containerClassName="absolute inset-0 -z-20 h-full w-full md:hidden"
+            sizes="100vw"
+            priority
+          />
 
-              <div className="mt-4 flex items-center gap-4 rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest px-6 py-4 shadow-md sm:absolute sm:bottom-6 sm:left-6 sm:mt-0">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-95 text-primary-30">
-                  <BadgeCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-light-on-surface-variant">
-                    Accredited Partner Protocol
-                  </p>
-                  <p className="text-base font-semibold text-prime-gray">
-                    Delivered through TalkTools®
-                  </p>
+          {/* Desktop / laptop background image */}
+          <ResilientImage
+            src={IMAGES.optHeroTrainer}
+            alt=""
+            containerClassName="absolute inset-0 -z-20 hidden h-full w-full md:block"
+            sizes="100vw"
+            priority
+          />
+
+          {/*banner image tint */}
+          <div className="absolute inset-0 -z-10 bg-[#0F3D30]/55" />
+
+          {/* Optional background overlay */}
+          {/* <div className="absolute inset-0 -z-10 bg-[#B2EAD3]/30" /> */}
+
+          {/* Content */}
+          <div className="relative z-10 flex flex-1 items-center">
+            <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
+
+              <div className="flex max-w-[650px] flex-col gap-2 text-[#b2ead3]">
+
+                <p className="text-[16px] font-semibold tracking-normal text-[#]">
+                  International professional training
+                </p>
+
+                <h1 className="text-[42px] font-bold leading-[1.12] tracking-[-0.5px] text-balance md:text-[76px] md:leading-[84px] md:tracking-[-1px]">
+                  Build Clinical Skills. Empower Better Communication.
+                </h1>
+
+                <p className="text-[20px] font-bold tracking-wider text-[#b2ead3]">
+                  Redefining teletherapy & training.
+                </p>
+
+                <p className="max-w-prose text-[20px] leading-[30px] text-pretty">
+                  Explore Oral Placement Therapy training with internationally recognised
+                  TalkTools® faculty. Develop practical knowledge and techniques that
+                  support speech clarity and feeding-related goals.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <a href="#upcoming-opt" className="ctaBtn">
+                    Explore Upcoming Trainings
+                  </a>
+
+                  <a href="#trainer" className="ctaBtn">
+                    Meet Our Trainer
+                  </a>
                 </div>
+
               </div>
             </div>
           </div>
@@ -131,28 +169,28 @@ export function OptTrainingPage() {
         {/* SECTION 2: ABOUT OPT */}
         <section
           id="about-opt"
-          className="border-y border-light-outline-variant bg-light-surface-container-lowest py-16"
+          className="  bg-[#FCF9EC] py-14"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
-            <div className="overflow-hidden rounded-[24px] border border-light-outline-variant bg-bloom-white p-2 lg:col-span-6">
+            <div className="overflow-hidden rounded-[10px] lg:col-span-6">
               <ResilientImage
                 src={IMAGES.optAboutTherapy}
                 alt="Speech-language pathologist demonstrating oral-motor and tactile-proprioceptive therapy tools"
-                containerClassName="aspect-[4/3] w-full rounded-[16px]"
+                containerClassName="aspect-[4/3.2] w-full "
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
 
-            <div className="flex flex-col gap-4 lg:col-span-6">
-              <p className="text-[13px] font-semibold text-primary-30">About OPT</p>
-              <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+            <div className="flex flex-col gap-3 lg:col-span-6">
+              <p className="text-[16px] font-semibold text-primary-30">About OPT</p>
+              <h2 className="text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Understanding Oral Placement Therapy
               </h2>
-              <p className="max-w-prose text-lg leading-7 text-prime-gray text-pretty">
+              <p className="max-w-prose text-[20px] leading-[30px] text-pretty">
                 Oral Placement Therapy offers an approach to developing the muscle movements
                 that underlie speech clarity and safe, effective feeding.
               </p>
-              <p className="max-w-prose text-base leading-[26px] text-light-on-surface-variant text-pretty">
+              <p className="max-w-prose text-[20px] leading-[30px] text-pretty">
                 Rather than relying solely on auditory or visual cues, OPT integrates
                 tactile-proprioceptive input into structured clinical hierarchies—helping
                 speech-language pathologists, occupational therapists, and
@@ -160,19 +198,14 @@ export function OptTrainingPage() {
                 stability and placement awareness.
               </p>
               <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 rounded-[12px] border border-light-outline-variant bg-bloom-white px-4 py-2.5">
-                  <Speech className="h-5 w-5 shrink-0 text-primary-30" aria-hidden="true" />
-                  <span className="text-[13px] font-semibold text-prime-gray">
-                    Speech-Language Pathologists
+                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-4 py-2.5">
+                  <span className="text-[18px] font-semibold ">
+                    Speech-Language
                   </span>
                 </div>
-                <div className="flex items-center gap-2.5 rounded-[12px] border border-light-outline-variant bg-bloom-white px-4 py-2.5">
-                  <Accessibility
-                    className="h-5 w-5 shrink-0 text-primary-30"
-                    aria-hidden="true"
-                  />
-                  <span className="text-[13px] font-semibold text-prime-gray">
-                    Occupational &amp; Feeding Teams
+                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-4 py-2.5">
+                  <span className="text-[18px] font-semibold ">
+                    Occupational &amp; Feeding
                   </span>
                 </div>
               </div>
@@ -181,28 +214,25 @@ export function OptTrainingPage() {
         </section>
 
         {/* SECTION 3: UPCOMING OPT TRAININGS */}
-        <section id="upcoming-opt" className="bg-bloom-white py-16">
+        <section id="upcoming-opt" className="bg-[#B2EAD3] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Upcoming Programmes
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Upcoming programmes
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                   Upcoming OPT Training Programmes
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-[22px] text-light-on-surface-variant">
-                Each cohort supports individual registration and payment links. Where dates
-                or fees are pending confirmation, enquiries reserve priority updates.
-              </p>
+
             </div>
 
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
               {OPT_COHORTS.map((cohort) => (
                 <article
                   key={cohort.id}
-                  className="flex h-full flex-col justify-between rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest p-8 transition-shadow duration-150 hover:shadow-md"
+                  className="flex h-full flex-col justify-between rounded-[10px] bg-[#FCF9EC] p-8 transition-shadow duration-150 hover:shadow-md"
                 >
                   <div>
                     <header className="mb-6">
@@ -210,41 +240,38 @@ export function OptTrainingPage() {
                         <span className="font-semibold text-primary-30">
                           {cohort.badge}
                         </span>
-                        <span className="font-mono text-sm text-light-on-surface-variant tabular-nums">
-                          {cohort.statusNote}
-                        </span>
                       </div>
-                      <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray">
+                      <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
                         {cohort.title}
                       </h3>
                     </header>
 
                     {/* Trainer Row */}
-                    <div className="mb-6 flex items-center gap-4 rounded-[12px] border border-light-outline-variant bg-bloom-white p-4">
+                    <div className="mb-6 flex items-center gap-4 rounded-[10px] bg-bloom-white p-4">
                       <ResilientImage
                         src={cohort.trainerImage}
                         alt="Monica Purdy"
-                        containerClassName="h-14 w-14 shrink-0 rounded-full"
-                        className="object-top"
+                        containerClassName="h-30 w-40 shrink-0"
+                        className="object-top rounded-[10px]"
                         sizes="56px"
                       />
                       <div>
                         <p className="text-xs font-semibold text-light-on-surface-variant">
                           {cohort.trainerRole}
                         </p>
-                        <p className="text-base font-semibold text-prime-gray">
+                        <p className="text-[18px] font-semibold">
                           {cohort.trainerName}
                         </p>
                       </div>
                     </div>
 
                     {/* Event Metadata Grid */}
-                    <dl className="mb-6 grid grid-cols-1 gap-3 border-y border-light-outline-variant py-4 sm:grid-cols-2">
+                    <dl className="mb-6 grid grid-cols-1 gap-3 py-4 sm:grid-cols-2">
                       <div>
                         <dt className="text-xs font-semibold text-light-on-surface-variant">
                           Date
                         </dt>
-                        <dd className="text-base font-semibold text-prime-gray">
+                        <dd className="text-[18px] font-semibold">
                           {cohort.date}
                         </dd>
                       </div>
@@ -252,7 +279,7 @@ export function OptTrainingPage() {
                         <dt className="text-xs font-semibold text-light-on-surface-variant">
                           Venue / Location
                         </dt>
-                        <dd className="text-base font-semibold text-prime-gray">
+                        <dd className="text-[18px] font-semibold">
                           {cohort.venue}
                         </dd>
                       </div>
@@ -260,7 +287,7 @@ export function OptTrainingPage() {
                         <dt className="text-xs font-semibold text-light-on-surface-variant">
                           Duration &amp; Mode
                         </dt>
-                        <dd className="text-base font-semibold text-prime-gray">
+                        <dd className="text-[18px] font-semibold">
                           {cohort.mode}
                         </dd>
                       </div>
@@ -268,13 +295,13 @@ export function OptTrainingPage() {
                         <dt className="text-xs font-semibold text-light-on-surface-variant">
                           Training Fee
                         </dt>
-                        <dd className="text-base font-semibold text-prime-gray">
+                        <dd className="text-[18px] font-semibold">
                           {cohort.fee}
                         </dd>
                       </div>
                     </dl>
 
-                    <p className="mb-6 text-base leading-[26px] text-light-on-surface-variant">
+                    <p className="mb-6 text-[18px] leading-[28px] text-light-on-surface-variant">
                       {cohort.description}
                     </p>
                   </div>
@@ -283,20 +310,20 @@ export function OptTrainingPage() {
                     <button
                       type="button"
                       onClick={() => handleSelectCohortAction(cohort.interestValue)}
-                      className="inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-[15px] font-semibold text-on-blossom-green transition-colors duration-150 hover:bg-primary-90 whitespace-nowrap shrink-0"
+                      className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       Register Now
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSelectCohortAction(cohort.interestValue)}
-                      className="inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-2.5 text-[15px] font-semibold text-on-prime-gray transition-colors duration-150 hover:bg-secondary-20 whitespace-nowrap shrink-0"
+                      className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       Pay Now
                     </button>
                     <a
                       href="#levels"
-                      className="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-transparent px-4 py-2.5 text-[13px] font-semibold text-prime-gray transition-colors duration-150 hover:bg-secondary-95 whitespace-nowrap shrink-0"
+                      className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       View Training Details
                     </a>
@@ -310,17 +337,17 @@ export function OptTrainingPage() {
         {/* SECTION 4: TRAINING LEVELS */}
         <section
           id="levels"
-          className="border-y border-light-outline-variant bg-secondary-95 py-16"
+          className="bg-[#FCF9EC] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                Structured Pathway
+              <p className="text-[16px] font-semibold text-primary-30">
+                Structured pathway
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Explore OPT Training Levels
               </h2>
-              <p className="mt-2 text-base leading-[26px] text-light-on-surface-variant">
+              <p className="mt-2 text-[20px] leading-[30px] text-light-on-surface-variant">
                 OPT levels can be registered for individually or completed sequentially
                 according to your clinical background and the available programme calendar.
               </p>
@@ -330,7 +357,7 @@ export function OptTrainingPage() {
               {OPT_LEVELS.map((level) => (
                 <div
                   key={level.stage}
-                  className="flex flex-col justify-between rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest p-8"
+                  className="flex flex-col justify-between rounded-[10px] bg-[#B2EAD3] p-8"
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between">
@@ -355,17 +382,16 @@ export function OptTrainingPage() {
                         />
                       )}
                     </div>
-                    <h3 className="text-[22px] font-bold leading-7 text-prime-gray">
+                    <h3 className="text-[20px] font-bold leading-7">
                       {level.title}
                     </h3>
-                    <p className="mt-2 text-base leading-[26px] text-light-on-surface-variant">
+                    <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                       {level.description}
                     </p>
                   </div>
                   <p
-                    className={`mt-6 border-t border-light-outline-variant pt-4 text-xs font-semibold ${
-                      level.highlighted ? 'text-primary-30' : 'text-light-on-surface-variant'
-                    }`}
+                    className={`mt-6 pt-4 text-xs font-semibold ${level.highlighted ? 'text-primary-30' : 'text-light-on-surface-variant'
+                      }`}
                   >
                     {level.footer}
                   </p>
@@ -376,40 +402,37 @@ export function OptTrainingPage() {
         </section>
 
         {/* SECTION 5: MEET YOUR TRAINER */}
-        <section id="trainer" className="bg-prime-gray py-16 text-on-prime-gray">
+        <section id="trainer" className="bg-prime-gray py-14 text-on-prime-gray">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[24px] border border-secondary-20 bg-secondary-10 p-2">
-                <ResilientImage
-                  src={IMAGES.trainerMonicaPurdy}
-                  alt="Monica Purdy, TalkTools Faculty Trainer"
-                  containerClassName="aspect-[3/4] w-full rounded-[16px]"
-                  className="object-top"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
-              </div>
+            <div className="lg:col-span-5 overflow-hidden rounded-[10px]">
+              <ResilientImage
+                src={IMAGES.trainerMonicaPurdy}
+                alt="Monica Purdy, TalkTools Faculty Trainer"
+                containerClassName="aspect-[4/3.5] w-full "
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
             </div>
 
             <div className="flex flex-col gap-6 lg:col-span-7">
               <div>
-                <p className="text-[13px] font-semibold text-blossom-green">
-                  Meet Your Trainer
+                <p className="text-[16px] font-semibold text-blossom-green">
+                  Meet your trainer
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-bloom-white text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-bloom-white text-balance">
                   Learn from International Faculty
                 </h2>
               </div>
 
-              <div className="border-b border-secondary-20 pb-4">
-                <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-bloom-white">
+              <div>
+                <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px] text-bloom-white">
                   Monica Purdy
                 </h3>
-                <p className="text-base font-semibold text-blossom-green">
+                <p className="text-[18px] font-semibold text-blossom-green">
                   TalkTools Faculty Trainer
                 </p>
               </div>
 
-              <p className="max-w-prose text-lg leading-7 text-secondary-90 text-pretty">
+              <p className="max-w-prose text-[20px] leading-[30px] text-secondary-90 text-pretty">
                 Monica Purdy leads Floreo Trainings&apos; Oral Placement Therapy cohorts as
                 an accredited TalkTools® Faculty Trainer, guiding speech-language
                 pathologists and clinical teams through structured, practical OPT instruction.
@@ -419,9 +442,9 @@ export function OptTrainingPage() {
               <button
                 type="button"
                 onClick={() => setActiveVideo(OPT_TRAINER_VIDEO)}
-                className="group flex flex-col items-center gap-4 rounded-[16px] border border-secondary-20 bg-secondary-20 p-4 text-left transition-colors duration-150 hover:border-blossom-green sm:flex-row"
+                className="group flex flex-col items-center gap-4 rounded-[10px] bg-secondary-20 p-4 text-left transition-colors duration-150 sm:flex-row"
               >
-                <div className="relative w-full shrink-0 overflow-hidden rounded-[12px] sm:w-44">
+                <div className="relative w-full shrink-0 overflow-hidden rounded-[10px] sm:w-44">
                   <ResilientImage
                     src={OPT_TRAINER_VIDEO.thumbnail}
                     alt={OPT_TRAINER_VIDEO.alt}
@@ -438,10 +461,10 @@ export function OptTrainingPage() {
                   <span className="text-xs font-semibold text-blossom-green">
                     Faculty Introduction Video · {OPT_TRAINER_VIDEO.duration}
                   </span>
-                  <p className="text-base font-semibold text-bloom-white">
+                  <p className="text-[18px] font-semibold text-bloom-white">
                     {OPT_TRAINER_VIDEO.shortTitle}
                   </p>
-                  <p className="text-sm leading-[22px] text-secondary-90">
+                  <p className="text-[18px] leading-[26px] text-secondary-90">
                     Preview how tactile-proprioceptive principles are taught live online.
                   </p>
                 </div>
@@ -451,16 +474,16 @@ export function OptTrainingPage() {
         </section>
 
         {/* SECTION 6: WHAT YOU WILL LEARN */}
-        <section id="learn" className="bg-light-surface-container-lowest py-16">
+        <section id="learn" className="bg-[#FCF9EC] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
-              <p className="text-[13px] font-semibold text-primary-30">
-                What You Will Learn
+              <p className="text-[16px] font-semibold text-primary-30">
+                What you will learn
               </p>
-              <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px] text-balance">
                 Practical Knowledge for Clinical Practice
               </h2>
-              <p className="mt-2 text-base leading-[26px] text-light-on-surface-variant">
+              <p className="mt-2 text-[20px] leading-[30px] text-light-on-surface-variant">
                 Training focuses on clinical reasoning, structured assessment, and practical
                 strategies that integrate into multidisciplinary care.
               </p>
@@ -470,14 +493,14 @@ export function OptTrainingPage() {
               {OPT_CURRICULUM.map((item) => (
                 <article
                   key={item.title}
-                  className="flex items-start gap-4 rounded-[16px] border border-light-outline-variant bg-bloom-white p-8"
+                  className="flex items-start gap-4 rounded-[10px] bg-[#B2EAD3] p-8"
                 >
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-secondary-95 text-primary-30">
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-secondary-95 text-primary-30">
                     <CurriculumIcon kind={item.icon} />
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-prime-gray">{item.title}</h3>
-                    <p className="mt-1 text-base leading-[26px] text-light-on-surface-variant">
+                    <h3 className="text-[20px] font-bold">{item.title}</h3>
+                    <p className="mt-1 text-[18px] leading-[28px] text-light-on-surface-variant">
                       {item.description}
                     </p>
                   </div>
@@ -490,28 +513,25 @@ export function OptTrainingPage() {
         {/* SECTION 7: WATCH OPT IN ACTION */}
         <section
           id="videos"
-          className="border-y border-light-outline-variant bg-bloom-white py-16"
+          className="bg-[#B2EAD3] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Watch OPT in Action
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Watch OPT in action
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                   Experience the Training
                 </h2>
               </div>
-              <p className="text-sm text-light-on-surface-variant">
-                Click any video thumbnail to open the interactive player.
-              </p>
             </div>
 
             {/* Featured Video */}
             <button
               type="button"
               onClick={() => setActiveVideo(OPT_FEATURED_VIDEO)}
-              className="group mb-6 grid w-full grid-cols-1 overflow-hidden rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-150 hover:shadow-md lg:grid-cols-12"
+              className="group mb-6 grid w-full grid-cols-1 overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md lg:grid-cols-12"
             >
               <div className="relative lg:col-span-7">
                 <ResilientImage
@@ -520,7 +540,7 @@ export function OptTrainingPage() {
                   containerClassName="aspect-video h-full w-full"
                   sizes="(max-width: 1024px) 100vw, 58vw"
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30  rounded-[10px]">
                   <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green shadow-md transition-transform duration-150 group-hover:scale-105">
                     <Play className="h-7 w-7 fill-current ml-0.5" aria-hidden="true" />
                   </span>
@@ -530,67 +550,96 @@ export function OptTrainingPage() {
                 <span className="text-xs font-semibold text-primary-30 tabular-nums">
                   Featured Trainer Video · {OPT_FEATURED_VIDEO.duration}
                 </span>
-                <h3 className="text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray">
+                <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
                   {OPT_FEATURED_VIDEO.shortTitle}
                 </h3>
-                <p className="text-base leading-[26px] text-light-on-surface-variant">
+                <p className="text-[18px] leading-[28px] text-light-on-surface-variant">
                   See how TalkTools® faculty walk clinicians through assessment hierarchies,
                   tool selection, and live case discussions.
                 </p>
               </div>
             </button>
 
-            {/* 4 Additional Video Thumbnails */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {OPT_VIDEOS.map((video) => (
-                <button
-                  key={video.id}
-                  type="button"
-                  onClick={() => setActiveVideo(video)}
-                  className="group flex flex-col overflow-hidden rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-150 hover:shadow-md"
-                >
-                  <div className="relative w-full">
-                    <ResilientImage
-                      src={video.thumbnail}
-                      alt={video.alt}
-                      containerClassName="aspect-video w-full"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
-                        <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+            {/* Scrollable Video Thumbnails */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsVideoPaused(true)}
+              onMouseLeave={() => setIsVideoPaused(false)}
+            >
+              <button
+                type="button"
+                aria-label="Scroll videos left"
+                onClick={() => scrollVideos('left')}
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-75 hover:bg-bloom-white md:-left-15"
+              >
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div
+                ref={videoScrollRef}
+                className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {OPT_VIDEOS.map((video) => (
+                  <button
+                    key={video.id}
+                    type="button"
+                    onClick={() => setActiveVideo(video)}
+                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[300px]"
+                  >
+                    <div className="relative w-full">
+                      <ResilientImage
+                        src={video.thumbnail}
+                        alt={video.alt}
+                        containerClassName="aspect-video w-full"
+                        sizes="(max-width: 640px) 280px, 300px"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
+                          <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <span className="absolute bottom-2 right-2 rounded-sm bg-prime-gray/85 px-2 py-0.5 font-mono text-xs font-semibold text-bloom-white tabular-nums">
+                        {video.duration}
                       </span>
                     </div>
-                    <span className="absolute bottom-2 right-2 rounded-sm bg-prime-gray/85 px-2 py-0.5 font-mono text-xs font-semibold text-bloom-white tabular-nums">
-                      {video.duration}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <p className="text-base font-semibold text-prime-gray">
-                      {video.shortTitle}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                    <div className="flex flex-1 flex-col gap-1 p-4">
+                      <p className="text-[20px] font-bold">
+                        {video.shortTitle}
+                      </p>
+                      <p className="text-[18px] leading-[26px] text-light-on-surface-variant">
+                        {video.caption}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Scroll videos right"
+                onClick={() => scrollVideos('right')}
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-15"
+              >
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </section>
 
         {/* SECTION 8: PREVIOUS OPT TRAININGS */}
-        <section id="gallery" className="bg-light-surface-container-lowest py-16">
+        <section id="gallery" className="bg-[#FCF9EC] py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Previous OPT Trainings
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Previous OPT trainings
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                   Moments from Our Previous Trainings
                 </h2>
               </div>
-              <p className="text-sm text-light-on-surface-variant">
-                Select any photograph to open it in the lightbox viewer.
-              </p>
+
+
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -599,28 +648,19 @@ export function OptTrainingPage() {
                   key={item.title}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className={`group overflow-hidden rounded-[16px] border border-light-outline-variant bg-bloom-white text-left focus-visible:outline-2 focus-visible:outline-prime-gray ${
-                    item.wide ? 'sm:col-span-2 lg:col-span-2' : ''
-                  }`}
+                  className="group flex h-full w-full flex-col overflow-hidden bg-[#B2EAD3] text-left focus-visible:outline-2 focus-visible:outline-prime-gray rounded-[10px]"
                 >
                   <ResilientImage
                     src={item.src}
                     alt={item.alt}
-                    containerClassName={
-                      item.wide
-                        ? 'aspect-[4/3] w-full lg:aspect-[16/6]'
-                        : 'aspect-[4/3] w-full'
-                    }
-                    className="transition-transform duration-200 group-hover:scale-[1.02]"
-                    sizes={
-                      item.wide
-                        ? '(max-width: 1024px) 100vw, 66vw'
-                        : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-                    }
+                    containerClassName="aspect-square w-full shrink-0 overflow-hidden"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="p-4">
-                    <p className="text-base font-semibold text-prime-gray">{item.title}</p>
-                    <p className="text-sm text-light-on-surface-variant">
+
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="text-[18px] font-semibold">{item.title}</p>
+                    <p className="text-[18px] text-light-on-surface-variant">
                       {item.subtitle}
                     </p>
                   </div>
@@ -633,15 +673,15 @@ export function OptTrainingPage() {
         {/* SECTION 9: PARTICIPANT TESTIMONIALS */}
         <section
           id="testimonials"
-          className="border-y border-light-outline-variant bg-secondary-95 py-16"
+          className="bg-[#B2EAD3] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[13px] font-semibold text-primary-30">
-                  Participant Testimonials
+                <p className="text-[16px] font-semibold text-primary-30">
+                  Participant testimonials
                 </p>
-                <h2 className="mt-1 text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-prime-gray md:text-[36px] md:leading-[44px] md:tracking-[-0.5px]">
+                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
                   What Our Participants Say
                 </h2>
               </div>
@@ -656,7 +696,7 @@ export function OptTrainingPage() {
                         (prev - 1 + OPT_TESTIMONIALS.length) % OPT_TESTIMONIALS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-prime-gray transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -666,7 +706,7 @@ export function OptTrainingPage() {
                   onClick={() =>
                     setTestimonialOffset((prev) => (prev + 1) % OPT_TESTIMONIALS.length)
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-prime-gray transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -677,12 +717,12 @@ export function OptTrainingPage() {
               {orderedTestimonials.map((item) => (
                 <blockquote
                   key={item.id}
-                  className="flex flex-col justify-between gap-6 rounded-[16px] border border-light-outline-variant bg-light-surface-container-lowest p-8"
+                  className="flex flex-col justify-between gap-6 bg-[#FCF9EC] p-8 rounded-[10px]"
                 >
-                  <p className="text-base leading-[26px] text-prime-gray text-pretty">
+                  <p className="text-[18px] leading-[28px] text-pretty">
                     {item.quote}
                   </p>
-                  <footer className="flex items-center gap-4 border-t border-light-outline-variant pt-4">
+                  <footer className="flex items-center gap-4 pt-4">
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
@@ -691,8 +731,8 @@ export function OptTrainingPage() {
                       sizes="48px"
                     />
                     <div>
-                      <p className="text-base font-semibold text-prime-gray">{item.role}</p>
-                      <p className="text-sm text-light-on-surface-variant">{item.org}</p>
+                      <p className="text-[18px] font-semibold">{item.role}</p>
+                      <p className="text-[18px] text-light-on-surface-variant">{item.org}</p>
                     </div>
                   </footer>
                 </blockquote>

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { OptTrainingPage } from '@/components/OptTrainingPage';
+import { TrainingsIndexPage } from '@/components/TrainingsIndexPage';
 
 export const metadata: Metadata = {
-  title: 'OPT – Oral Placement Therapy | Floreo Trainings',
+  title: 'Floreo Trainings | OPT & PECS® International Programmes',
   description:
-    'Explore Oral Placement Therapy training with internationally recognised TalkTools® faculty through Floreo Trainings.',
+    'Explore accredited Oral Placement Therapy (OPT) and PECS® Level 1 Foundation Training programmes through Floreo Trainings.',
 };
 
 export default function HomePage() {
-  return <OptTrainingPage />;
+  return <TrainingsIndexPage />;
 }

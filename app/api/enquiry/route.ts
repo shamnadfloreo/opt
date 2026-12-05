@@ -6,7 +6,7 @@ interface EnquiryPayload {
   phone?: string;
   interest?: string;
   message?: string;
-  programme?: 'OPT' | 'PECS';
+  programme?: 'OPT' | 'PECS' | 'GENERAL';
 }
 
 export async function POST(req: NextRequest) {
@@ -17,7 +17,12 @@ export async function POST(req: NextRequest) {
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
     const interest = typeof body.interest === 'string' ? body.interest.trim() : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
-    const programme = body.programme === 'PECS' ? 'PECS' : 'OPT';
+    const programme =
+      body.programme === 'PECS'
+        ? 'PECS'
+        : body.programme === 'GENERAL'
+          ? 'GEN'
+          : 'OPT';
 
     if (!name || name.length < 2) {
       return NextResponse.json(

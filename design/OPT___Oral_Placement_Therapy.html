@@ -1,114 +1,124 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OPT – Oral Placement Therapy | Floreo Trainings</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="eec9fe17b8e5ec97===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'blossom-green': '#46BC96',
-        'on-blossom-green': '#111E17',
-        'prime-gray': '#303E36',
-        'on-prime-gray': '#FCF9EC',
-        'bloom-white': '#FCF9EC',
-        'on-bloom-white': '#303E36',
-        'flo-gray': '#687A79',
-        'on-flo-gray': '#FFFFFF',
-        'primary-30': '#00513C',
-        'primary-90': '#85F8CE',
-        'primary-95': '#BBFFE2',
-        'primary-99': '#F4FFF7',
-        'secondary-10': '#111E17',
-        'secondary-20': '#26332C',
-        'secondary-90': '#D6E6DB',
-        'secondary-95': '#E5F5E9',
-        'secondary-99': '#F4FFF6',
-        'neutral-90': '#D3E6E5',
-        'neutral-95': '#E1F5F3',
-        'light-primary': '#00513C',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#E5F5E9',
-        'light-on-primary-container': '#111E17',
-        'light-secondary': '#303E36',
-        'light-on-secondary': '#FCF9EC',
-        'light-surface': '#FCF9EC',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4FFF6',
-        'light-surface-container': '#E5F5E9',
-        'light-surface-container-high': '#D6E6DB',
-        'light-on-surface': '#303E36',
-        'light-on-surface-variant': '#506261',
-        'light-outline': '#687A79',
-        'light-outline-variant': '#D6E6DB',
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'blossom-green': '#46BC96',
+            'on-blossom-green': '#111E17',
+            'prime-gray': '#303E36',
+            'on-prime-gray': '#FCF9EC',
+            'bloom-white': '#FCF9EC',
+            'on-bloom-white': '#303E36',
+            'flo-gray': '#687A79',
+            'on-flo-gray': '#FFFFFF',
+            'primary-30': '#00513C',
+            'primary-90': '#85F8CE',
+            'primary-95': '#BBFFE2',
+            'primary-99': '#F4FFF7',
+            'secondary-10': '#111E17',
+            'secondary-20': '#26332C',
+            'secondary-90': '#D6E6DB',
+            'secondary-95': '#E5F5E9',
+            'secondary-99': '#F4FFF6',
+            'neutral-90': '#D3E6E5',
+            'neutral-95': '#E1F5F3',
+            'light-primary': '#00513C',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E5F5E9',
+            'light-on-primary-container': '#111E17',
+            'light-secondary': '#303E36',
+            'light-on-secondary': '#FCF9EC',
+            'light-surface': '#FCF9EC',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F4FFF6',
+            'light-surface-container': '#E5F5E9',
+            'light-surface-container-high': '#D6E6DB',
+            'light-on-surface': '#303E36',
+            'light-on-surface-variant': '#506261',
+            'light-outline': '#687A79',
+            'light-outline-variant': '#D6E6DB',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'section-lg': '96px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Sans"', 'sans-serif'],
+            'headline': ['"Instrument Sans"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '200ms',
+            'surface-enter': '250ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
       },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '20px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'section-lg': '96px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Instrument Sans"', 'sans-serif'],
-        'headline': ['"Instrument Sans"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '200ms',
-        'surface-enter': '250ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -121,46 +131,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 </head>
-<body class="min-h-screen bg-bloom-white text-prime-gray font-body antialiased selection:bg-blossom-green selection:text-on-blossom-green">
+
+<body
+  class="min-h-screen bg-bloom-white  font-body antialiased selection:bg-blossom-green selection:text-on-blossom-green">
 
   <!-- Header -->
   <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-bloom-white">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-md px-page-margin py-gutter-md lg:px-gutter-xl">
-      <a href="#top" class="flex items-center gap-gutter-md py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2aWV3Qm94PSIwIDAgNDI5LjgyIDExNC4wNSI+PGRlZnM+PHN0eWxlPiAgICAgIC5zdDAgeyAgICAgICAgZmlsbDogIzQ2YmM5NjsgICAgICB9ICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMy42MiwyOC43MnY0LjUxSDB2MTYuMzVoMTMuNjJ2NjIuMTRoMjAuMTJ2LTYyLjE0aDEzLjZ2LTE2LjM1aC0xMy42di00LjQ1YzAtMy4xNCwzLjA0LTEwLjM4LDEwLjA2LTEwLjM4aDIxLjU5djkzLjMyaDIwLjEyVjBoLTQwLjk4QzE3LjE5LDAsMTMuNjIsMjAuNDQsMTMuNjIsMjguNzJaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMTE1LjI0IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDUiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjc5LDMwLjAyaC0yLjA2Yy0yMC44NywwLTQwLjE4LDEzLjY1LTQwLjE4LDQxLjkxdi4yMWMwLDI4LjI1LDE5LjMsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zMS00MS45MS00MC4xOC00MS45MVpNMTYyLjIsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUtLjAyLjc2LS4wMy0xMi4zLS4zMy0xOS40NC04LjY4LTE5LjQ0LTI1LjYydi0uMTNjMC0xNi45NCw3LjE0LTI1LjI5LDE5LjQ0LTI1LjYyLS4yNSwwLS41LS4wMy0uNzYtLjAzaDEuNTJjLS4yNiwwLS41LjAyLS43Ni4wMywxMi4zLjMzLDE5LjQ0LDguNjgsMTkuNDQsMjUuNjJ2LjEzWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zODkuNjQsMzAuMDJoLTIuMDZjLTIwLjg3LDAtNDAuMTgsMTMuNjUtNDAuMTgsNDEuOTF2LjIxYzAsMjguMjUsMTkuMzEsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zLTQxLjkxLTQwLjE4LTQxLjkxWk00MDguMDUsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUxLS4wMi43Ni0uMDMtMTIuMy0uMzMtMTkuNDQtOC42OC0xOS40NC0yNS42MnYtLjEzYzAtMTYuOTQsNy4xNC0yNS4yOSwxOS40NC0yNS42Mi0uMjUsMC0uNS0uMDMtLjc2LS4wM2gxLjUyYy0uMjYsMC0uNTEuMDItLjc2LjAzLDEyLjMuMzMsMTkuNDQsOC42OCwxOS40NCwyNS42MnYuMTNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTIzOC4wNCwzMC4wMmMtOC42MywwLTEzLjk3LDQuOTMtMTcuOCwxMS4zMnYtOC4xMmgtMjAuMTJ2NzguNDloMjAuMTJ2LTQ3Ljg1YzAtMTEuNDEsOC41OS0xNy41NywxOC44My0xNy44NSw0LjU4LjEyLDguNDMsMS4zNiwxMS40OCwzLjczdi0xOC40OWMtMy4zOC0uOC02Ljg4LTEuMjMtMTAuNDQtMS4yM2gtMi4wNloiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjk3LjQ2LDMwLjAyaC0xLjk5Yy0yMC4xNywwLTM4LjgzLDEzLjY1LTM4LjgzLDQxLjkxdi4yMWMwLDI4LjI1LDE4LjY2LDQxLjkxLDM4LjgzLDQxLjkxaDMuNDJjMTQuODQsMCwyOC45LTYuOTEsMzUuNzctMjEuMDZsLTE3LjQ5LTYuMzFjLTMuNSw2Ljk3LTkuOTcsMTAuNDktMTguODMsMTAuN2gtMS40M2MtMTEuNDItLjMtMTguNTgtNi44OC0yMC4wOC0yMC4xNGw1OS4yNC4wM2MuMTQtMS42NS4yMi0zLjM2LjIxLTUuMTN2LS4yMWMwLTI4LjI1LTE4LjY2LTQxLjkxLTM4LjgzLTQxLjkxWk0zMTYuMzEsNjIuMjVoLTM4LjgzYzIuMzgtMTAuNjQsOS4xOS0xNS45NywxOS40My0xNi4yNCwxMC4yNC4yNywxNy4wNyw1LjU4LDE5LjQ1LDE2LjI0aC0uMDRaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMzYxLjA5IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDQiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48L3N2Zz4=" alt="Floreo" class="h-8 w-auto sm:h-9" data-stitch-original-src="dc5c53f209f6e785===../../images/floreo-logo.svg">
-        <span class="hidden border-l border-light-outline-variant pl-gutter-md font-label text-label-md text-light-on-surface-variant sm:inline-block" data-design-text-token="label-md">OPT Trainings</span>
+    <div
+      class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-md px-page-margin py-gutter-md lg:px-gutter-xl">
+      <a href="#top"
+        class="flex items-center gap-gutter-md py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
+        <img
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2aWV3Qm94PSIwIDAgNDI5LjgyIDExNC4wNSI+PGRlZnM+PHN0eWxlPiAgICAgIC5zdDAgeyAgICAgICAgZmlsbDogIzQ2YmM5NjsgICAgICB9ICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMy42MiwyOC43MnY0LjUxSDB2MTYuMzVoMTMuNjJ2NjIuMTRoMjAuMTJ2LTYyLjE0aDEzLjZ2LTE2LjM1aC0xMy42di00LjQ1YzAtMy4xNCwzLjA0LTEwLjM4LDEwLjA2LTEwLjM4aDIxLjU5djkzLjMyaDIwLjEyVjBoLTQwLjk4QzE3LjE5LDAsMTMuNjIsMjAuNDQsMTMuNjIsMjguNzJaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMTE1LjI0IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDUiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjc5LDMwLjAyaC0yLjA2Yy0yMC44NywwLTQwLjE4LDEzLjY1LTQwLjE4LDQxLjkxdi4yMWMwLDI4LjI1LDE5LjMsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zMS00MS45MS00MC4xOC00MS45MVpNMTYyLjIsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUtLjAyLjc2LS4wMy0xMi4zLS4zMy0xOS40NC04LjY4LTE5LjQ0LTI1LjYydi0uMTNjMC0xNi45NCw3LjE0LTI1LjI5LDE5LjQ0LTI1LjYyLS4yNSwwLS41LS4wMy0uNzYtLjAzaDEuNTJjLS4yNiwwLS41LjAyLS43Ni4wMywxMi4zLjMzLDE5LjQ0LDguNjgsMTkuNDQsMjUuNjJ2LjEzWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zODkuNjQsMzAuMDJoLTIuMDZjLTIwLjg3LDAtNDAuMTgsMTMuNjUtNDAuMTgsNDEuOTF2LjIxYzAsMjguMjUsMTkuMzEsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zLTQxLjkxLTQwLjE4LTQxLjkxWk00MDguMDUsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUxLS4wMi43Ni0uMDMtMTIuMy0uMzMtMTkuNDQtOC42OC0xOS40NC0yNS42MnYtLjEzYzAtMTYuOTQsNy4xNC0yNS4yOSwxOS40NC0yNS42Mi0uMjUsMC0uNS0uMDMtLjc2LS4wM2gxLjUyYy0uMjYsMC0uNTEuMDItLjc2LjAzLDEyLjMuMzMsMTkuNDQsOC42OCwxOS40NCwyNS42MnYuMTNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTIzOC4wNCwzMC4wMmMtOC42MywwLTEzLjk3LDQuOTMtMTcuOCwxMS4zMnYtOC4xMmgtMjAuMTJ2NzguNDloMjAuMTJ2LTQ3Ljg1YzAtMTEuNDEsOC41OS0xNy41NywxOC44My0xNy44NSw0LjU4LjEyLDguNDMsMS4zNiwxMS40OCwzLjczdi0xOC40OWMtMy4zOC0uOC02Ljg4LTEuMjMtMTAuNDQtMS4yM2gtMi4wNloiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjk3LjQ2LDMwLjAyaC0xLjk5Yy0yMC4xNywwLTM4LjgzLDEzLjY1LTM4LjgzLDQxLjkxdi4yMWMwLDI4LjI1LDE4LjY2LDQxLjkxLDM4LjgzLDQxLjkxaDMuNDJjMTQuODQsMCwyOC45LTYuOTEsMzUuNzctMjEuMDZsLTE3LjQ5LTYuMzFjLTMuNSw2Ljk3LTkuOTcsMTAuNDktMTguODMsMTAuN2gtMS40M2MtMTEuNDItLjMtMTguNTgtNi44OC0yMC4wOC0yMC4xNGw1OS4yNC4wM2MuMTQtMS42NS4yMi0zLjM2LjIxLTUuMTN2LS4yMWMwLTI4LjI1LTE4LjY2LTQxLjkxLTM4LjgzLTQxLjkxWk0zMTYuMzEsNjIuMjVoLTM4LjgzYzIuMzgtMTAuNjQsOS4xOS0xNS45NywxOS40My0xNi4yNCwxMC4yNC4yNywxNy4wNyw1LjU4LDE5LjQ1LDE2LjI0aC0uMDRaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMzYxLjA5IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDQiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48L3N2Zz4="
+          alt="Floreo" class="h-8 w-auto sm:h-9"
+          data-stitch-original-src="dc5c53f209f6e785===../../images/floreo-logo.svg">
+        <span
+          class="hidden border-l border-light-outline-variant pl-gutter-md font-label text-label-md text-light-on-surface-variant sm:inline-block"
+          data-design-text-token="label-md">OPT Trainings</span>
       </a>
 
       <nav aria-label="Primary navigation" class="hidden items-center gap-gutter-lg lg:flex">
-        <a href="#about-opt" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">About OPT</a>
-        <a href="#upcoming-opt" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">Programmes</a>
-        <a href="#levels" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">Levels</a>
-        <a href="#trainer" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">Trainer</a>
-        <a href="#learn" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">Curriculum</a>
-        <a href="#gallery" class="font-label text-label-lg text-prime-gray transition-colors duration-state-change hover:text-primary-30" data-design-text-token="label-lg">Gallery</a>
+        <a href="#about-opt"
+          class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">About OPT</a>
+        <a href="#upcoming-opt"
+          class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">Programmes</a>
+        <a href="#levels"
+          class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">Levels</a>
+        <a href="#trainer"
+          class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">Trainer</a>
+        <a href="#learn" class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">Curriculum</a>
+        <a href="#gallery"
+          class="font-label text-label-lg  transition-colors duration-state-change hover:text-primary-30"
+          data-design-text-token="label-lg">Gallery</a>
       </nav>
 
       <div class="flex items-center gap-gutter-sm">
-        <a href="#upcoming-opt" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="hidden items-center justify-center gap-2 rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray sm:inline-flex">
+        <a href="#upcoming-opt" data-component-id="button-primary-compact" data-component-type="button"
+          data-component-variant="primary"
+          class="hidden items-center justify-center gap-2 rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray sm:inline-flex">
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Register Now</span>
         </a>
 
-        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-prime-gray transition-colors duration-state-change hover:bg-secondary-95 lg:hidden">
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-state-change hover:bg-secondary-95 lg:hidden">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-gutter-lg lg:hidden">
+    <div id="mobile-nav-drawer"
+      class="hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-gutter-lg lg:hidden">
       <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
-        <a href="#about-opt" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">About OPT</a>
-        <a href="#upcoming-opt" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">Upcoming Programmes</a>
-        <a href="#levels" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">OPT Levels</a>
-        <a href="#trainer" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">Meet Your Trainer</a>
-        <a href="#learn" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">What You Will Learn</a>
-        <a href="#gallery" class="mobile-nav-link font-label text-label-lg text-prime-gray py-1">Previous Trainings</a>
-        <a href="#enquiry" class="mobile-nav-link inline-flex items-center justify-center rounded-full bg-blossom-green px-6 py-3 text-on-blossom-green font-label text-label-lg mt-2">
+        <a href="#about-opt" class="mobile-nav-link font-label text-label-lg  py-1">About OPT</a>
+        <a href="#upcoming-opt" class="mobile-nav-link font-label text-label-lg  py-1">Upcoming Programmes</a>
+        <a href="#levels" class="mobile-nav-link font-label text-label-lg  py-1">OPT Levels</a>
+        <a href="#trainer" class="mobile-nav-link font-label text-label-lg  py-1">Meet Your Trainer</a>
+        <a href="#learn" class="mobile-nav-link font-label text-label-lg  py-1">What You Will Learn</a>
+        <a href="#gallery" class="mobile-nav-link font-label text-label-lg  py-1">Previous Trainings</a>
+        <a href="#enquiry"
+          class="mobile-nav-link inline-flex items-center justify-center rounded-full bg-blossom-green px-6 py-3 text-on-blossom-green font-label text-label-lg mt-2">
           <span data-design-text-token="label-lg">Send Enquiry</span>
         </a>
       </nav>
@@ -170,42 +206,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <main id="top">
     <!-- SECTION 1: HERO SECTION -->
     <section class="bg-bloom-white py-section lg:py-section-lg">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
+      <div
+        class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
         <div class="flex flex-col gap-gutter-lg lg:col-span-6">
-          <p class="font-label text-label-sm tracking-wider text-primary-30 uppercase" data-design-text-token="label-sm">
+          <p class="font-label text-label-sm tracking-wider text-primary-30 uppercase"
+            data-design-text-token="label-sm">
             INTERNATIONAL PROFESSIONAL TRAINING
           </p>
-          <h1 class="font-display text-display-lg-mobile text-prime-gray text-balance md:text-display-lg" data-design-text-token="display-lg">
+          <h1 class="font-display text-display-lg-mobile  text-balance md:text-display-lg"
+            data-design-text-token="display-lg">
             Build Clinical Skills. Empower Better Communication.
           </h1>
-          <p class="max-w-prose font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
-            Explore Oral Placement Therapy training with internationally recognised TalkTools® faculty. Develop practical knowledge and techniques that support speech clarity and feeding-related goals.
+          <p class="max-w-prose font-body text-body-lg text-light-on-surface-variant text-pretty"
+            data-design-text-token="body-lg">
+            Explore Oral Placement Therapy training with internationally recognised TalkTools® faculty. Develop
+            practical knowledge and techniques that support speech clarity and feeding-related goals.
           </p>
           <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
             <!-- COMPONENT: button-primary -->
-            <a href="#upcoming-opt" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-6 py-3.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
+            <a href="#upcoming-opt" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-6 py-3.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Upcoming Trainings</span>
             </a>
 
             <!-- COMPONENT: button-tertiary -->
-            <a href="#trainer" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-2 rounded-full border border-prime-gray bg-transparent px-6 py-3.5 text-prime-gray transition-colors duration-state-change ease-state-change hover:bg-secondary-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
+            <a href="#trainer" data-component-id="button-tertiary" data-component-type="button"
+              data-component-variant="tertiary"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-prime-gray bg-transparent px-6 py-3.5  transition-colors duration-state-change ease-state-change hover:bg-secondary-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Meet Our Trainer</span>
             </a>
           </div>
         </div>
 
         <div class="relative lg:col-span-6">
-          <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeVo0ag0XO4wnsZr-s9wfICK_dVRysflj30eSIuPMBE7aUJHiP0x3Ygcyk1IGFGgbM5kzscoayV6fPoB4JeYwbx6Emhm78bTWoJlazWUWurOnjGrpOfj9CdB14stdosqdl0XR2Vo7HcnBonKMmfDtm_gSFU1de8Q35rPc1r097w-UY1LOMU_FF9L8L18m5LPq-tH4Yl1zRrt0tqKk932IhCHpB7UZmSu7kHUYPjNW3Qp5NNxSZkxXCzeM" alt="Speech-language pathology trainer conducting a practical Oral Placement Therapy clinical training session" class="aspect-[4/3] w-full rounded-md object-cover" data-stitch-original-src="fdf8522d7539c437===../../images/opt_hero_trainer.jpg">
+          <div
+            class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCeVo0ag0XO4wnsZr-s9wfICK_dVRysflj30eSIuPMBE7aUJHiP0x3Ygcyk1IGFGgbM5kzscoayV6fPoB4JeYwbx6Emhm78bTWoJlazWUWurOnjGrpOfj9CdB14stdosqdl0XR2Vo7HcnBonKMmfDtm_gSFU1de8Q35rPc1r097w-UY1LOMU_FF9L8L18m5LPq-tH4Yl1zRrt0tqKk932IhCHpB7UZmSu7kHUYPjNW3Qp5NNxSZkxXCzeM"
+              alt="Speech-language pathology trainer conducting a practical Oral Placement Therapy clinical training session"
+              class="aspect-[4/3] w-full rounded-md object-cover"
+              data-stitch-original-src="fdf8522d7539c437===../../images/opt_hero_trainer.jpg">
           </div>
           <!-- Floating Information Card -->
-          <div class="mt-gutter-md flex items-center gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md shadow-md sm:absolute sm:bottom-6 sm:left-6 sm:mt-0">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-95 text-primary-30">
+          <div
+            class="mt-gutter-md flex items-center gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md shadow-md sm:absolute sm:bottom-6 sm:left-6 sm:mt-0">
+            <span
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-95 text-primary-30">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
             </span>
             <div>
-              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Accredited Partner Protocol</p>
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Delivered through TalkTools®</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Accredited Partner Protocol</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Delivered through TalkTools®</p>
             </div>
           </div>
         </div>
@@ -214,30 +267,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- SECTION 2: ABOUT OPT -->
     <section id="about-opt" class="border-y border-light-outline-variant bg-light-surface-container-lowest py-section">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
-        <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-bloom-white p-gutter-sm lg:col-span-6">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaTUcu0mjZy3-B9b8CmONfSRr_cbOTXPuBU53zqQIHnCggXDqjNXXWYexRgkN0qubHCJR2Nm7pYkpWC9gWrFltVEGWEi8Y8KFrDfFILNW3YJiwSbj42kyU6GNXigGaPBw0coH77roZAyvTyv9-XzXrvIVTxiY7uBRyd5Y_m9VE12KfAwaZACVIB2hsJEd7ngGtuKFDODq8RB24bAxoMce_IBL2JGs8AP3DRlNS0Dm7qVhb1H_LH_NJSOuNIg" alt="Speech-language pathologist demonstrating oral-motor and tactile-proprioceptive therapy tools" class="aspect-[4/3] w-full rounded-md object-cover" data-stitch-original-src="f0b689e99f9eaaf1===../../images/opt_about_therapy.jpg">
+      <div
+        class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
+        <div
+          class="overflow-hidden rounded-xl border border-light-outline-variant bg-bloom-white p-gutter-sm lg:col-span-6">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrBaTUcu0mjZy3-B9b8CmONfSRr_cbOTXPuBU53zqQIHnCggXDqjNXXWYexRgkN0qubHCJR2Nm7pYkpWC9gWrFltVEGWEi8Y8KFrDfFILNW3YJiwSbj42kyU6GNXigGaPBw0coH77roZAyvTyv9-XzXrvIVTxiY7uBRyd5Y_m9VE12KfAwaZACVIB2hsJEd7ngGtuKFDODq8RB24bAxoMce_IBL2JGs8AP3DRlNS0Dm7qVhb1H_LH_NJSOuNIg"
+            alt="Speech-language pathologist demonstrating oral-motor and tactile-proprioceptive therapy tools"
+            class="aspect-[4/3] w-full rounded-md object-cover"
+            data-stitch-original-src="f0b689e99f9eaaf1===../../images/opt_about_therapy.jpg">
         </div>
 
         <div class="flex flex-col gap-gutter-md lg:col-span-6">
           <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">About OPT</p>
-          <h2 class="font-headline text-headline-lg-mobile text-prime-gray text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+          <h2 class="font-headline text-headline-lg-mobile  text-balance md:text-headline-lg"
+            data-design-text-token="headline-lg">
             Understanding Oral Placement Therapy
           </h2>
-          <p class="max-w-prose font-body text-body-lg text-prime-gray text-pretty" data-design-text-token="body-lg">
-            Oral Placement Therapy offers an approach to developing the muscle movements that underlie speech clarity and safe, effective feeding.
+          <p class="max-w-prose font-body text-body-lg  text-pretty" data-design-text-token="body-lg">
+            Oral Placement Therapy offers an approach to developing the muscle movements that underlie speech clarity
+            and safe, effective feeding.
           </p>
-          <p class="max-w-prose font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-            Rather than relying solely on auditory or visual cues, OPT integrates tactile-proprioceptive input into structured clinical hierarchies—helping speech-language pathologists, occupational therapists, and multidisciplinary teams support clients who benefit from targeted oral-motor stability and placement awareness.
+          <p class="max-w-prose font-body text-body-md text-light-on-surface-variant text-pretty"
+            data-design-text-token="body-md">
+            Rather than relying solely on auditory or visual cues, OPT integrates tactile-proprioceptive input into
+            structured clinical hierarchies—helping speech-language pathologists, occupational therapists, and
+            multidisciplinary teams support clients who benefit from targeted oral-motor stability and placement
+            awareness.
           </p>
           <div class="mt-gutter-xs grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
-            <div class="flex items-center gap-gutter-sm rounded border border-light-outline-variant bg-bloom-white px-gutter-md py-gutter-sm">
-              <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">record_voice_over</span>
-              <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Speech-Language Pathologists</span>
+            <div
+              class="flex items-center gap-gutter-sm rounded border border-light-outline-variant bg-bloom-white px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-primary-30"
+                aria-hidden="true">record_voice_over</span>
+              <span class="font-label text-label-md " data-design-text-token="label-md">Speech-Language
+                Pathologists</span>
             </div>
-            <div class="flex items-center gap-gutter-sm rounded border border-light-outline-variant bg-bloom-white px-gutter-md py-gutter-sm">
-              <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">accessibility_new</span>
-              <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Occupational &amp; Feeding Teams</span>
+            <div
+              class="flex items-center gap-gutter-sm rounded border border-light-outline-variant bg-bloom-white px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-primary-30"
+                aria-hidden="true">accessibility_new</span>
+              <span class="font-label text-label-md " data-design-text-token="label-md">Occupational &amp; Feeding
+                Teams</span>
             </div>
           </div>
         </div>
@@ -249,132 +320,177 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl flex flex-col gap-gutter-sm md:flex-row md:items-end md:justify-between">
           <div class="max-w-2xl">
-            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Upcoming Programmes</p>
-            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Upcoming Programmes
+            </p>
+            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  text-balance md:text-headline-lg"
+              data-design-text-token="headline-lg">
               Upcoming OPT Training Programmes
             </h2>
           </div>
           <p class="max-w-md font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-            Each cohort supports individual registration and payment links. Where dates or fees are pending confirmation, enquiries reserve priority updates.
+            Each cohort supports individual registration and payment links. Where dates or fees are pending
+            confirmation, enquiries reserve priority updates.
           </p>
         </div>
 
         <div class="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-2">
           <!-- Event Card 1: OPT Level 1 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl transition-shadow duration-state-change hover:shadow-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="flex h-full flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl transition-shadow duration-state-change hover:shadow-md">
             <div>
               <header class="mb-gutter-lg">
                 <div class="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <span class="inline-block rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30" data-design-text-token="label-sm">OPT Level 1</span>
-                  <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Seats: Announced on release</span>
+                  <span
+                    class="inline-block rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30"
+                    data-design-text-token="label-sm">OPT Level 1</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant"
+                    data-design-text-token="mono-md">Seats: Announced on release</span>
                 </div>
-                <h3 class="font-headline text-headline-md text-prime-gray" data-design-text-token="headline-md">
+                <h3 class="font-headline text-headline-md " data-design-text-token="headline-md">
                   OPT Level 1: Assessment &amp; Programme Plan
                 </h3>
               </header>
 
               <!-- Trainer Row -->
-              <div class="mb-gutter-lg flex items-center gap-gutter-md rounded border border-light-outline-variant bg-bloom-white p-gutter-md">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw" alt="Monica Purdy" class="h-14 w-14 rounded-full object-cover object-top" data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
+              <div
+                class="mb-gutter-lg flex items-center gap-gutter-md rounded border border-light-outline-variant bg-bloom-white p-gutter-md">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw"
+                  alt="Monica Purdy" class="h-14 w-14 rounded-full object-cover object-top"
+                  data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
                 <div>
-                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Faculty Trainer</p>
-                  <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Monica Purdy · TalkTools®</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Faculty Trainer</p>
+                  <p class="font-title text-title-md " data-design-text-token="title-md">Monica Purdy · TalkTools®</p>
                 </div>
               </div>
 
               <!-- Event Metadata Grid -->
-              <dl class="mb-gutter-lg grid grid-cols-1 gap-gutter-sm border-y border-light-outline-variant py-gutter-md sm:grid-cols-2">
+              <dl
+                class="mb-gutter-lg grid grid-cols-1 gap-gutter-sm border-y border-light-outline-variant py-gutter-md sm:grid-cols-2">
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Date</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Date to be announced</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Date</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Date to be announced</dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Venue / Location</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Location to be announced</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Venue / Location</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Location to be announced</dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Duration &amp; Mode</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Duration TBA · Live Online / Hybrid</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Duration &amp; Mode</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Duration TBA · Live Online /
+                    Hybrid</dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Training Fee</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Fee announced upon release</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Training Fee</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Fee announced upon release
+                  </dd>
                 </div>
               </dl>
 
-              <p class="mb-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Foundational clinical workshop introducing oral placement assessment, tactile-proprioceptive hierarchy, and structured programme planning for speech and feeding goals.
+              <p class="mb-gutter-lg font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Foundational clinical workshop introducing oral placement assessment, tactile-proprioceptive hierarchy,
+                and structured programme planning for speech and feeding goals.
               </p>
             </div>
 
             <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
-              <a href="#enquiry" data-event-action="register" data-event-name="OPT Level 1" data-register-url class="opt-event-btn inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change hover:bg-primary-90">
+              <a href="#enquiry" data-event-action="register" data-event-name="OPT Level 1" data-register-url
+                class="opt-event-btn inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change hover:bg-primary-90">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">REGISTER NOW</span>
               </a>
-              <a href="#enquiry" data-event-action="pay" data-event-name="OPT Level 1" data-payment-url class="opt-event-btn inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-2.5 text-on-prime-gray transition-colors duration-state-change hover:bg-secondary-20">
+              <a href="#enquiry" data-event-action="pay" data-event-name="OPT Level 1" data-payment-url
+                class="opt-event-btn inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-2.5 text-on-prime-gray transition-colors duration-state-change hover:bg-secondary-20">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">PAY NOW</span>
               </a>
-              <a href="#levels" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-transparent px-4 py-2.5 text-prime-gray transition-colors duration-state-change hover:bg-secondary-95">
+              <a href="#levels"
+                class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-transparent px-4 py-2.5  transition-colors duration-state-change hover:bg-secondary-95">
                 <span class="font-label text-label-md" data-design-text-token="label-md">VIEW TRAINING DETAILS</span>
               </a>
             </footer>
           </article>
 
           <!-- Event Card 2: Subsequent / Advanced OPT -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl transition-shadow duration-state-change hover:shadow-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="flex h-full flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl transition-shadow duration-state-change hover:shadow-md">
             <div>
               <header class="mb-gutter-lg">
                 <div class="mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <span class="inline-block rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30" data-design-text-token="label-sm">Subsequent OPT Level</span>
-                  <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Cohort details pending</span>
+                  <span
+                    class="inline-block rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30"
+                    data-design-text-token="label-sm">Subsequent OPT Level</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant"
+                    data-design-text-token="mono-md">Cohort details pending</span>
                 </div>
-                <h3 class="font-headline text-headline-md text-prime-gray" data-design-text-token="headline-md">
+                <h3 class="font-headline text-headline-md " data-design-text-token="headline-md">
                   OPT Clinical Progression Workshop
                 </h3>
               </header>
 
               <!-- Trainer Row -->
-              <div class="mb-gutter-lg flex items-center gap-gutter-md rounded border border-light-outline-variant bg-bloom-white p-gutter-md">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw" alt="Monica Purdy" class="h-14 w-14 rounded-full object-cover object-top" data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
+              <div
+                class="mb-gutter-lg flex items-center gap-gutter-md rounded border border-light-outline-variant bg-bloom-white p-gutter-md">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw"
+                  alt="Monica Purdy" class="h-14 w-14 rounded-full object-cover object-top"
+                  data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
                 <div>
-                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Faculty Trainer</p>
-                  <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Monica Purdy · TalkTools®</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Faculty Trainer</p>
+                  <p class="font-title text-title-md " data-design-text-token="title-md">Monica Purdy · TalkTools®</p>
                 </div>
               </div>
 
               <!-- Event Metadata Grid -->
-              <dl class="mb-gutter-lg grid grid-cols-1 gap-gutter-sm border-y border-light-outline-variant py-gutter-md sm:grid-cols-2">
+              <dl
+                class="mb-gutter-lg grid grid-cols-1 gap-gutter-sm border-y border-light-outline-variant py-gutter-md sm:grid-cols-2">
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Date</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Date to be announced</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Date</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Date to be announced</dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Venue / Location</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Location to be announced</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Venue / Location</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Location to be announced</dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Duration &amp; Mode</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Duration TBA · Live Online</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Duration &amp; Mode</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Duration TBA · Live Online
+                  </dd>
                 </div>
                 <div>
-                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Training Fee</dt>
-                  <dd class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Fee announced upon release</dd>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                    Training Fee</dt>
+                  <dd class="font-title text-title-md " data-design-text-token="title-md">Fee announced upon release
+                  </dd>
                 </div>
               </dl>
 
-              <p class="mb-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Designed for practitioners continuing along the OPT training pathway, extending clinical application across complex speech and feeding caseloads.
+              <p class="mb-gutter-lg font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Designed for practitioners continuing along the OPT training pathway, extending clinical application
+                across complex speech and feeding caseloads.
               </p>
             </div>
 
             <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
-              <a href="#enquiry" data-event-action="register" data-event-name="Other OPT Levels" data-register-url class="opt-event-btn inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change hover:bg-primary-90">
+              <a href="#enquiry" data-event-action="register" data-event-name="Other OPT Levels" data-register-url
+                class="opt-event-btn inline-flex items-center justify-center rounded-full bg-blossom-green px-5 py-2.5 text-on-blossom-green transition-colors duration-state-change hover:bg-primary-90">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">REGISTER NOW</span>
               </a>
-              <a href="#enquiry" data-event-action="pay" data-event-name="Other OPT Levels" data-payment-url class="opt-event-btn inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-2.5 text-on-prime-gray transition-colors duration-state-change hover:bg-secondary-20">
+              <a href="#enquiry" data-event-action="pay" data-event-name="Other OPT Levels" data-payment-url
+                class="opt-event-btn inline-flex items-center justify-center rounded-full bg-prime-gray px-5 py-2.5 text-on-prime-gray transition-colors duration-state-change hover:bg-secondary-20">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">PAY NOW</span>
               </a>
-              <a href="#levels" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-transparent px-4 py-2.5 text-prime-gray transition-colors duration-state-change hover:bg-secondary-95">
+              <a href="#levels"
+                class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-transparent px-4 py-2.5  transition-colors duration-state-change hover:bg-secondary-95">
                 <span class="font-label text-label-md" data-design-text-token="label-md">VIEW TRAINING DETAILS</span>
               </a>
             </footer>
@@ -388,59 +504,81 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl max-w-2xl">
           <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Structured Pathway</p>
-          <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+          <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  text-balance md:text-headline-lg"
+            data-design-text-token="headline-lg">
             Explore OPT Training Levels
           </h2>
           <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-            OPT levels can be registered for individually or completed sequentially according to your clinical background and the available programme calendar.
+            OPT levels can be registered for individually or completed sequentially according to your clinical
+            background and the available programme calendar.
           </p>
         </div>
 
         <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
-          <div class="relative flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+          <div
+            class="relative flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
             <div>
               <div class="mb-gutter-md flex items-center justify-between">
-                <span class="rounded-full bg-blossom-green px-3 py-1 font-label text-label-sm text-on-blossom-green" data-design-text-token="label-sm">Stage 1</span>
-                <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">arrow_forward</span>
+                <span class="rounded-full bg-blossom-green px-3 py-1 font-label text-label-sm text-on-blossom-green"
+                  data-design-text-token="label-sm">Stage 1</span>
+                <span class="material-symbols-outlined text-title-lg text-primary-30"
+                  aria-hidden="true">arrow_forward</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-prime-gray" data-design-text-token="headline-sm">OPT Level 1</h3>
-              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Core foundation introducing oral placement assessment, tactile-proprioceptive principles, and structured programme planning.
+              <h3 class="font-headline text-headline-sm " data-design-text-token="headline-sm">OPT Level 1</h3>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Core foundation introducing oral placement assessment, tactile-proprioceptive principles, and structured
+                programme planning.
               </p>
             </div>
-            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-primary-30" data-design-text-token="label-sm">
+            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-primary-30"
+              data-design-text-token="label-sm">
               Open for individual registration
             </p>
           </div>
 
-          <div class="relative flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+          <div
+            class="relative flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
             <div>
               <div class="mb-gutter-md flex items-center justify-between">
-                <span class="rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30" data-design-text-token="label-sm">Stage 2</span>
-                <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">arrow_forward</span>
+                <span class="rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30"
+                  data-design-text-token="label-sm">Stage 2</span>
+                <span class="material-symbols-outlined text-title-lg text-primary-30"
+                  aria-hidden="true">arrow_forward</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-prime-gray" data-design-text-token="headline-sm">Intermediate OPT Levels</h3>
-              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Sequential clinical progression modules announced by Floreo Trainings based on cohort demand and faculty scheduling.
+              <h3 class="font-headline text-headline-sm " data-design-text-token="headline-sm">Intermediate OPT Levels
+              </h3>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Sequential clinical progression modules announced by Floreo Trainings based on cohort demand and faculty
+                scheduling.
               </p>
             </div>
-            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-light-on-surface-variant"
+              data-design-text-token="label-sm">
               Syllabus shared per announced cohort
             </p>
           </div>
 
-          <div class="flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+          <div
+            class="flex flex-col justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
             <div>
               <div class="mb-gutter-md flex items-center justify-between">
-                <span class="rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30" data-design-text-token="label-sm">Stage 3</span>
-                <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">check_circle</span>
+                <span class="rounded-full bg-secondary-95 px-3 py-1 font-label text-label-sm text-primary-30"
+                  data-design-text-token="label-sm">Stage 3</span>
+                <span class="material-symbols-outlined text-title-lg text-primary-30"
+                  aria-hidden="true">check_circle</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-prime-gray" data-design-text-token="headline-sm">Advanced Clinical Practice</h3>
-              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Continued specialisation and case integration for experienced clinicians completing sequential OPT training pathways.
+              <h3 class="font-headline text-headline-sm " data-design-text-token="headline-sm">Advanced Clinical
+                Practice</h3>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Continued specialisation and case integration for experienced clinicians completing sequential OPT
+                training pathways.
               </p>
             </div>
-            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <p class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md font-label text-label-sm text-light-on-surface-variant"
+              data-design-text-token="label-sm">
               Available per published programme
             </p>
           </div>
@@ -450,44 +588,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- SECTION 5: MEET YOUR TRAINER (Prime Gray + Blossom Green) -->
     <section id="trainer" class="bg-prime-gray py-section text-on-prime-gray">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
+      <div
+        class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
         <div class="lg:col-span-5">
           <div class="overflow-hidden rounded-xl border border-secondary-20 bg-secondary-10 p-gutter-sm">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw" alt="Monica Purdy, TalkTools Faculty Trainer" class="aspect-[3/4] w-full rounded-md object-cover object-top" data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrC_F0AsRi7OHYhMD9xkgHHQbidBiim4e1iKv3yOCp6-I-_uoV6KzMBLYsGBILwDBOFdaTA2YJtG9bb5zDArNz_yWNt2Fwj-YMLBgv9ICmnpaMDYt9wtdoCLZFJ_CEKyCjEBstUBqFUD0VtF-Xa0gdkUa6-Jev99cRBHfV572KSmCUg1Fc63S5uIfVfvYgEUkJmhZyfwvrMNEqx-eMKkyJ-iYcklSf3Nk1-zr8SxNR82z87wg9A15P-PgHGtwpxbuw"
+              alt="Monica Purdy, TalkTools Faculty Trainer"
+              class="aspect-[3/4] w-full rounded-md object-cover object-top"
+              data-stitch-original-src="6e6a0082e166b591===../../images/trainer_monica_purdy.jpg">
           </div>
         </div>
 
         <div class="flex flex-col gap-gutter-lg lg:col-span-7">
           <div>
-            <p class="font-label text-label-md text-blossom-green" data-design-text-token="label-md">Meet Your Trainer</p>
-            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-bloom-white text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-blossom-green" data-design-text-token="label-md">Meet Your Trainer
+            </p>
+            <h2
+              class="mt-gutter-xs font-headline text-headline-lg-mobile text-bloom-white text-balance md:text-headline-lg"
+              data-design-text-token="headline-lg">
               Learn from International Faculty
             </h2>
           </div>
 
           <div class="border-l-2 border-blossom-green pl-gutter-lg">
-            <h3 class="font-headline text-headline-md text-bloom-white" data-design-text-token="headline-md">Monica Purdy</h3>
-            <p class="font-title text-title-md text-blossom-green" data-design-text-token="title-md">TalkTools Faculty Trainer</p>
+            <h3 class="font-headline text-headline-md text-bloom-white" data-design-text-token="headline-md">Monica
+              Purdy</h3>
+            <p class="font-title text-title-md text-blossom-green" data-design-text-token="title-md">TalkTools Faculty
+              Trainer</p>
           </div>
 
           <p class="max-w-prose font-body text-body-lg text-secondary-90 text-pretty" data-design-text-token="body-lg">
-            Monica Purdy leads Floreo Trainings&#39; Oral Placement Therapy cohorts as an accredited TalkTools® Faculty Trainer, guiding speech-language pathologists and clinical teams through structured, practical OPT instruction.
+            Monica Purdy leads Floreo Trainings&#39; Oral Placement Therapy cohorts as an accredited TalkTools® Faculty
+            Trainer, guiding speech-language pathologists and clinical teams through structured, practical OPT
+            instruction.
           </p>
 
           <!-- Featured Trainer Video Preview Card -->
-          <button type="button" data-video-title="Monica Purdy: Introduction to Oral Placement Therapy Training" data-video-duration="03:45" data-video-caption="TalkTools Faculty Trainer Monica Purdy introduces the clinical goals and practical structure of OPT training." class="video-trigger group flex flex-col items-center gap-gutter-md rounded-md border border-secondary-20 bg-secondary-20 p-gutter-md text-left transition-colors duration-state-change hover:border-blossom-green sm:flex-row">
+          <button type="button" data-video-title="Monica Purdy: Introduction to Oral Placement Therapy Training"
+            data-video-duration="03:45"
+            data-video-caption="TalkTools Faculty Trainer Monica Purdy introduces the clinical goals and practical structure of OPT training."
+            class="video-trigger group flex flex-col items-center gap-gutter-md rounded-md border border-secondary-20 bg-secondary-20 p-gutter-md text-left transition-colors duration-state-change hover:border-blossom-green sm:flex-row">
             <div class="relative w-full shrink-0 overflow-hidden rounded sm:w-44">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A" alt="Monica Purdy training video thumbnail" class="aspect-video w-full object-cover" data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A"
+                alt="Monica Purdy training video thumbnail" class="aspect-video w-full object-cover"
+                data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
               <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/40">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
+                <span
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
                 </span>
               </div>
             </div>
             <div class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-blossom-green" data-design-text-token="label-sm">Faculty Introduction Video</span>
-              <p class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">Watch Monica Purdy on OPT Clinical Practice</p>
-              <p class="font-body text-body-sm text-secondary-90" data-design-text-token="body-sm">Preview how tactile-proprioceptive principles are taught live online.</p>
+              <span class="font-label text-label-sm text-blossom-green" data-design-text-token="label-sm">Faculty
+                Introduction Video</span>
+              <p class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">Watch Monica Purdy
+                on OPT Clinical Practice</p>
+              <p class="font-body text-body-sm text-secondary-90" data-design-text-token="body-sm">Preview how
+                tactile-proprioceptive principles are taught live online.</p>
             </div>
           </button>
         </div>
@@ -499,59 +659,79 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl max-w-2xl">
           <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">What You Will Learn</p>
-          <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+          <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  text-balance md:text-headline-lg"
+            data-design-text-token="headline-lg">
             Practical Knowledge for Clinical Practice
           </h2>
           <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-            Training focuses on clinical reasoning, structured assessment, and practical strategies that integrate into multidisciplinary care.
+            Training focuses on clinical reasoning, structured assessment, and practical strategies that integrate into
+            multidisciplinary care.
           </p>
         </div>
 
         <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-          <article class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
+          <article
+            class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
+            <span
+              class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">graphic_eq</span>
             </span>
             <div>
-              <h3 class="font-title text-title-lg text-prime-gray" data-design-text-token="title-lg">Speech clarity support</h3>
-              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Understand how jaw, lip, and tongue stability contribute to speech sound production and how tactile cues support articulation goals.
+              <h3 class="font-title text-title-lg " data-design-text-token="title-lg">Speech clarity support</h3>
+              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Understand how jaw, lip, and tongue stability contribute to speech sound production and how tactile cues
+                support articulation goals.
               </p>
             </div>
           </article>
 
-          <article class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
+          <article
+            class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
+            <span
+              class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">accessibility_new</span>
             </span>
             <div>
-              <h3 class="font-title text-title-lg text-prime-gray" data-design-text-token="title-lg">Oral-motor movement development</h3>
-              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Learn systematic observation of oral-motor strength, grading, and dissociation to inform individualised therapy planning.
+              <h3 class="font-title text-title-lg " data-design-text-token="title-lg">Oral-motor movement development
+              </h3>
+              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Learn systematic observation of oral-motor strength, grading, and dissociation to inform individualised
+                therapy planning.
               </p>
             </div>
           </article>
 
-          <article class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
+          <article
+            class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
+            <span
+              class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">restaurant</span>
             </span>
             <div>
-              <h3 class="font-title text-title-lg text-prime-gray" data-design-text-token="title-lg">Feeding-related strategies</h3>
-              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Explore structured techniques that support safe, efficient biting, chewing, and swallowing readiness within clinical scope.
+              <h3 class="font-title text-title-lg " data-design-text-token="title-lg">Feeding-related strategies</h3>
+              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Explore structured techniques that support safe, efficient biting, chewing, and swallowing readiness
+                within clinical scope.
               </p>
             </div>
           </article>
 
-          <article class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
-            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
+          <article
+            class="flex items-start gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-xl">
+            <span
+              class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-secondary-95 text-primary-30">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">clinical_notes</span>
             </span>
             <div>
-              <h3 class="font-title text-title-lg text-prime-gray" data-design-text-token="title-lg">Practical clinical application</h3>
-              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Sequence tools, document measurable clinical observations, and coach caregivers on consistent home-programme implementation.
+              <h3 class="font-title text-title-lg " data-design-text-token="title-lg">Practical clinical application
+              </h3>
+              <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">
+                Sequence tools, document measurable clinical observations, and coach caregivers on consistent
+                home-programme implementation.
               </p>
             </div>
           </article>
@@ -564,8 +744,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl flex flex-col gap-gutter-sm md:flex-row md:items-end md:justify-between">
           <div class="max-w-2xl">
-            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Watch OPT in Action</p>
-            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Watch OPT in Action
+            </p>
+            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  md:text-headline-lg"
+              data-design-text-token="headline-lg">
               Experience the Training
             </h2>
           </div>
@@ -575,85 +757,127 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Featured Video -->
-        <button type="button" data-video-title="Experience OPT: Featured Faculty Session Overview" data-video-duration="04:20" data-video-caption="Featured trainer session demonstrating how Oral Placement Therapy principles are taught and applied." class="video-trigger group mb-gutter-lg grid w-full grid-cols-1 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md lg:grid-cols-12">
+        <button type="button" data-video-title="Experience OPT: Featured Faculty Session Overview"
+          data-video-duration="04:20"
+          data-video-caption="Featured trainer session demonstrating how Oral Placement Therapy principles are taught and applied."
+          class="video-trigger group mb-gutter-lg grid w-full grid-cols-1 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md lg:grid-cols-12">
           <div class="relative lg:col-span-7">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A" alt="Featured OPT training video" class="aspect-video h-full w-full object-cover" data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A"
+              alt="Featured OPT training video" class="aspect-video h-full w-full object-cover"
+              data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
             <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-              <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green shadow-md transition-transform duration-state-change group-hover:scale-105">
+              <span
+                class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green shadow-md transition-transform duration-state-change group-hover:scale-105">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
               </span>
             </div>
           </div>
           <div class="flex flex-col justify-center gap-gutter-md p-gutter-xl lg:col-span-5">
-            <span class="font-label text-label-sm text-primary-30" data-design-text-token="label-sm">Featured Trainer Video · 04:20</span>
-            <h3 class="font-headline text-headline-md text-prime-gray" data-design-text-token="headline-md">
+            <span class="font-label text-label-sm text-primary-30" data-design-text-token="label-sm">Featured Trainer
+              Video · 04:20</span>
+            <h3 class="font-headline text-headline-md " data-design-text-token="headline-md">
               Inside an International OPT Workshop
             </h3>
             <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              See how TalkTools® faculty walk clinicians through assessment hierarchies, tool selection, and live case discussions.
+              See how TalkTools® faculty walk clinicians through assessment hierarchies, tool selection, and live case
+              discussions.
             </p>
           </div>
         </button>
 
         <!-- 4 Additional Video Thumbnails -->
         <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
-          <button type="button" data-video-title="Trainer Explanations: Oral-Motor Foundations" data-video-duration="02:35" data-video-caption="Faculty explanation of tactile-proprioceptive cues in speech and feeding." class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
+          <button type="button" data-video-title="Trainer Explanations: Oral-Motor Foundations"
+            data-video-duration="02:35"
+            data-video-caption="Faculty explanation of tactile-proprioceptive cues in speech and feeding."
+            class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
             <div class="relative w-full">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeVo0ag0XO4wnsZr-s9wfICK_dVRysflj30eSIuPMBE7aUJHiP0x3Ygcyk1IGFGgbM5kzscoayV6fPoB4JeYwbx6Emhm78bTWoJlazWUWurOnjGrpOfj9CdB14stdosqdl0XR2Vo7HcnBonKMmfDtm_gSFU1de8Q35rPc1r097w-UY1LOMU_FF9L8L18m5LPq-tH4Yl1zRrt0tqKk932IhCHpB7UZmSu7kHUYPjNW3Qp5NNxSZkxXCzeM" alt="Trainer explanations video thumbnail" class="aspect-video w-full object-cover" data-stitch-original-src="fdf8522d7539c437===../../images/opt_hero_trainer.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCeVo0ag0XO4wnsZr-s9wfICK_dVRysflj30eSIuPMBE7aUJHiP0x3Ygcyk1IGFGgbM5kzscoayV6fPoB4JeYwbx6Emhm78bTWoJlazWUWurOnjGrpOfj9CdB14stdosqdl0XR2Vo7HcnBonKMmfDtm_gSFU1de8Q35rPc1r097w-UY1LOMU_FF9L8L18m5LPq-tH4Yl1zRrt0tqKk932IhCHpB7UZmSu7kHUYPjNW3Qp5NNxSZkxXCzeM"
+                alt="Trainer explanations video thumbnail" class="aspect-video w-full object-cover"
+                data-stitch-original-src="fdf8522d7539c437===../../images/opt_hero_trainer.jpg">
               <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
                 </span>
               </div>
-              <span class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white" data-design-text-token="label-sm">02:35</span>
+              <span
+                class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white"
+                data-design-text-token="label-sm">02:35</span>
             </div>
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Trainer Explanations</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Trainer Explanations</p>
             </div>
           </button>
 
-          <button type="button" data-video-title="Practical Demonstrations: Tool Hierarchy" data-video-duration="03:10" data-video-caption="Step-by-step demonstration of clinical oral placement assessment techniques." class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
+          <button type="button" data-video-title="Practical Demonstrations: Tool Hierarchy" data-video-duration="03:10"
+            data-video-caption="Step-by-step demonstration of clinical oral placement assessment techniques."
+            class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
             <div class="relative w-full">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaTUcu0mjZy3-B9b8CmONfSRr_cbOTXPuBU53zqQIHnCggXDqjNXXWYexRgkN0qubHCJR2Nm7pYkpWC9gWrFltVEGWEi8Y8KFrDfFILNW3YJiwSbj42kyU6GNXigGaPBw0coH77roZAyvTyv9-XzXrvIVTxiY7uBRyd5Y_m9VE12KfAwaZACVIB2hsJEd7ngGtuKFDODq8RB24bAxoMce_IBL2JGs8AP3DRlNS0Dm7qVhb1H_LH_NJSOuNIg" alt="Practical demonstrations video thumbnail" class="aspect-video w-full object-cover" data-stitch-original-src="f0b689e99f9eaaf1===../../images/opt_about_therapy.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBaTUcu0mjZy3-B9b8CmONfSRr_cbOTXPuBU53zqQIHnCggXDqjNXXWYexRgkN0qubHCJR2Nm7pYkpWC9gWrFltVEGWEi8Y8KFrDfFILNW3YJiwSbj42kyU6GNXigGaPBw0coH77roZAyvTyv9-XzXrvIVTxiY7uBRyd5Y_m9VE12KfAwaZACVIB2hsJEd7ngGtuKFDODq8RB24bAxoMce_IBL2JGs8AP3DRlNS0Dm7qVhb1H_LH_NJSOuNIg"
+                alt="Practical demonstrations video thumbnail" class="aspect-video w-full object-cover"
+                data-stitch-original-src="f0b689e99f9eaaf1===../../images/opt_about_therapy.jpg">
               <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
                 </span>
               </div>
-              <span class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white" data-design-text-token="label-sm">03:10</span>
+              <span
+                class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white"
+                data-design-text-token="label-sm">03:10</span>
             </div>
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Practical Demonstrations</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Practical Demonstrations</p>
             </div>
           </button>
 
-          <button type="button" data-video-title="Previous OPT Workshops: Cohort Recap" data-video-duration="02:50" data-video-caption="Highlights from clinicians collaborating during previous Floreo OPT workshops." class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
+          <button type="button" data-video-title="Previous OPT Workshops: Cohort Recap" data-video-duration="02:50"
+            data-video-caption="Highlights from clinicians collaborating during previous Floreo OPT workshops."
+            class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
             <div class="relative w-full">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANNOxyERqkhj7g-T8BZDPf-PXDV0Y1bbnCQ4-HGwEETs2exx1J8gHv2GN4irvZcMAalfQxLNoVgB252Dd64fQHvTWz-U7cGqPefY43yHNEZF_zxb0UIldirYDZ7-x9_-KXL83aCmdxzaxMla285RBa4VnYpesZLQSts9MzpPw-3az23mDWK-D9YDv3fzcRWNQRMmTlIoIr3TvyjTE0cdD6xIOC8u4umPKQ76qjh98Ge3Eu3cqT6gWi-b2AHxc" alt="Previous OPT workshops video thumbnail" class="aspect-video w-full object-cover" data-stitch-original-src="1303f76bf1fa9bc9===../../images/gallery_workshop_1.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrANNOxyERqkhj7g-T8BZDPf-PXDV0Y1bbnCQ4-HGwEETs2exx1J8gHv2GN4irvZcMAalfQxLNoVgB252Dd64fQHvTWz-U7cGqPefY43yHNEZF_zxb0UIldirYDZ7-x9_-KXL83aCmdxzaxMla285RBa4VnYpesZLQSts9MzpPw-3az23mDWK-D9YDv3fzcRWNQRMmTlIoIr3TvyjTE0cdD6xIOC8u4umPKQ76qjh98Ge3Eu3cqT6gWi-b2AHxc"
+                alt="Previous OPT workshops video thumbnail" class="aspect-video w-full object-cover"
+                data-stitch-original-src="1303f76bf1fa9bc9===../../images/gallery_workshop_1.jpg">
               <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
                 </span>
               </div>
-              <span class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white" data-design-text-token="label-sm">02:50</span>
+              <span
+                class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white"
+                data-design-text-token="label-sm">02:50</span>
             </div>
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Previous OPT Workshops</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Previous OPT Workshops</p>
             </div>
           </button>
 
-          <button type="button" data-video-title="Training Highlights: Hands-On Practice" data-video-duration="01:55" data-video-caption="Key clinical moments and participant Q&amp;A from recent training cohorts." class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
+          <button type="button" data-video-title="Training Highlights: Hands-On Practice" data-video-duration="01:55"
+            data-video-caption="Key clinical moments and participant Q&amp;A from recent training cohorts."
+            class="video-trigger group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left transition-shadow duration-state-change hover:shadow-md">
             <div class="relative w-full">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5kpeMYmyK7iqUATqN8MRMahahun_Wr0G3rexmbAW9hCGJdVuToEJ5-7pgU087A97ivLnrJk616vMA9bc3TD37nkrAHFBBUWKBY7G7PjXtm94nBt2C6UoIFsKZ8Sgxrh7ljAcKy7DNtajiLkD_JYmnC00mnBlM8nxhvxi9veWLH1Qq8PfdUKy3YNGLSQ7FbfGEaisOeA8OpKhn3K_0-6QCwFpe1D9WUq5VJf44e0zh4Y-5sg7YZuD2NDqnEw" alt="Training highlights video thumbnail" class="aspect-video w-full object-cover" data-stitch-original-src="f89b63cae4886ada===../../images/gallery_workshop_2.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrA5kpeMYmyK7iqUATqN8MRMahahun_Wr0G3rexmbAW9hCGJdVuToEJ5-7pgU087A97ivLnrJk616vMA9bc3TD37nkrAHFBBUWKBY7G7PjXtm94nBt2C6UoIFsKZ8Sgxrh7ljAcKy7DNtajiLkD_JYmnC00mnBlM8nxhvxi9veWLH1Qq8PfdUKy3YNGLSQ7FbfGEaisOeA8OpKhn3K_0-6QCwFpe1D9WUq5VJf44e0zh4Y-5sg7YZuD2NDqnEw"
+                alt="Training highlights video thumbnail" class="aspect-video w-full object-cover"
+                data-stitch-original-src="f89b63cae4886ada===../../images/gallery_workshop_2.jpg">
               <div class="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
+                <span
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
                 </span>
               </div>
-              <span class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white" data-design-text-token="label-sm">01:55</span>
+              <span
+                class="absolute bottom-2 right-2 rounded bg-prime-gray/85 px-2 py-0.5 font-mono text-label-sm text-bloom-white"
+                data-design-text-token="label-sm">01:55</span>
             </div>
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Training Highlights</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Training Highlights</p>
             </div>
           </button>
         </div>
@@ -665,8 +889,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl flex flex-col gap-gutter-sm md:flex-row md:items-end md:justify-between">
           <div class="max-w-2xl">
-            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Previous OPT Trainings</p>
-            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Previous OPT Trainings
+            </p>
+            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  md:text-headline-lg"
+              data-design-text-token="headline-lg">
               Moments from Our Previous Trainings
             </h2>
           </div>
@@ -676,43 +902,79 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">
-          <button type="button" data-gallery-index="0" data-gallery-src="../../images/opt_gallery_venue.jpg" data-gallery-caption="Training Venue · Floreo OPT Workshop Series" class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCud-9hAipnyIo-HIM8hJx5Py54eH5BunJMwuwDiuxA6f7l3nmA2Ogu_6hIIAJjmS58JqaDqCrdtDZU7V2DQ-dSRumgUqmqflZUmELwNNj9hN2Qd9JSjuqJj07xijtTINm_J-81Y_BR6ICRkEz8-86mWoHNdvtc2aIjeIpgHbj3HLbjXLeUwxAfmmbW6Hck9yOyPyy_VfsZWTxorYOqdni0f1eNvtf-gzG_w4tAI1fW1Takrd-ba60SY5Kz" alt="Training venue hall" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="8e56f5d2301fa1ec===../../images/opt_gallery_venue.jpg">
+          <button type="button" data-gallery-index="0" data-gallery-src="../../images/opt_gallery_venue.jpg"
+            data-gallery-caption="Training Venue · Floreo OPT Workshop Series"
+            class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCud-9hAipnyIo-HIM8hJx5Py54eH5BunJMwuwDiuxA6f7l3nmA2Ogu_6hIIAJjmS58JqaDqCrdtDZU7V2DQ-dSRumgUqmqflZUmELwNNj9hN2Qd9JSjuqJj07xijtTINm_J-81Y_BR6ICRkEz8-86mWoHNdvtc2aIjeIpgHbj3HLbjXLeUwxAfmmbW6Hck9yOyPyy_VfsZWTxorYOqdni0f1eNvtf-gzG_w4tAI1fW1Takrd-ba60SY5Kz"
+              alt="Training venue hall"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
+              data-stitch-original-src="8e56f5d2301fa1ec===../../images/opt_gallery_venue.jpg">
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Training Venue</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Floreo OPT Workshop Series</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Training Venue</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Floreo
+                OPT Workshop Series</p>
             </div>
           </button>
 
-          <button type="button" data-gallery-index="1" data-gallery-src="../../images/gallery_workshop_1.jpg" data-gallery-caption="Trainer &amp; Participant Session · Clinical Seminar" class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANNOxyERqkhj7g-T8BZDPf-PXDV0Y1bbnCQ4-HGwEETs2exx1J8gHv2GN4irvZcMAalfQxLNoVgB252Dd64fQHvTWz-U7cGqPefY43yHNEZF_zxb0UIldirYDZ7-x9_-KXL83aCmdxzaxMla285RBa4VnYpesZLQSts9MzpPw-3az23mDWK-D9YDv3fzcRWNQRMmTlIoIr3TvyjTE0cdD6xIOC8u4umPKQ76qjh98Ge3Eu3cqT6gWi-b2AHxc" alt="Trainer and participant session" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="1303f76bf1fa9bc9===../../images/gallery_workshop_1.jpg">
+          <button type="button" data-gallery-index="1" data-gallery-src="../../images/gallery_workshop_1.jpg"
+            data-gallery-caption="Trainer &amp; Participant Session · Clinical Seminar"
+            class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrANNOxyERqkhj7g-T8BZDPf-PXDV0Y1bbnCQ4-HGwEETs2exx1J8gHv2GN4irvZcMAalfQxLNoVgB252Dd64fQHvTWz-U7cGqPefY43yHNEZF_zxb0UIldirYDZ7-x9_-KXL83aCmdxzaxMla285RBa4VnYpesZLQSts9MzpPw-3az23mDWK-D9YDv3fzcRWNQRMmTlIoIr3TvyjTE0cdD6xIOC8u4umPKQ76qjh98Ge3Eu3cqT6gWi-b2AHxc"
+              alt="Trainer and participant session"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
+              data-stitch-original-src="1303f76bf1fa9bc9===../../images/gallery_workshop_1.jpg">
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Trainer &amp; Participant Session</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Interactive Clinical Seminar</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Trainer &amp; Participant Session
+              </p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Interactive Clinical Seminar</p>
             </div>
           </button>
 
-          <button type="button" data-gallery-index="2" data-gallery-src="../../images/gallery_workshop_2.jpg" data-gallery-caption="Practical Learning Session · Tactile Assessment Practice" class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5kpeMYmyK7iqUATqN8MRMahahun_Wr0G3rexmbAW9hCGJdVuToEJ5-7pgU087A97ivLnrJk616vMA9bc3TD37nkrAHFBBUWKBY7G7PjXtm94nBt2C6UoIFsKZ8Sgxrh7ljAcKy7DNtajiLkD_JYmnC00mnBlM8nxhvxi9veWLH1Qq8PfdUKy3YNGLSQ7FbfGEaisOeA8OpKhn3K_0-6QCwFpe1D9WUq5VJf44e0zh4Y-5sg7YZuD2NDqnEw" alt="Practical learning session" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="f89b63cae4886ada===../../images/gallery_workshop_2.jpg">
+          <button type="button" data-gallery-index="2" data-gallery-src="../../images/gallery_workshop_2.jpg"
+            data-gallery-caption="Practical Learning Session · Tactile Assessment Practice"
+            class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrA5kpeMYmyK7iqUATqN8MRMahahun_Wr0G3rexmbAW9hCGJdVuToEJ5-7pgU087A97ivLnrJk616vMA9bc3TD37nkrAHFBBUWKBY7G7PjXtm94nBt2C6UoIFsKZ8Sgxrh7ljAcKy7DNtajiLkD_JYmnC00mnBlM8nxhvxi9veWLH1Qq8PfdUKy3YNGLSQ7FbfGEaisOeA8OpKhn3K_0-6QCwFpe1D9WUq5VJf44e0zh4Y-5sg7YZuD2NDqnEw"
+              alt="Practical learning session"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
+              data-stitch-original-src="f89b63cae4886ada===../../images/gallery_workshop_2.jpg">
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Practical Learning Session</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hands-On Clinical Practice</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Practical Learning Session</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hands-On
+                Clinical Practice</p>
             </div>
           </button>
 
-          <button type="button" data-gallery-index="3" data-gallery-src="../../images/opt_gallery_group.jpg" data-gallery-caption="Group Photograph · Multidisciplinary Cohort" class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDptRuTpiSI0tRe9UM9WnDpGCo9aG3Owmz0D75WI3_pditn5W_H-k80TmUo2frNoCtj0Xro5-_8MeWPzfyHITITl1YzvQOa0elFI857AgflYw5daqQ5cQCD6KpGUFKUnwkVytYzHAJ_SfQ-DVNhrS-FFv1_-Q5iRqfpezMEnKqxU9qiqNBCYfacX3svgDniDQaPZUr28sBjhFFy7OQYrYaUQaPT0TBu8MD_PUPWmYsaFs2UdhBamM_ib1kxoQ" alt="Workshop group photograph" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]" data-stitch-original-src="efbfb319c64ae0ae===../../images/opt_gallery_group.jpg">
+          <button type="button" data-gallery-index="3" data-gallery-src="../../images/opt_gallery_group.jpg"
+            data-gallery-caption="Group Photograph · Multidisciplinary Cohort"
+            class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDptRuTpiSI0tRe9UM9WnDpGCo9aG3Owmz0D75WI3_pditn5W_H-k80TmUo2frNoCtj0Xro5-_8MeWPzfyHITITl1YzvQOa0elFI857AgflYw5daqQ5cQCD6KpGUFKUnwkVytYzHAJ_SfQ-DVNhrS-FFv1_-Q5iRqfpezMEnKqxU9qiqNBCYfacX3svgDniDQaPZUr28sBjhFFy7OQYrYaUQaPT0TBu8MD_PUPWmYsaFs2UdhBamM_ib1kxoQ"
+              alt="Workshop group photograph"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]"
+              data-stitch-original-src="efbfb319c64ae0ae===../../images/opt_gallery_group.jpg">
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Cohort Group Photograph</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Practitioners &amp; Faculty</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Cohort Group Photograph</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Practitioners &amp; Faculty</p>
             </div>
           </button>
 
-          <button type="button" data-gallery-index="4" data-gallery-src="../../images/gallery_workshop_3.jpg" data-gallery-caption="Workshop Highlights · Case Study Collaboration" class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray sm:col-span-2 lg:col-span-2">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYJkp8CV7HSZS4INvPWq6k3ZHQ2oSnCSLXRmqJ3-8iqJ0j_P3fKfs9sv3z6KErZd4aLKsUgXcXxJ0vAo09CRBklmcbvxGA7-59dhvbectL4Vn3EyOWLnI-ZOaEmUzjmFgmv02Yt_cyzXPL8HrJE1U8NifG4pTnOgIscqhysPFH-MXDU_R9QukgCOy-pN1BilACMfe7-_l-ykPyLeUtdzj-he0uKIJ0Tx4FYOynYZil8oDLpXpxOVQd5PvJMQ" alt="Workshop highlights case study" class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02] lg:aspect-[16/6]" data-stitch-original-src="b1d7274d4ee142d9===../../images/gallery_workshop_3.jpg">
+          <button type="button" data-gallery-index="4" data-gallery-src="../../images/gallery_workshop_3.jpg"
+            data-gallery-caption="Workshop Highlights · Case Study Collaboration"
+            class="gallery-trigger group overflow-hidden rounded-md border border-light-outline-variant bg-bloom-white text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-prime-gray sm:col-span-2 lg:col-span-2">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDYJkp8CV7HSZS4INvPWq6k3ZHQ2oSnCSLXRmqJ3-8iqJ0j_P3fKfs9sv3z6KErZd4aLKsUgXcXxJ0vAo09CRBklmcbvxGA7-59dhvbectL4Vn3EyOWLnI-ZOaEmUzjmFgmv02Yt_cyzXPL8HrJE1U8NifG4pTnOgIscqhysPFH-MXDU_R9QukgCOy-pN1BilACMfe7-_l-ykPyLeUtdzj-he0uKIJ0Tx4FYOynYZil8oDLpXpxOVQd5PvJMQ"
+              alt="Workshop highlights case study"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.02] lg:aspect-[16/6]"
+              data-stitch-original-src="b1d7274d4ee142d9===../../images/gallery_workshop_3.jpg">
             <div class="p-gutter-md">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Workshop Highlights</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Multidisciplinary Case Collaboration</p>
+              <p class="font-title text-title-md " data-design-text-token="title-md">Workshop Highlights</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Multidisciplinary Case Collaboration</p>
             </div>
           </button>
         </div>
@@ -724,59 +986,81 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
         <div class="mb-gutter-xl flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Participant Testimonials</p>
-            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile text-prime-gray md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Participant
+              Testimonials</p>
+            <h2 class="mt-gutter-xs font-headline text-headline-lg-mobile  md:text-headline-lg"
+              data-design-text-token="headline-lg">
               What Our Participants Say
             </h2>
           </div>
 
           <!-- Desktop Carousel Controls -->
           <div class="hidden items-center gap-gutter-sm lg:flex">
-            <button id="testimonial-prev" type="button" aria-label="Previous testimonial" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-prime-gray transition-colors duration-state-change hover:bg-bloom-white">
+            <button id="testimonial-prev" type="button" aria-label="Previous testimonial"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-state-change hover:bg-bloom-white">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
             </button>
-            <button id="testimonial-next" type="button" aria-label="Next testimonial" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-prime-gray transition-colors duration-state-change hover:bg-bloom-white">
+            <button id="testimonial-next" type="button" aria-label="Next testimonial"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-state-change hover:bg-bloom-white">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
             </button>
           </div>
         </div>
 
         <div id="testimonial-grid" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
-          <blockquote class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
-            <p class="font-body text-body-md text-prime-gray text-pretty" data-design-text-token="body-md">
-              “The structured approach to oral placement assessment gave our speech therapy team clear, practical next steps for clients with complex motor speech needs.”
+          <blockquote
+            class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+            <p class="font-body text-body-md  text-pretty" data-design-text-token="body-md">
+              “The structured approach to oral placement assessment gave our speech therapy team clear, practical next
+              steps for clients with complex motor speech needs.”
             </p>
             <footer class="flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbPxit2JmpRxOXv60aoIWyCTTIjXHKSd7VBoCBXt6E8PBKcZzeAr6wbvuGFxFCgDYgKYXyRdMRk5GAcRrg9bVZA5jUgQIHJzIpLxsfPz5xsY8Umg8DFWYMZpAYwor-23hBXdXhgV2uz11QxkGHeKVweH--dyDZC1sKzCtzp0Xymg8uUyvWB6QAlaLWBO14a8LWyEKLa5Mz4JMdYLzDfy2t8bYdG2AykJpkADJuN3VDA5RpJRBlfC1qhWJ7nwE" alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top" data-stitch-original-src="698c18329f059873===../../images/trainer_portrait_1.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAbPxit2JmpRxOXv60aoIWyCTTIjXHKSd7VBoCBXt6E8PBKcZzeAr6wbvuGFxFCgDYgKYXyRdMRk5GAcRrg9bVZA5jUgQIHJzIpLxsfPz5xsY8Umg8DFWYMZpAYwor-23hBXdXhgV2uz11QxkGHeKVweH--dyDZC1sKzCtzp0Xymg8uUyvWB6QAlaLWBO14a8LWyEKLa5Mz4JMdYLzDfy2t8bYdG2AykJpkADJuN3VDA5RpJRBlfC1qhWJ7nwE"
+                alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top"
+                data-stitch-original-src="698c18329f059873===../../images/trainer_portrait_1.jpg">
               <div>
-                <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Senior Speech Pathologist</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Early Intervention Clinic · India</p>
+                <p class="font-title text-title-md " data-design-text-token="title-md">Senior Speech Pathologist</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Early
+                  Intervention Clinic · India</p>
               </div>
             </footer>
           </blockquote>
 
-          <blockquote class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
-            <p class="font-body text-body-md text-prime-gray text-pretty" data-design-text-token="body-md">
-              “Learning directly from TalkTools® faculty through Floreo Trainings bridged international clinical standards with our daily feeding and communication sessions.”
+          <blockquote
+            class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+            <p class="font-body text-body-md  text-pretty" data-design-text-token="body-md">
+              “Learning directly from TalkTools® faculty through Floreo Trainings bridged international clinical
+              standards with our daily feeding and communication sessions.”
             </p>
             <footer class="flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYTa3LGVHuEB2aHdDqVlMoE7n7re69_i0DtlpGkwPwJKQzDBFTA6ssoMp_EN6sxo-44OGl2ujde1crlLyGTnrBO-FWmJIFl0BItUZJuy_SH2PZpj6E5FqVGhzMnz7dA7obXaBseKsCOmKqQHgBkbBnMFK6CDtUO7p96TluyGNVNNe12tmJaYojeR6BFrKqus0nZcVkvOrJ5kGDUoAnmMHGClMFzzIwMAj8E2D-sgXblfGSLBINuIMS9Q1kccs" alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top" data-stitch-original-src="dcd7af2c988a1d5f===../../images/trainer_portrait_2.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrBYTa3LGVHuEB2aHdDqVlMoE7n7re69_i0DtlpGkwPwJKQzDBFTA6ssoMp_EN6sxo-44OGl2ujde1crlLyGTnrBO-FWmJIFl0BItUZJuy_SH2PZpj6E5FqVGhzMnz7dA7obXaBseKsCOmKqQHgBkbBnMFK6CDtUO7p96TluyGNVNNe12tmJaYojeR6BFrKqus0nZcVkvOrJ5kGDUoAnmMHGClMFzzIwMAj8E2D-sgXblfGSLBINuIMS9Q1kccs"
+                alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top"
+                data-stitch-original-src="dcd7af2c988a1d5f===../../images/trainer_portrait_2.jpg">
               <div>
-                <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Pediatric OT Lead</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Multidisciplinary Centre · Gulf Region</p>
+                <p class="font-title text-title-md " data-design-text-token="title-md">Pediatric OT Lead</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Multidisciplinary Centre · Gulf Region</p>
               </div>
             </footer>
           </blockquote>
 
-          <blockquote class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
-            <p class="font-body text-body-md text-prime-gray text-pretty" data-design-text-token="body-md">
-              “Every demonstration was grounded in clinical reasoning. Our clinicians immediately felt more confident collaborating across speech and feeding goals.”
+          <blockquote
+            class="testimonial-card flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl">
+            <p class="font-body text-body-md  text-pretty" data-design-text-token="body-md">
+              “Every demonstration was grounded in clinical reasoning. Our clinicians immediately felt more confident
+              collaborating across speech and feeding goals.”
             </p>
             <footer class="flex items-center gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPCaw_a9Vgv8rtmVJTufHOQ3FQJfLMn4BWMJ6BhPUpoSNwerfPTndnEYNhPxEwA3ZOsmcA5RP9Gm0Ikbj-yEbhM2945UBoPaEaLbz3XLEpMQ3hqem-br5FviIxsltmAN_AnTueg52o9Ok33Hg9I-cr9lwGnRMUltSUcg2JXg_4a8cKCGFTs5AwR8WIxnEZeMRTe6Z8RPrQMffArhmPo_vKEKtQwqURh6nWMv8av4FX3EbTLujiQVAod5Gdudc" alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top" data-stitch-original-src="a3012284d02c9ead===../../images/trainer_portrait_3.jpg">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrCPCaw_a9Vgv8rtmVJTufHOQ3FQJfLMn4BWMJ6BhPUpoSNwerfPTndnEYNhPxEwA3ZOsmcA5RP9Gm0Ikbj-yEbhM2945UBoPaEaLbz3XLEpMQ3hqem-br5FviIxsltmAN_AnTueg52o9Ok33Hg9I-cr9lwGnRMUltSUcg2JXg_4a8cKCGFTs5AwR8WIxnEZeMRTe6Z8RPrQMffArhmPo_vKEKtQwqURh6nWMv8av4FX3EbTLujiQVAod5Gdudc"
+                alt="Participant portrait" class="h-12 w-12 rounded-full object-cover object-top"
+                data-stitch-original-src="a3012284d02c9ead===../../images/trainer_portrait_3.jpg">
               <div>
-                <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Clinical Director</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Child Development Practice · India</p>
+                <p class="font-title text-title-md " data-design-text-token="title-md">Clinical Director</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Child
+                  Development Practice · India</p>
               </div>
             </footer>
           </blockquote>
@@ -789,28 +1073,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl px-page-margin lg:grid-cols-12 lg:px-gutter-xl">
         <div class="flex flex-col justify-between gap-gutter-lg lg:col-span-5">
           <div class="flex flex-col gap-gutter-md">
-            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Enquiry &amp; Registration</p>
-            <h2 class="font-headline text-headline-lg-mobile text-prime-gray text-balance md:text-headline-lg" data-design-text-token="headline-lg">
+            <p class="font-label text-label-md text-primary-30" data-design-text-token="label-md">Enquiry &amp;
+              Registration</p>
+            <h2 class="font-headline text-headline-lg-mobile  text-balance md:text-headline-lg"
+              data-design-text-token="headline-lg">
               Interested in OPT Training?
             </h2>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Take the next step in your professional learning journey. Connect with the Floreo Trainings team to learn more about upcoming OPT programmes, registration and participation details.
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+              data-design-text-token="body-md">
+              Take the next step in your professional learning journey. Connect with the Floreo Trainings team to learn
+              more about upcoming OPT programmes, registration and participation details.
             </p>
           </div>
 
-          <div class="flex flex-col gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-lg">
+          <div
+            class="flex flex-col gap-gutter-md rounded-md border border-light-outline-variant bg-bloom-white p-gutter-lg">
             <div class="flex items-center gap-gutter-md">
               <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">mail</span>
               <div>
-                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Direct Training Desk</p>
-                <a href="mailto:trainings@floreo.in" class="font-title text-title-md text-prime-gray hover:text-primary-30" data-design-text-token="title-md">trainings@floreo.in</a>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  Direct Training Desk</p>
+                <a href="mailto:trainings@floreo.in" class="font-title text-title-md  hover:text-primary-30"
+                  data-design-text-token="title-md">trainings@floreo.in</a>
               </div>
             </div>
             <div class="flex items-center gap-gutter-md">
               <span class="material-symbols-outlined text-title-lg text-primary-30" aria-hidden="true">call</span>
               <div>
-                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Phone</p>
-                <p class="font-title text-title-md text-prime-gray tabular-nums" data-design-text-token="title-md">+91 73564 71121</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  Phone</p>
+                <p class="font-title text-title-md  tabular-nums" data-design-text-token="title-md">+91 73564 71121</p>
               </div>
             </div>
           </div>
@@ -820,25 +1112,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form id="opt-enquiry-form" class="flex flex-col gap-gutter-md">
             <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Full Name</span>
-                <input id="opt-name" type="text" required placeholder="Enter your full name" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
+                <span class="font-label text-label-md " data-design-text-token="label-md">Full Name</span>
+                <input id="opt-name" type="text" required placeholder="Enter your full name"
+                  class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
               </label>
 
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Email Address</span>
-                <input id="opt-email" type="email" required placeholder="clinician@example.org" inputmode="email" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
+                <span class="font-label text-label-md " data-design-text-token="label-md">Email Address</span>
+                <input id="opt-email" type="email" required placeholder="clinician@example.org" inputmode="email"
+                  class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
               </label>
             </div>
 
             <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Phone Number</span>
-                <input id="opt-phone" type="tel" required placeholder="+91 98000 00000" inputmode="tel" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
+                <span class="font-label text-label-md " data-design-text-token="label-md">Phone Number</span>
+                <input id="opt-phone" type="tel" required placeholder="+91 98000 00000" inputmode="tel"
+                  class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
               </label>
 
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Training Interested In</span>
-                <select id="opt-interest" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-prime-gray focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
+                <span class="font-label text-label-md " data-design-text-token="label-md">Training Interested In</span>
+                <select id="opt-interest" required
+                  class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md  focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green">
                   <option value disabled selected>Select an option</option>
                   <option value="OPT Level 1">OPT Level 1</option>
                   <option value="Other OPT Levels">Other OPT Levels</option>
@@ -848,19 +1144,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <label class="flex flex-col gap-1.5">
-              <span class="font-label text-label-md text-prime-gray" data-design-text-token="label-md">Message</span>
-              <textarea id="opt-message" rows="3" placeholder="Share your clinical role, team size, or questions..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md text-prime-gray placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green"></textarea>
+              <span class="font-label text-label-md " data-design-text-token="label-md">Message</span>
+              <textarea id="opt-message" rows="3" placeholder="Share your clinical role, team size, or questions..."
+                class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-body-md  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green"></textarea>
             </label>
 
             <div class="pt-gutter-xs">
-              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-7 py-3.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-blossom-green px-7 py-3.5 text-on-blossom-green transition-colors duration-state-change ease-state-change hover:bg-primary-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime-gray">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">SEND ENQUIRY</span>
               </button>
             </div>
 
-            <div id="opt-enquiry-feedback" class="hidden rounded border border-blossom-green bg-secondary-95 p-gutter-md" role="status">
-              <p class="font-title text-title-md text-prime-gray" data-design-text-token="title-md">Enquiry prepared</p>
-              <p id="opt-enquiry-feedback-text" class="mt-1 font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+            <div id="opt-enquiry-feedback"
+              class="hidden rounded border border-blossom-green bg-secondary-95 p-gutter-md" role="status">
+              <p class="font-title text-title-md " data-design-text-token="title-md">Enquiry prepared</p>
+              <p id="opt-enquiry-feedback-text" class="mt-1 font-body text-body-sm text-light-on-surface-variant"
+                data-design-text-token="body-sm"></p>
             </div>
           </form>
         </div>
@@ -873,7 +1174,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="mx-auto max-w-7xl px-page-margin lg:px-gutter-xl">
       <div class="grid grid-cols-1 gap-gutter-xl border-b border-secondary-20 pb-gutter-xl md:grid-cols-12">
         <div class="flex flex-col gap-gutter-md md:col-span-5">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2aWV3Qm94PSIwIDAgNDI5LjgyIDExNC4wNSI+PGRlZnM+PHN0eWxlPiAgICAgIC5zdDAgeyAgICAgICAgZmlsbDogIzQ2YmM5NjsgICAgICB9ICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMy42MiwyOC43MnY0LjUxSDB2MTYuMzVoMTMuNjJ2NjIuMTRoMjAuMTJ2LTYyLjE0aDEzLjZ2LTE2LjM1aC0xMy42di00LjQ1YzAtMy4xNCwzLjA0LTEwLjM4LDEwLjA2LTEwLjM4aDIxLjU5djkzLjMyaDIwLjEyVjBoLTQwLjk4QzE3LjE5LDAsMTMuNjIsMjAuNDQsMTMuNjIsMjguNzJaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMTE1LjI0IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDUiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjc5LDMwLjAyaC0yLjA2Yy0yMC44NywwLTQwLjE4LDEzLjY1LTQwLjE4LDQxLjkxdi4yMWMwLDI4LjI1LDE5LjMsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zMS00MS45MS00MC4xOC00MS45MVpNMTYyLjIsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUtLjAyLjc2LS4wMy0xMi4zLS4zMy0xOS40NC04LjY4LTE5LjQ0LTI1LjYydi0uMTNjMC0xNi45NCw3LjE0LTI1LjI5LDE5LjQ0LTI1LjYyLS4yNSwwLS41LS4wMy0uNzYtLjAzaDEuNTJjLS4yNiwwLS41LjAyLS43Ni4wMywxMi4zLjMzLDE5LjQ0LDguNjgsMTkuNDQsMjUuNjJ2LjEzWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zODkuNjQsMzAuMDJoLTIuMDZjLTIwLjg3LDAtNDAuMTgsMTMuNjUtNDAuMTgsNDEuOTF2LjIxYzAsMjguMjUsMTkuMzEsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zLTQxLjkxLTQwLjE4LTQxLjkxWk00MDguMDUsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUxLS4wMi43Ni0uMDMtMTIuMy0uMzMtMTkuNDQtOC42OC0xOS40NC0yNS42MnYtLjEzYzAtMTYuOTQsNy4xNC0yNS4yOSwxOS40NC0yNS42Mi0uMjUsMC0uNS0uMDMtLjc2LS4wM2gxLjUyYy0uMjYsMC0uNTEuMDItLjc2LjAzLDEyLjMuMzMsMTkuNDQsOC42OCwxOS40NCwyNS42MnYuMTNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTIzOC4wNCwzMC4wMmMtOC42MywwLTEzLjk3LDQuOTMtMTcuOCwxMS4zMnYtOC4xMmgtMjAuMTJ2NzguNDloMjAuMTJ2LTQ3Ljg1YzAtMTEuNDEsOC41OS0xNy41NywxOC44My0xNy44NSw0LjU4LjEyLDguNDMsMS4zNiwxMS40OCwzLjczdi0xOC40OWMtMy4zOC0uOC02Ljg4LTEuMjMtMTAuNDQtMS4yM2gtMi4wNloiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjk3LjQ2LDMwLjAyaC0xLjk5Yy0yMC4xNywwLTM4LjgzLDEzLjY1LTM4LjgzLDQxLjkxdi4yMWMwLDI4LjI1LDE4LjY2LDQxLjkxLDM4LjgzLDQxLjkxaDMuNDJjMTQuODQsMCwyOC45LTYuOTEsMzUuNzctMjEuMDZsLTE3LjQ5LTYuMzFjLTMuNSw2Ljk3LTkuOTcsMTAuNDktMTguODMsMTAuN2gtMS40M2MtMTEuNDItLjMtMTguNTgtNi44OC0yMC4wOC0yMC4xNGw1OS4yNC4wM2MuMTQtMS42NS4yMi0zLjM2LjIxLTUuMTN2LS4yMWMwLTI4LjI1LTE4LjY2LTQxLjkxLTM4LjgzLTQxLjkxWk0zMTYuMzEsNjIuMjVoLTM4LjgzYzIuMzgtMTAuNjQsOS4xOS0xNS45NywxOS40My0xNi4yNCwxMC4yNC4yNywxNy4wNyw1LjU4LDE5LjQ1LDE2LjI0aC0uMDRaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMzYxLjA5IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDQiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48L3N2Zz4=" alt="Floreo" class="h-9 w-auto self-start" data-stitch-original-src="dc5c53f209f6e785===../../images/floreo-logo.svg">
+          <img
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2aWV3Qm94PSIwIDAgNDI5LjgyIDExNC4wNSI+PGRlZnM+PHN0eWxlPiAgICAgIC5zdDAgeyAgICAgICAgZmlsbDogIzQ2YmM5NjsgICAgICB9ICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMy42MiwyOC43MnY0LjUxSDB2MTYuMzVoMTMuNjJ2NjIuMTRoMjAuMTJ2LTYyLjE0aDEzLjZ2LTE2LjM1aC0xMy42di00LjQ1YzAtMy4xNCwzLjA0LTEwLjM4LDEwLjA2LTEwLjM4aDIxLjU5djkzLjMyaDIwLjEyVjBoLTQwLjk4QzE3LjE5LDAsMTMuNjIsMjAuNDQsMTMuNjIsMjguNzJaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMTE1LjI0IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDUiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjc5LDMwLjAyaC0yLjA2Yy0yMC44NywwLTQwLjE4LDEzLjY1LTQwLjE4LDQxLjkxdi4yMWMwLDI4LjI1LDE5LjMsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zMS00MS45MS00MC4xOC00MS45MVpNMTYyLjIsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUtLjAyLjc2LS4wMy0xMi4zLS4zMy0xOS40NC04LjY4LTE5LjQ0LTI1LjYydi0uMTNjMC0xNi45NCw3LjE0LTI1LjI5LDE5LjQ0LTI1LjYyLS4yNSwwLS41LS4wMy0uNzYtLjAzaDEuNTJjLS4yNiwwLS41LjAyLS43Ni4wMywxMi4zLjMzLDE5LjQ0LDguNjgsMTkuNDQsMjUuNjJ2LjEzWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zODkuNjQsMzAuMDJoLTIuMDZjLTIwLjg3LDAtNDAuMTgsMTMuNjUtNDAuMTgsNDEuOTF2LjIxYzAsMjguMjUsMTkuMzEsNDEuOTEsNDAuMTgsNDEuOTFoMi4wNmMyMC44NywwLDQwLjE4LTEzLjY2LDQwLjE4LTQxLjkxdi0uMjFjMC0yOC4yNS0xOS4zLTQxLjkxLTQwLjE4LTQxLjkxWk00MDguMDUsNzEuNzZjMCwxNi45NC03LjE0LDI1LjI5LTE5LjQ0LDI1LjYyLjI2LDAsLjUuMDMuNzYuMDNoLTEuNTJjLjI2LDAsLjUxLS4wMi43Ni0uMDMtMTIuMy0uMzMtMTkuNDQtOC42OC0xOS40NC0yNS42MnYtLjEzYzAtMTYuOTQsNy4xNC0yNS4yOSwxOS40NC0yNS42Mi0uMjUsMC0uNS0uMDMtLjc2LS4wM2gxLjUyYy0uMjYsMC0uNTEuMDItLjc2LjAzLDEyLjMuMzMsMTkuNDQsOC42OCwxOS40NCwyNS42MnYuMTNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTIzOC4wNCwzMC4wMmMtOC42MywwLTEzLjk3LDQuOTMtMTcuOCwxMS4zMnYtOC4xMmgtMjAuMTJ2NzguNDloMjAuMTJ2LTQ3Ljg1YzAtMTEuNDEsOC41OS0xNy41NywxOC44My0xNy44NSw0LjU4LjEyLDguNDMsMS4zNiwxMS40OCwzLjczdi0xOC40OWMtMy4zOC0uOC02Ljg4LTEuMjMtMTAuNDQtMS4yM2gtMi4wNloiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjk3LjQ2LDMwLjAyaC0xLjk5Yy0yMC4xNywwLTM4LjgzLDEzLjY1LTM4LjgzLDQxLjkxdi4yMWMwLDI4LjI1LDE4LjY2LDQxLjkxLDM4LjgzLDQxLjkxaDMuNDJjMTQuODQsMCwyOC45LTYuOTEsMzUuNzctMjEuMDZsLTE3LjQ5LTYuMzFjLTMuNSw2Ljk3LTkuOTcsMTAuNDktMTguODMsMTAuN2gtMS40M2MtMTEuNDItLjMtMTguNTgtNi44OC0yMC4wOC0yMC4xNGw1OS4yNC4wM2MuMTQtMS42NS4yMi0zLjM2LjIxLTUuMTN2LS4yMWMwLTI4LjI1LTE4LjY2LTQxLjkxLTM4LjgzLTQxLjkxWk0zMTYuMzEsNjIuMjVoLTM4LjgzYzIuMzgtMTAuNjQsOS4xOS0xNS45NywxOS40My0xNi4yNCwxMC4yNC4yNywxNy4wNyw1LjU4LDE5LjQ1LDE2LjI0aC0uMDRaIj48L3BhdGg+PHJlY3QgY2xhc3M9InN0MCIgeD0iMzYxLjA5IiB5PSI2Ljc2IiB3aWR0aD0iNTUuMDQiIGhlaWdodD0iMTEuNjMiPjwvcmVjdD48L3N2Zz4="
+            alt="Floreo" class="h-9 w-auto self-start"
+            data-stitch-original-src="dc5c53f209f6e785===../../images/floreo-logo.svg">
           <p class="max-w-sm font-body text-body-sm text-secondary-90" data-design-text-token="body-sm">
             Floreo Trainings — Oral Placement Therapy &amp; International Clinical Professional Development.
           </p>
@@ -884,21 +1188,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col gap-gutter-sm md:col-span-3">
           <h4 class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">Navigation</h4>
-          <a href="#about-opt" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green" data-design-text-token="body-sm">About OPT</a>
-          <a href="#upcoming-opt" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green" data-design-text-token="body-sm">Upcoming Programmes</a>
-          <a href="#levels" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green" data-design-text-token="body-sm">OPT Levels</a>
-          <a href="#trainer" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green" data-design-text-token="body-sm">Meet Your Trainer</a>
-          <a href="#gallery" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green" data-design-text-token="body-sm">Previous Trainings</a>
+          <a href="#about-opt" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green"
+            data-design-text-token="body-sm">About OPT</a>
+          <a href="#upcoming-opt" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green"
+            data-design-text-token="body-sm">Upcoming Programmes</a>
+          <a href="#levels" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green"
+            data-design-text-token="body-sm">OPT Levels</a>
+          <a href="#trainer" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green"
+            data-design-text-token="body-sm">Meet Your Trainer</a>
+          <a href="#gallery" class="font-body text-body-sm text-secondary-90 hover:text-blossom-green"
+            data-design-text-token="body-sm">Previous Trainings</a>
         </div>
 
         <div class="flex flex-col gap-gutter-sm md:col-span-4">
-          <h4 class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">Contact &amp; Social</h4>
-          <p class="font-body text-body-sm text-secondary-90 tabular-nums" data-design-text-token="body-sm">+91 73564 71121</p>
-          <a href="mailto:trainings@floreo.in" class="font-body text-body-sm text-blossom-green hover:underline" data-design-text-token="body-sm">trainings@floreo.in</a>
+          <h4 class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">Contact &amp; Social
+          </h4>
+          <p class="font-body text-body-sm text-secondary-90 tabular-nums" data-design-text-token="body-sm">+91 73564
+            71121</p>
+          <a href="mailto:trainings@floreo.in" class="font-body text-body-sm text-blossom-green hover:underline"
+            data-design-text-token="body-sm">trainings@floreo.in</a>
           <div class="mt-gutter-xs flex items-center gap-gutter-md">
-            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green" data-design-text-token="label-md">Instagram</a>
-            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green" data-design-text-token="label-md">LinkedIn</a>
-            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green" data-design-text-token="label-md">YouTube</a>
+            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green"
+              data-design-text-token="label-md">Instagram</a>
+            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green"
+              data-design-text-token="label-md">LinkedIn</a>
+            <a href="#enquiry" class="font-label text-label-md text-secondary-90 hover:text-blossom-green"
+              data-design-text-token="label-md">YouTube</a>
           </div>
         </div>
       </div>
@@ -915,36 +1230,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </footer>
 
   <!-- Video Modal -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary-10/80 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
-    <div class="w-full max-w-3xl overflow-hidden rounded-lg border border-light-outline-variant bg-prime-gray text-on-prime-gray shadow-xl">
-      <div class="flex items-center justify-between gap-gutter-md border-b border-secondary-20 px-gutter-lg py-gutter-md">
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary-10/80 p-gutter-md"
+    role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div
+      class="w-full max-w-3xl overflow-hidden rounded-lg border border-light-outline-variant bg-prime-gray text-on-prime-gray shadow-xl">
+      <div
+        class="flex items-center justify-between gap-gutter-md border-b border-secondary-20 px-gutter-lg py-gutter-md">
         <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-title-lg text-blossom-green" aria-hidden="true">smart_display</span>
-          <h3 id="video-modal-title" class="font-title text-title-md text-bloom-white" data-design-text-token="title-md">OPT Training Video</h3>
+          <span class="material-symbols-outlined text-title-lg text-blossom-green"
+            aria-hidden="true">smart_display</span>
+          <h3 id="video-modal-title" class="font-title text-title-md text-bloom-white"
+            data-design-text-token="title-md">OPT Training Video</h3>
         </div>
-        <button id="close-video-modal" type="button" aria-label="Close video player" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-secondary-20 text-bloom-white hover:bg-secondary-20">
+        <button id="close-video-modal" type="button" aria-label="Close video player"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-secondary-20 text-bloom-white hover:bg-secondary-20">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>
-      <div class="relative aspect-video bg-secondary-10 flex flex-col items-center justify-center p-gutter-xl text-center">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A" alt="Active OPT video frame" class="absolute inset-0 h-full w-full object-cover opacity-35" data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
+      <div
+        class="relative aspect-video bg-secondary-10 flex flex-col items-center justify-center p-gutter-xl text-center">
+        <img
+          src="https://lh3.googleusercontent.com/aida/ALJJyrAfTLYFhlonXmOmoTaRor8LE4KSuz27NDiQqFSIa0wCkAHGHIGJ4KnYr3pv3IpZy8O39KuaZc4mTyJory_7IKF5-1yJjBKmacgBeACrWQMTZOJiUmoM8EyNQ2rMcdKTl9nXAB9sXvtR6uoMbFCUe2i16qPhUUrO293k8fMB7UpIWxpO14YobRMg-AFWYO8FcxCOqhcDyNdO9EkVy4Rhhqe-ngnqoG3zDbAyfkjJjhZWwVZNBaWynJF6cipKPv2L9A"
+          alt="Active OPT video frame" class="absolute inset-0 h-full w-full object-cover opacity-35"
+          data-stitch-original-src="c03661e9e9179e89===../../images/video_thumb_featured.jpg">
         <div class="relative z-10 flex flex-col items-center gap-gutter-md max-w-md">
-          <button id="toggle-video-playback" type="button" class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-state-change hover:scale-105">
-            <span id="video-play-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">pause</span>
+          <button id="toggle-video-playback" type="button"
+            class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-state-change hover:scale-105">
+            <span id="video-play-icon" class="material-symbols-outlined text-headline-md"
+              aria-hidden="true">pause</span>
           </button>
-          <p id="video-modal-caption" class="font-body text-body-md text-bloom-white" data-design-text-token="body-md"></p>
-          <span id="video-playback-status" class="rounded-full bg-prime-gray/90 px-4 py-1 font-mono text-mono-md text-primary-90" data-design-text-token="mono-md">Playing preview</span>
+          <p id="video-modal-caption" class="font-body text-body-md text-bloom-white" data-design-text-token="body-md">
+          </p>
+          <span id="video-playback-status"
+            class="rounded-full bg-prime-gray/90 px-4 py-1 font-mono text-mono-md text-primary-90"
+            data-design-text-token="mono-md">Playing preview</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Gallery Lightbox Modal -->
-  <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary-10/85 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-    <div class="relative w-full max-w-4xl overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl">
-      <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant px-gutter-lg py-gutter-md">
-        <p id="lightbox-caption" class="font-title text-title-md text-prime-gray" data-design-text-token="title-md"></p>
-        <button id="close-lightbox" type="button" aria-label="Close lightbox" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant text-prime-gray hover:bg-secondary-95">
+  <div id="gallery-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-secondary-10/85 p-gutter-md" role="dialog"
+    aria-modal="true" aria-labelledby="lightbox-caption">
+    <div
+      class="relative w-full max-w-4xl overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-xl">
+      <div
+        class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+        <p id="lightbox-caption" class="font-title text-title-md " data-design-text-token="title-md"></p>
+        <button id="close-lightbox" type="button" aria-label="Close lightbox"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant  hover:bg-secondary-95">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>
@@ -952,12 +1287,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <img id="lightbox-image" src alt class="max-h-[70vh] w-full rounded object-contain">
       </div>
       <div class="flex items-center justify-between border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
-        <button id="lightbox-prev" type="button" class="inline-flex items-center gap-1 rounded-full px-4 py-2 font-label text-label-md text-prime-gray hover:bg-secondary-95">
+        <button id="lightbox-prev" type="button"
+          class="inline-flex items-center gap-1 rounded-full px-4 py-2 font-label text-label-md  hover:bg-secondary-95">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span>Previous</span>
         </button>
-        <span id="lightbox-counter" class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">1 / 5</span>
-        <button id="lightbox-next" type="button" class="inline-flex items-center gap-1 rounded-full px-4 py-2 font-label text-label-md text-prime-gray hover:bg-secondary-95">
+        <span id="lightbox-counter" class="font-mono text-mono-md text-light-on-surface-variant"
+          data-design-text-token="mono-md">1 / 5</span>
+        <button id="lightbox-next" type="button"
+          class="inline-flex items-center gap-1 rounded-full px-4 py-2 font-label text-label-md  hover:bg-secondary-95">
           <span>Next</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </button>
@@ -1115,4 +1453,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body></html>
+</body>
+
+</html>
