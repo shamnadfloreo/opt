@@ -23,7 +23,7 @@ export const IMAGES = {
   portrait2: '/images/home/avatar-2.png',
   portrait3: '/images/services/195.png',
   pecsHeroCommunication: '/images/services/people_learning.png',
-  pecsAboutCards: '/images/courses/p4.jpg.jpeg',
+  pecsAboutCards: '/images/courses/p5.jpg.jpeg',
   trainerLouiseMaggs: '/images/Hafswa-Aslam.jpeg',
   trainerJuliaHoffman: '/images/Shamjida.png',
   pecsVideoDemo: '/images/services/190.png',
@@ -292,22 +292,22 @@ export const OPT_TESTIMONIALS = [
       '“The structured approach to oral placement assessment gave our speech therapy team clear, practical next steps for clients with complex motor speech needs.”',
     role: 'Senior Speech Pathologist',
     org: 'Early Intervention Clinic · India',
-    avatar: IMAGES.portrait1,
+    avatar: IMAGES.portrait3,
   },
   {
     id: 'opt-t2',
     quote:
       '“Learning directly from TalkTools® faculty through Floreo Trainings bridged international clinical standards with our daily feeding and communication sessions.”',
     role: 'Pediatric OT Lead',
-    org: 'Multidisciplinary Centre · Gulf Region',
-    avatar: IMAGES.portrait2,
+    org: 'Multidisciplinary Centre · India',
+    avatar: IMAGES.portrait3,
   },
   {
     id: 'opt-t3',
     quote:
       '“Every demonstration was grounded in clinical reasoning. Our clinicians immediately felt more confident collaborating across speech and feeding goals.”',
     role: 'Clinical Director',
-    org: 'Child Development Practice · India',
+    org: 'Child Development · India',
     avatar: IMAGES.portrait3,
   },
 ];
@@ -530,14 +530,14 @@ export const PECS_TESTIMONIALS = [
       'Participant reflection slot — reserved for verified feedback from speech-language therapists completing PECS® Level 1 Foundation Training.',
     role: 'Speech-Language Therapist',
     org: 'Cohort Participant',
-    avatar: IMAGES.portrait1,
+    avatar: IMAGES.portrait3,
   },
   {
     quote:
       'Participant reflection slot — reserved for verified feedback from special educators implementing the six phases in school settings.',
     role: 'Special Educator',
     org: 'Cohort Participant',
-    avatar: IMAGES.portrait2,
+    avatar: IMAGES.portrait3,
   },
   {
     quote:

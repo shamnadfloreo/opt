@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Source_Code_Pro } from 'next/font/google';
+import { WhatsAppFAB } from '@/components/WhatsAppFAB';
 import './globals.css';
 
 const sourceCodePro = Source_Code_Pro({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="min-h-screen bg-bloom-white  font-body antialiased selection:bg-blossom-green selection:text-on-blossom-green"
       >
         {children}
+        <WhatsAppFAB />
       </body>
     </html>
   );

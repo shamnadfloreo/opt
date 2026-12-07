@@ -186,7 +186,7 @@ export function PecsTrainingPage() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-bloom-white text-[#303E36]">
+    <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white text-[#303E36]">
       <SiteHeader activeProgramme="pecs" />
 
       <main>
@@ -259,7 +259,7 @@ export function PecsTrainingPage() {
                 The Picture Exchange Communication System (PECS) is a structured approach to
                 functional communication for individuals with limited or emerging speech. This
                 foundation training introduces the complete protocol through structured
-                learning and hands-on practice.
+                learning.
               </p>
               <p className="max-w-prose text-[20px] leading-[30px] text-light-on-surface-variant text-pretty">
                 Grounded in the Pyramid Approach to Education, PECS® begins by teaching
@@ -268,7 +268,7 @@ export function PecsTrainingPage() {
                 clinical environments.
               </p>
               <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-4 py-2.5">
+                <div className="flex items-center gap-2.5 rounded-[10px] bg-[#f5e29e] px-2 py-2.5">
                   <span className="text-[18px] font-semibold">
                     Speech &amp; Language Clinicians
                   </span>
@@ -342,7 +342,7 @@ export function PecsTrainingPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-6 rounded-[10px] bg-bloom-white p-6 lg:col-span-5">
+                <div className="flex flex-col justify-between  gap-6 rounded-[10px] bg-[#f5e29e] p-6 lg:col-span-5">
                   <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <dt className="text-xs font-semibold text-light-on-surface-variant">
@@ -387,13 +387,13 @@ export function PecsTrainingPage() {
                       >
                         Register Now
                       </button>
-                      <button
+                      {/* <button
                         type="button"
                         onClick={() => handleActionScroll('PECS Level 1')}
                         className="ctaBtn flex-1 whitespace-nowrap shrink-0"
                       >
                         Pay Now
-                      </button>
+                      </button> */}
                     </div>
                     <button
                       type="button"
@@ -462,7 +462,7 @@ export function PecsTrainingPage() {
         </section>
 
         {/* SECTION 5: MEET THE TRAINERS */}
-        <section id="trainers" className="bg-prime-gray py-14 text-on-prime-gray">
+        <section id="trainers" className="bg-secondary-20 py-14 text-on-prime-gray">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-blossom-green">
@@ -477,7 +477,7 @@ export function PecsTrainingPage() {
               {PECS_TRAINERS.map((trainer) => (
                 <article
                   key={trainer.name}
-                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-secondary-20 p-8"
+                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-prime-gray  p-8"
                 >
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                     <ResilientImage
@@ -503,7 +503,7 @@ export function PecsTrainingPage() {
                   <button
                     type="button"
                     onClick={() => setActiveVideo(trainer.video)}
-                    className="flex items-center justify-between gap-4 rounded-[10px] bg-prime-gray p-4 text-left transition-colors duration-150"
+                    className="flex items-center justify-between gap-4 rounded-[10px] bg-secondary-20 p-4 text-left transition-colors duration-150"
                   >
                     <div className="flex items-center gap-4">
                       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
@@ -643,21 +643,21 @@ export function PecsTrainingPage() {
                 type="button"
                 aria-label="Scroll videos left"
                 onClick={() => scrollVideos('left')}
-                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-left-15"
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-left-4"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <div
                 ref={videoScrollRef}
-                className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {PECS_VIDEOS.map((video) => (
                   <button
                     key={video.id}
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[300px]"
+                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[294px]"
                   >
                     <div className="relative w-full">
                       <ResilientImage
@@ -691,7 +691,7 @@ export function PecsTrainingPage() {
                 type="button"
                 aria-label="Scroll videos right"
                 onClick={() => scrollVideos('right')}
-                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-15"
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-4"
               >
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -767,7 +767,7 @@ export function PecsTrainingPage() {
                         (prev - 1 + PECS_TESTIMONIALS.length) % PECS_TESTIMONIALS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -777,7 +777,7 @@ export function PecsTrainingPage() {
                   onClick={() =>
                     setTestimonialOffset((prev) => (prev + 1) % PECS_TESTIMONIALS.length)
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -797,7 +797,7 @@ export function PecsTrainingPage() {
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
-                      containerClassName="h-12 w-12 shrink-0 rounded-full"
+                      containerClassName="h-12 w-12 shrink-0 rounded-[10px]"
                       className="object-top"
                       sizes="48px"
                     />
