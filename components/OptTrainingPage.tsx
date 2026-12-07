@@ -96,7 +96,7 @@ export function OptTrainingPage() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-bloom-white ">
+    <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white ">
       <SiteHeader activeProgramme="opt" />
 
       <main>
@@ -176,7 +176,7 @@ export function OptTrainingPage() {
               <ResilientImage
                 src={IMAGES.optAboutTherapy}
                 alt="Speech-language pathologist demonstrating oral-motor and tactile-proprioceptive therapy tools"
-                containerClassName="aspect-[4/3.2] w-full "
+                containerClassName="aspect-[4/3.1] w-full rounded-[10px]"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
@@ -314,13 +314,13 @@ export function OptTrainingPage() {
                     >
                       Register Now
                     </button>
-                    <button
+                    {/* <button
                       type="button"
                       onClick={() => handleSelectCohortAction(cohort.interestValue)}
                       className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       Pay Now
-                    </button>
+                    </button> */}
                     <a
                       href="#levels"
                       className="ctaBtn whitespace-nowrap shrink-0"
@@ -402,7 +402,7 @@ export function OptTrainingPage() {
         </section>
 
         {/* SECTION 5: MEET YOUR TRAINER */}
-        <section id="trainer" className="bg-prime-gray py-14 text-on-prime-gray">
+        <section id="trainer" className="bg-secondary-20 py-14 text-on-prime-gray">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5 overflow-hidden rounded-[10px]">
               <ResilientImage
@@ -442,7 +442,7 @@ export function OptTrainingPage() {
               <button
                 type="button"
                 onClick={() => setActiveVideo(OPT_TRAINER_VIDEO)}
-                className="group flex flex-col items-center gap-4 rounded-[10px] bg-secondary-20 p-4 text-left transition-colors duration-150 sm:flex-row"
+                className="group flex flex-col items-center gap-4 rounded-[10px]  bg-prime-gray p-4 text-left transition-colors duration-150 sm:flex-row"
               >
                 <div className="relative w-full shrink-0 overflow-hidden rounded-[10px] sm:w-44">
                   <ResilientImage
@@ -570,21 +570,21 @@ export function OptTrainingPage() {
                 type="button"
                 aria-label="Scroll videos left"
                 onClick={() => scrollVideos('left')}
-                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-75 hover:bg-bloom-white md:-left-15"
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-75 hover:bg-bloom-white md:-left-4"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <div
                 ref={videoScrollRef}
-                className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {OPT_VIDEOS.map((video) => (
                   <button
                     key={video.id}
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[300px]"
+                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[294px]"
                   >
                     <div className="relative w-full">
                       <ResilientImage
@@ -618,7 +618,7 @@ export function OptTrainingPage() {
                 type="button"
                 aria-label="Scroll videos right"
                 onClick={() => scrollVideos('right')}
-                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-15"
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-4"
               >
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -696,7 +696,7 @@ export function OptTrainingPage() {
                         (prev - 1 + OPT_TESTIMONIALS.length) % OPT_TESTIMONIALS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -706,7 +706,7 @@ export function OptTrainingPage() {
                   onClick={() =>
                     setTestimonialOffset((prev) => (prev + 1) % OPT_TESTIMONIALS.length)
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -726,7 +726,7 @@ export function OptTrainingPage() {
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
-                      containerClassName="h-12 w-12 shrink-0 rounded-full"
+                      containerClassName="h-12 w-12 shrink-0 rounded-[10px]"
                       className="object-top"
                       sizes="48px"
                     />

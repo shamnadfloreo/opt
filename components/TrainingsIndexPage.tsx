@@ -104,7 +104,7 @@ export function TrainingsIndexPage() {
   }, [isVideoPaused, activeVideo]);
 
   return (
-    <div id="top" className="min-h-screen bg-bloom-white">
+    <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white">
       <SiteHeader activeProgramme="index" />
 
       <main>
@@ -305,11 +305,11 @@ export function TrainingsIndexPage() {
                       </h3>
                     </header>
 
-                    <div className="mb-5 flex items-center gap-4 rounded-[10px] bg-bloom-white p-4">
+                    <div className="mb-5 flex items-center gap-4 rounded-[10px] bg-bloom-white py-4">
                       <ResilientImage
                         src={cohort.trainerImage}
                         alt={cohort.trainerName}
-                        containerClassName="h-12 w-12 shrink-0 rounded-full"
+                        containerClassName="h-12 w-12 shrink-0 rounded-[10px]"
                         className="object-top"
                         sizes="48px"
                       />
@@ -353,13 +353,13 @@ export function TrainingsIndexPage() {
                     >
                       Register Now
                     </button>
-                    <button
+                    {/* <button
                       type="button"
                       onClick={() => handleSelectCohortAction(cohort.interestValue)}
                       className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       Pay Now
-                    </button>
+                    </button> */}
                     <Link href="/opt" className="ctaBtn whitespace-nowrap shrink-0">
                       Details
                     </Link>
@@ -375,9 +375,7 @@ export function TrainingsIndexPage() {
                       <span className="font-semibold text-primary-30">
                         PECS® Level 1
                       </span>
-                      <span className="font-mono text-sm text-light-on-surface-variant tabular-nums">
-                        Dates TBA
-                      </span>
+
                     </div>
                     <h3 className="text-[20px] font-bold leading-[28px]">
                       PECS® Level 1 Foundation Training
@@ -435,13 +433,13 @@ export function TrainingsIndexPage() {
                   >
                     Register Now
                   </button>
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => handleSelectCohortAction('PECS Level 1')}
                     className="ctaBtn whitespace-nowrap shrink-0"
                   >
                     Pay Now
-                  </button>
+                  </button> */}
                   <Link href="/pecs" className="ctaBtn whitespace-nowrap shrink-0">
                     Details
                   </Link>
@@ -452,7 +450,7 @@ export function TrainingsIndexPage() {
         </section>
 
         {/* SECTION 4: INTERNATIONAL FACULTY */}
-        <section id="faculty" className="bg-prime-gray py-14 text-on-prime-gray">
+        <section id="faculty" className="bg-secondary-20 py-14 text-on-prime-gray">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-blossom-green">
@@ -465,7 +463,7 @@ export function TrainingsIndexPage() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               {/* Monica Purdy */}
-              <article className="flex flex-col justify-between gap-6 rounded-[10px] bg-secondary-20 p-6">
+              <article className="flex flex-col justify-between gap-6 rounded-[10px] bg-prime-gray p-6">
                 <div className="flex flex-col gap-4">
                   <ResilientImage
                     src={IMAGES.trainerMonicaPurdy}
@@ -490,7 +488,7 @@ export function TrainingsIndexPage() {
                 <button
                   type="button"
                   onClick={() => setActiveVideo(OPT_TRAINER_VIDEO)}
-                  className="flex items-center justify-between gap-3 rounded-[10px] bg-prime-gray p-4 text-left"
+                  className="flex items-center justify-between gap-3 rounded-[10px] bg-secondary-20 p-4 text-left"
                 >
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
@@ -510,7 +508,7 @@ export function TrainingsIndexPage() {
               {PECS_TRAINERS.map((trainer) => (
                 <article
                   key={trainer.name}
-                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-secondary-20 p-6"
+                  className="flex flex-col justify-between gap-6 rounded-[10px] bg-prime-gray p-6"
                 >
                   <div className="flex flex-col gap-4">
                     <ResilientImage
@@ -535,7 +533,7 @@ export function TrainingsIndexPage() {
                   <button
                     type="button"
                     onClick={() => setActiveVideo(trainer.video)}
-                    className="flex items-center justify-between gap-3 rounded-[10px] bg-prime-gray p-4 text-left"
+                    className="flex items-center justify-between gap-3 rounded-[10px] bg-secondary-20 p-4 text-left"
                   >
                     <div className="flex items-center gap-3">
                       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green">
@@ -576,21 +574,21 @@ export function TrainingsIndexPage() {
                 type="button"
                 aria-label="Scroll videos left"
                 onClick={() => scrollVideos('left')}
-                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-left-15"
+                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-left-4"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <div
                 ref={videoScrollRef}
-                className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {COMBINED_VIDEOS.map((video) => (
                   <button
                     key={video.id}
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[300px]"
+                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[294px]"
                   >
                     <div className="relative w-full">
                       <ResilientImage
@@ -622,7 +620,7 @@ export function TrainingsIndexPage() {
                 type="button"
                 aria-label="Scroll videos right"
                 onClick={() => scrollVideos('right')}
-                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-15"
+                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-4"
               >
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -642,9 +640,6 @@ export function TrainingsIndexPage() {
                   Moments from Our Previous Cohorts
                 </h2>
               </div>
-              <p className="text-[20px] text-light-on-surface-variant">
-                Select any photograph to open it in the lightbox viewer.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -698,7 +693,7 @@ export function TrainingsIndexPage() {
                         COMBINED_TESTIMONIALS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -710,7 +705,7 @@ export function TrainingsIndexPage() {
                       (prev) => (prev + 1) % COMBINED_TESTIMONIALS.length
                     )
                   }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -735,7 +730,7 @@ export function TrainingsIndexPage() {
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
-                      containerClassName="h-12 w-12 shrink-0 rounded-full"
+                      containerClassName="h-12 w-12 shrink-0 rounded-[10px]"
                       className="object-top"
                       sizes="48px"
                     />

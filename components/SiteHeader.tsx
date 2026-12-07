@@ -25,7 +25,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
         { label: 'Programmes', href: '#programmes' },
         { label: 'Upcoming', href: '#upcoming' },
         { label: 'OPT Trainings', href: '/opt', isRoute: true },
-        { label: 'PECS® Level 1', href: '/pecs', isRoute: true },
+        { label: 'PECS®', href: '/pecs', isRoute: true },
         { label: 'Enquiry', href: '#enquiry' },
       ]
       : activeProgramme === 'opt'
@@ -34,14 +34,14 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
           { label: 'About OPT', href: '#about-opt' },
           { label: 'Programmes', href: '#upcoming-opt' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true, isActive: true },
-          { label: 'PECS® Level 1', href: '/pecs', isRoute: true },
+          { label: 'PECS®', href: '/pecs', isRoute: true },
         ]
         : [
           { label: 'Home', href: '/', isRoute: true },
           { label: 'About PECS®', href: '#about-pecs' },
           { label: 'Upcoming', href: '#upcoming-pecs' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true },
-          { label: 'PECS® Level 1', href: '/pecs', isRoute: true, isActive: true },
+          { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
         ];
 
   const mobileLinks: NavLinkItem[] =
@@ -52,7 +52,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
         { label: 'Faculty', href: '#faculty' },
         { label: 'Videos', href: '#videos' },
         { label: 'OPT Trainings', href: '/opt', isRoute: true },
-        { label: 'PECS® Level 1', href: '/pecs', isRoute: true },
+        { label: 'PECS®', href: '/pecs', isRoute: true },
       ]
       : activeProgramme === 'opt'
         ? [
@@ -62,7 +62,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
           { label: 'OPT Levels', href: '#levels' },
           { label: 'Meet Your Trainer', href: '#trainer' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true, isActive: true },
-          { label: 'PECS® Level 1', href: '/pecs', isRoute: true },
+          { label: 'PECS®', href: '/pecs', isRoute: true },
         ]
         : [
           { label: 'All Trainings', href: '/', isRoute: true },
@@ -71,7 +71,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
           { label: 'Six Phases of PECS®', href: '#phases' },
           { label: 'Meet the Trainers', href: '#trainers' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true },
-          { label: 'PECS® Level 1', href: '/pecs', isRoute: true, isActive: true },
+          { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
         ];
 
   const registerHref =
@@ -108,7 +108,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap shrink-0 text-[15px] font-semibold text-primary-30 underline decoration-blossom-green decoration-2 underline-offset-4 transition-colors duration-150 hover:"
+                className="whitespace-nowrap shrink-0 text-[15px] font-semibold "
               >
                 {item.label}
               </Link>
@@ -116,8 +116,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap shrink-0 text-[15px] font-semibold  transition-colors duration-150 hover:text-primary-30 hover:underline hover:decoration-blossom-green hover:underline-offset-4"
-              >
+                className="whitespace-nowrap shrink-0 text-[15px] font-semibold">
                 {item.label}
               </a>
             )
@@ -165,7 +164,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-1.5 text-[15px] font-semibold text-primary-30 underline decoration-blossom-green decoration-2 underline-offset-4"
+                  className="py-1.5 text-[15px] font-semibold text-primary-30 "
                 >
                   {item.label}
                 </Link>
