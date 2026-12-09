@@ -78,7 +78,7 @@ export function HorizontalCarousel({
           type="button"
           aria-label={leftLabel}
           onClick={() => scrollByDirection('left')}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#f5e29e] text-prime-gray shadow-md transition-colors duration-150 hover:bg-bloom-white md:absolute md:-left-6 md:top-1/2 md:z-10 md:-translate-y-1/2"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#f5e29e] text-prime-gray shadow-md transition-colors duration-150 hover:bg-bloom-white md:absolute md:-left-6 md:top-[42%] md:z-10 md:-translate-y-1/2"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -87,7 +87,7 @@ export function HorizontalCarousel({
           type="button"
           aria-label={rightLabel}
           onClick={() => scrollByDirection('right')}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#f5e29e] text-prime-gray shadow-md transition-colors duration-150 hover:bg-bloom-white md:absolute md:-right-6 md:top-1/2 md:z-10 md:-translate-y-1/2"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#f5e29e] text-prime-gray shadow-md transition-colors duration-150 hover:bg-bloom-white md:absolute md:-right-6 md:top-[42%] md:z-10 md:-translate-y-1/2"
         >
           <ArrowRight className="h-5 w-5" aria-hidden="true" />
         </button>
