@@ -5,7 +5,7 @@ import { Mail, Phone, MessageCircle } from 'lucide-react';
 import { FLOREO_CONTACT } from '@/lib/trainings-data';
 
 interface EnquirySectionProps {
-  programme: 'OPT' | 'PECS' | 'GENERAL';
+  programme: 'OPT' | 'PECS' | 'DIR' | 'GENERAL';
   heading: string;
   description: string;
   interestOptions: string[];
@@ -28,6 +28,7 @@ export function EnquirySection({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -58,6 +59,7 @@ export function EnquirySection({
           name,
           email,
           phone,
+          location,
           interest: selectedInterest,
           message,
           programme,
@@ -72,12 +74,13 @@ export function EnquirySection({
       }
 
       setFeedback({
-        title: `Enquiry received (${data.referenceId})`,
+        title: `Enquiry received`,
         detail: `Thank you, ${data.name}. Your enquiry for ${data.interest} has been registered for ${data.email}. Our training desk will respond shortly.`,
       });
       setName('');
       setEmail('');
       setPhone('');
+      setLocation('');
       setMessage('');
     } catch {
       setErrorMsg('Unable to submit your enquiry right now. Please try again.');
@@ -238,6 +241,20 @@ export function EnquirySection({
                 </select>
               </label>
             </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[13px] font-semibold ">
+                Location
+              </span>
+              <input
+                type="text"
+                required
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="City, State"
+                className={`w-full rounded-[10px] border border-light-outline-variant ${inputBg} px-4 py-3 text-base  placeholder:text-light-on-surface-variant focus:border-primary-30 focus:outline-none focus:ring-2 focus:ring-blossom-green`}
+              />
+            </label>
 
             <label className="flex flex-col gap-1.5">
               <span className="text-[13px] font-semibold ">

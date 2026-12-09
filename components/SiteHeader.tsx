@@ -13,7 +13,7 @@ interface NavLinkItem {
 }
 
 interface SiteHeaderProps {
-  activeProgramme: 'index' | 'opt' | 'pecs';
+  activeProgramme: 'index' | 'opt' | 'pecs' | 'dir';
 }
 
 export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
@@ -26,23 +26,31 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
         { label: 'Upcoming', href: '#upcoming' },
         { label: 'OPT Trainings', href: '/opt', isRoute: true },
         { label: 'PECS®', href: '/pecs', isRoute: true },
-        { label: 'Enquiry', href: '#enquiry' },
+        { label: 'DIR®', href: '/dir', isRoute: true },
       ]
       : activeProgramme === 'opt'
         ? [
           { label: 'Home', href: '/', isRoute: true },
           { label: 'About OPT', href: '#about-opt' },
-          { label: 'Programmes', href: '#upcoming-opt' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true, isActive: true },
           { label: 'PECS®', href: '/pecs', isRoute: true },
+          { label: 'DIR®', href: '/dir', isRoute: true },
         ]
-        : [
-          { label: 'Home', href: '/', isRoute: true },
-          { label: 'About PECS®', href: '#about-pecs' },
-          { label: 'Upcoming', href: '#upcoming-pecs' },
-          { label: 'OPT Trainings', href: '/opt', isRoute: true },
-          { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
-        ];
+        : activeProgramme === 'pecs'
+          ? [
+            { label: 'Home', href: '/', isRoute: true },
+            { label: 'About PECS®', href: '#about-pecs' },
+            { label: 'OPT Trainings', href: '/opt', isRoute: true },
+            { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
+            { label: 'DIR®', href: '/dir', isRoute: true },
+          ]
+          : [
+            { label: 'Home', href: '/', isRoute: true },
+            { label: 'About DIR®', href: '#about-dir' },
+            { label: 'OPT Trainings', href: '/opt', isRoute: true },
+            { label: 'PECS®', href: '/pecs', isRoute: true },
+            { label: 'DIR®', href: '/dir', isRoute: true, isActive: true },
+          ];
 
   const mobileLinks: NavLinkItem[] =
     activeProgramme === 'index'
@@ -53,6 +61,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
         { label: 'Videos', href: '#videos' },
         { label: 'OPT Trainings', href: '/opt', isRoute: true },
         { label: 'PECS®', href: '/pecs', isRoute: true },
+        { label: 'DIR®', href: '/dir', isRoute: true },
       ]
       : activeProgramme === 'opt'
         ? [
@@ -60,26 +69,38 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
           { label: 'About OPT', href: '#about-opt' },
           { label: 'Upcoming Programmes', href: '#upcoming-opt' },
           { label: 'OPT Levels', href: '#levels' },
-          { label: 'Meet Your Trainer', href: '#trainer' },
           { label: 'OPT Trainings', href: '/opt', isRoute: true, isActive: true },
           { label: 'PECS®', href: '/pecs', isRoute: true },
+          { label: 'DIR®', href: '/dir', isRoute: true },
         ]
-        : [
-          { label: 'All Trainings', href: '/', isRoute: true },
-          { label: 'About PECS®', href: '#about-pecs' },
-          { label: 'Upcoming Training', href: '#upcoming-pecs' },
-          { label: 'Six Phases of PECS®', href: '#phases' },
-          { label: 'Meet the Trainers', href: '#trainers' },
-          { label: 'OPT Trainings', href: '/opt', isRoute: true },
-          { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
-        ];
+        : activeProgramme === 'pecs'
+          ? [
+            { label: 'All Trainings', href: '/', isRoute: true },
+            { label: 'About PECS®', href: '#about-pecs' },
+            { label: 'Upcoming Training', href: '#upcoming-pecs' },
+            { label: 'Six Phases of PECS®', href: '#phases' },
+            { label: 'OPT Trainings', href: '/opt', isRoute: true },
+            { label: 'PECS®', href: '/pecs', isRoute: true, isActive: true },
+            { label: 'DIR®', href: '/dir', isRoute: true },
+          ]
+          : [
+            { label: 'All Trainings', href: '/', isRoute: true },
+            { label: 'About DIR®', href: '#about-dir' },
+            { label: 'Upcoming Programmes', href: '#upcoming-dir' },
+            { label: 'DIR® Levels', href: '#levels' },
+            { label: 'OPT Trainings', href: '/opt', isRoute: true },
+            { label: 'PECS®', href: '/pecs', isRoute: true },
+            { label: 'DIR®', href: '/dir', isRoute: true, isActive: true },
+          ];
 
   const registerHref =
     activeProgramme === 'index'
       ? '#upcoming'
       : activeProgramme === 'opt'
         ? '#upcoming-opt'
-        : '#upcoming-pecs';
+        : activeProgramme === 'pecs'
+          ? '#upcoming-pecs'
+          : '#upcoming-dir';
 
   return (
     <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-bloom-white">
@@ -140,7 +161,7 @@ export function SiteHeader({ activeProgramme }: SiteHeaderProps) {
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-150 hover:bg-secondary-95 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-150 hover:bg-secondary-95 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

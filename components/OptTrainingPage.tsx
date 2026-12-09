@@ -6,15 +6,19 @@ import {
   ArrowLeft,
   ArrowRight,
   AudioLines,
-  BadgeCheck,
   CheckCircle2,
   ClipboardList,
   Play,
   Speech,
   Utensils,
+  GraduationCap,
+  Baby,
+  Users,
+  Brain
 } from 'lucide-react';
 import {
   IMAGES,
+  OPT_AUDIENCE,
   OPT_COHORTS,
   OPT_CURRICULUM,
   OPT_FEATURED_VIDEO,
@@ -27,11 +31,11 @@ import {
 } from '@/lib/trainings-data';
 import { EnquirySection } from './EnquirySection';
 import { GalleryLightbox } from './GalleryLightbox';
+import { HorizontalCarousel } from './HorizontalCarousel';
 import { ResilientImage } from './ResilientImage';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { VideoModal } from './VideoModal';
-import { useEffect, useRef } from "react";
 
 
 function CurriculumIcon({ kind }: { kind: 'speech' | 'motor' | 'feeding' | 'notes' }) {
@@ -47,45 +51,31 @@ function CurriculumIcon({ kind }: { kind: 'speech' | 'motor' | 'feeding' | 'note
   }
 }
 
+function AudienceIcon({
+  kind,
+}: {
+  kind: 'speech' | 'ot' | 'school' | 'psychology' | 'child' | 'groups';
+}) {
+  switch (kind) {
+    case 'speech':
+      return <Speech className="h-5 w-5" aria-hidden="true" />;
+    case 'ot':
+      return <Accessibility className="h-5 w-5" aria-hidden="true" />;
+    case 'school':
+      return <GraduationCap className="h-5 w-5" aria-hidden="true" />;
+    case 'psychology':
+      return <Brain className="h-5 w-5" aria-hidden="true" />;
+    case 'child':
+      return <Baby className="h-5 w-5" aria-hidden="true" />;
+    case 'groups':
+      return <Users className="h-5 w-5" aria-hidden="true" />;
+  }
+}
+
 export function OptTrainingPage() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
-  const [testimonialOffset, setTestimonialOffset] = useState<number>(0);
-  const [isVideoPaused, setIsVideoPaused] = useState<boolean>(false);
-  const videoScrollRef = useRef<HTMLDivElement | null>(null);
-
-  function scrollVideos(direction: 'left' | 'right') {
-    const container = videoScrollRef.current;
-    if (!container) return;
-    const step = 312;
-    if (direction === 'right') {
-      const atEnd =
-        container.scrollLeft + container.clientWidth >= container.scrollWidth - 8;
-      if (atEnd) {
-        container.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        container.scrollBy({ left: step, behavior: 'smooth' });
-      }
-    } else if (container.scrollLeft <= 8) {
-      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
-    } else {
-      container.scrollBy({ left: -step, behavior: 'smooth' });
-    }
-  }
-
-  useEffect(() => {
-    if (isVideoPaused || activeVideo) return;
-    const timer = window.setInterval(() => {
-      scrollVideos('right');
-    }, 4000);
-    return () => window.clearInterval(timer);
-  }, [isVideoPaused, activeVideo]);
-
-  const orderedTestimonials = OPT_TESTIMONIALS.map(
-    (_, idx) =>
-      OPT_TESTIMONIALS[(idx + testimonialOffset) % OPT_TESTIMONIALS.length]
-  );
 
   function handleSelectCohortAction(interestValue: string) {
     setSelectedInterest(interestValue);
@@ -459,7 +449,7 @@ export function OptTrainingPage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-xs font-semibold text-blossom-green">
-                    Faculty Introduction Video · {OPT_TRAINER_VIDEO.duration}
+                    Faculty Introduction Video
                   </span>
                   <p className="text-[18px] font-semibold text-bloom-white">
                     {OPT_TRAINER_VIDEO.shortTitle}
@@ -547,8 +537,8 @@ export function OptTrainingPage() {
                 </div>
               </div>
               <div className="flex flex-col justify-center gap-4 p-8 lg:col-span-5">
-                <span className="text-xs font-semibold text-primary-30 tabular-nums">
-                  Featured Trainer Video · {OPT_FEATURED_VIDEO.duration}
+                <span className="text-xs font-semibold text-primary-30">
+                  Featured Trainer Video
                 </span>
                 <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
                   {OPT_FEATURED_VIDEO.shortTitle}
@@ -561,68 +551,47 @@ export function OptTrainingPage() {
             </button>
 
             {/* Scrollable Video Thumbnails */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsVideoPaused(true)}
-              onMouseLeave={() => setIsVideoPaused(false)}
+            <HorizontalCarousel
+              leftLabel="Scroll videos left"
+              rightLabel="Scroll videos right"
+              paused={Boolean(activeVideo) || lightboxIndex !== null}
+              autoScrollMs={4000}
+              stepPx={312}
+              gapClassName="gap-3"
             >
-              <button
-                type="button"
-                aria-label="Scroll videos left"
-                onClick={() => scrollVideos('left')}
-                className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-75 hover:bg-bloom-white md:-left-4"
-              >
-                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-
-              <div
-                ref={videoScrollRef}
-                className="flex gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
                 {OPT_VIDEOS.map((video) => (
                   <button
                     key={video.id}
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[294px]"
-                  >
-                    <div className="relative w-full">
-                      <ResilientImage
-                        src={video.thumbnail}
-                        alt={video.alt}
-                        containerClassName="aspect-video w-full"
-                        sizes="(max-width: 640px) 280px, 300px"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
-                          <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <span className="absolute bottom-2 right-2 rounded-sm bg-prime-gray/85 px-2 py-0.5 font-mono text-xs font-semibold text-bloom-white tabular-nums">
-                        {video.duration}
+                    // className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[294px]"
+                    className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#FCF9EC] text-left transition-shadow duration-150 hover:shadow-md sm:w-[calc((100%-12px)/2)] lg:w-[calc((100%-36px)/4)]"
+
+                >
+                  <div className="relative w-full">
+                    <ResilientImage
+                      src={video.thumbnail}
+                      alt={video.alt}
+                      containerClassName="aspect-video w-full"
+                      sizes="(max-width: 640px) 280px, 300px"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green transition-transform duration-150 group-hover:scale-105">
+                        <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
                       </span>
                     </div>
-                    <div className="flex flex-1 flex-col gap-1 p-4">
-                      <p className="text-[20px] font-bold">
-                        {video.shortTitle}
-                      </p>
-                      <p className="text-[18px] leading-[26px] text-light-on-surface-variant">
-                        {video.caption}
-                      </p>
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                aria-label="Scroll videos right"
-                onClick={() => scrollVideos('right')}
-                className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[10px] bg-[#FCF9EC] shadow-md transition-colors duration-150 hover:bg-bloom-white md:-right-4"
-              >
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-1 p-4">
+                    <p className="text-[20px] font-bold">
+                      {video.shortTitle}
+                    </p>
+                    <p className="text-[18px] leading-[26px] text-light-on-surface-variant">
+                      {video.caption}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </HorizontalCarousel>
           </div>
         </section>
 
@@ -676,53 +645,44 @@ export function OptTrainingPage() {
           className="bg-[#B2EAD3] py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[16px] font-semibold text-primary-30">
-                  Participant testimonials
-                </p>
-                <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
-                  What Our Participants Say
-                </h2>
-              </div>
-
-              <div className="hidden items-center gap-2 lg:flex">
-                <button
-                  type="button"
-                  aria-label="Previous testimonial"
-                  onClick={() =>
-                    setTestimonialOffset(
-                      (prev) =>
-                        (prev - 1 + OPT_TESTIMONIALS.length) % OPT_TESTIMONIALS.length
-                    )
-                  }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
-                >
-                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next testimonial"
-                  onClick={() =>
-                    setTestimonialOffset((prev) => (prev + 1) % OPT_TESTIMONIALS.length)
-                  }
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#FCF9EC] transition-colors duration-150 hover:bg-bloom-white"
-                >
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
+            <div className="mb-8 max-w-2xl">
+              <p className="text-[16px] font-semibold text-primary-30">
+                Participant testimonials
+              </p>
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
+                What Our Participants Say
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {orderedTestimonials.map((item) => (
-                <blockquote
+            <HorizontalCarousel
+              leftLabel="Previous testimonial"
+              rightLabel="Next testimonial"
+              paused={Boolean(activeVideo) || lightboxIndex !== null}
+            >
+              {OPT_TESTIMONIALS.map((item) => (
+                <article
                   key={item.id}
-                  className="flex flex-col justify-between gap-6 bg-[#FCF9EC] p-8 rounded-[10px]"
+                  className="flex w-full shrink-0 snap-start flex-col justify-between gap-6 rounded-[10px] bg-[#FCF9EC] p-8 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
                 >
-                  <p className="text-[18px] leading-[28px] text-pretty">
-                    {item.quote}
-                  </p>
-                  <footer className="flex items-center gap-4 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(item.video)}
+                    aria-label={`Play video testimonial from ${item.role}`}
+                    className="group relative block w-full overflow-hidden rounded-[10px] text-left"
+                  >
+                    <ResilientImage
+                      src={item.video.thumbnail}
+                      alt={item.video.alt}
+                      containerClassName="aspect-video w-full"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-prime-gray/30">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blossom-green text-on-blossom-green shadow-md transition-transform duration-150 group-hover:scale-105">
+                        <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </button>
+                  <footer className="flex items-center gap-4 pt-2">
                     <ResilientImage
                       src={item.avatar}
                       alt={item.role}
@@ -735,7 +695,35 @@ export function OptTrainingPage() {
                       <p className="text-[18px] text-light-on-surface-variant">{item.org}</p>
                     </div>
                   </footer>
-                </blockquote>
+                </article>
+              ))}
+            </HorizontalCarousel>
+          </div>
+        </section>
+
+        {/* SECTION 10: WHO SHOULD ATTEND */}
+        <section id="audience" className="bg-[#FCF9EC] py-14">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mb-8 max-w-2xl">
+              <p className="text-[16px] font-semibold text-primary-30">
+                Who should attend
+              </p>
+              <h2 className="mt-1 text-[36px] font-bold leading-[44px] tracking-[-0.5px]">
+                Who Is This Training For?
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {OPT_AUDIENCE.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-center gap-4 rounded-[10px] bg-[#B2EAD3] p-6"
+                >
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-secondary-95 text-primary-30">
+                    <AudienceIcon kind={item.icon} />
+                  </span>
+                  <p className="text-[18px] font-semibold">{item.title}</p>
+                </div>
               ))}
             </div>
           </div>
