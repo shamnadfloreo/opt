@@ -4,9 +4,10 @@ interface EnquiryPayload {
   name?: string;
   email?: string;
   phone?: string;
+  location?: string;
   interest?: string;
   message?: string;
-  programme?: 'OPT' | 'PECS' | 'GENERAL';
+  programme?: 'OPT' | 'PECS' | 'DIR' | 'GENERAL';
 }
 
 export async function POST(req: NextRequest) {
@@ -15,14 +16,17 @@ export async function POST(req: NextRequest) {
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    const location = typeof body.location === 'string' ? body.location.trim() : '';
     const interest = typeof body.interest === 'string' ? body.interest.trim() : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
     const programme =
       body.programme === 'PECS'
         ? 'PECS'
-        : body.programme === 'GENERAL'
-          ? 'GEN'
-          : 'OPT';
+        : body.programme === 'DIR'
+          ? 'DIR'
+          : body.programme === 'GENERAL'
+            ? 'GEN'
+            : 'OPT';
 
     if (!name || name.length < 2) {
       return NextResponse.json(
@@ -46,6 +50,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!location) {
+      return NextResponse.json(
+        { error: 'Please enter your location.' },
+        { status: 400 }
+      );
+    }
+
     if (!interest) {
       return NextResponse.json(
         { error: 'Please select a training programme of interest.' },
@@ -60,6 +71,7 @@ export async function POST(req: NextRequest) {
       referenceId,
       name,
       email,
+      location,
       interest,
       messageLength: message.length,
     });

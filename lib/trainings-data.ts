@@ -293,6 +293,17 @@ export const OPT_TESTIMONIALS = [
     role: 'Senior Speech Pathologist',
     org: 'Early Intervention Clinic · India',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'opt-testimonial-1',
+      title: 'Senior Speech Pathologist — OPT Participant Testimonial',
+      shortTitle: 'OPT Participant Reflection',
+      duration: '01:45',
+      caption: 'Early Intervention Clinic · India',
+      thumbnail: IMAGES.optGalleryVenue,
+      alt: 'Senior Speech Pathologist video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
   {
     id: 'opt-t2',
@@ -301,6 +312,17 @@ export const OPT_TESTIMONIALS = [
     role: 'Pediatric OT Lead',
     org: 'Multidisciplinary Centre · India',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'opt-testimonial-2',
+      title: 'Pediatric OT Lead — OPT Participant Testimonial',
+      shortTitle: 'OPT Participant Reflection',
+      duration: '02:10',
+      caption: 'Multidisciplinary Centre · India',
+      thumbnail: IMAGES.galleryWorkshop1,
+      alt: 'Pediatric OT Lead video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
   {
     id: 'opt-t3',
@@ -309,7 +331,27 @@ export const OPT_TESTIMONIALS = [
     role: 'Clinical Director',
     org: 'Child Development · India',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'opt-testimonial-3',
+      title: 'Clinical Director — OPT Participant Testimonial',
+      shortTitle: 'OPT Participant Reflection',
+      duration: '01:55',
+      caption: 'Child Development · India',
+      thumbnail: IMAGES.galleryWorkshop2,
+      alt: 'Clinical Director video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
+];
+
+export const OPT_AUDIENCE = [
+  { title: 'Speech-Language Pathologists', icon: 'speech' as const },
+  { title: 'Occupational & Feeding Therapists', icon: 'ot' as const },
+  { title: 'Special Educators', icon: 'school' as const },
+  { title: 'Behaviour & Developmental Therapists', icon: 'psychology' as const },
+  { title: 'Pediatric Rehab Specialists', icon: 'child' as const },
+  { title: 'Multidisciplinary Clinical Teams', icon: 'groups' as const },
 ];
 
 export const PECS_PHASES = [
@@ -531,6 +573,17 @@ export const PECS_TESTIMONIALS = [
     role: 'Speech-Language Therapist',
     org: 'Cohort Participant',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'pecs-testimonial-1',
+      title: 'Speech-Language Therapist — PECS® Level 1 Testimonial',
+      shortTitle: 'PECS® Participant Reflection',
+      duration: '01:50',
+      caption: 'Speech-Language Therapist · Cohort Participant',
+      thumbnail: IMAGES.pecsHeroCommunication,
+      alt: 'Speech-Language Therapist video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
   {
     quote:
@@ -538,6 +591,17 @@ export const PECS_TESTIMONIALS = [
     role: 'Special Educator',
     org: 'Cohort Participant',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'pecs-testimonial-2',
+      title: 'Special Educator — PECS® Level 1 Testimonial',
+      shortTitle: 'PECS® Participant Reflection',
+      duration: '02:05',
+      caption: 'Special Educator · Cohort Participant',
+      thumbnail: IMAGES.pecsAboutCards,
+      alt: 'Special Educator video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
   {
     quote:
@@ -545,6 +609,17 @@ export const PECS_TESTIMONIALS = [
     role: 'Clinical Team Lead',
     org: 'Cohort Participant',
     avatar: IMAGES.portrait3,
+    video: {
+      id: 'pecs-testimonial-3',
+      title: 'Clinical Team Lead — PECS® Level 1 Testimonial',
+      shortTitle: 'PECS® Participant Reflection',
+      duration: '01:40',
+      caption: 'Clinical Team Lead · Cohort Participant',
+      thumbnail: IMAGES.galleryWorkshop3,
+      alt: 'Clinical Team Lead video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
   },
 ];
 
@@ -555,4 +630,269 @@ export const PECS_AUDIENCE = [
   { title: 'Behaviour Therapists', icon: 'psychology' as const },
   { title: 'Child Development Professionals', icon: 'child' as const },
   { title: 'Clinical Teams', icon: 'groups' as const },
+];
+
+export const DIR_COHORTS = [
+  {
+    id: 'dir-level-1',
+    badge: 'DIR® 101 / Foundation',
+    title: 'DIRFloortime® Foundation & Clinical Application',
+    trainerName: 'International DIR® Faculty',
+    trainerRole: 'Faculty Trainer',
+    trainerImage: IMAGES.trainerMonicaPurdy,
+    date: 'Date to be announced',
+    venue: 'Location to be announced',
+    mode: 'Duration TBA · Live Online / Hybrid',
+    fee: 'Fee announced upon release',
+    description:
+      'Foundational clinical workshop introducing the Developmental, Individual-differences, and Relationship-based (DIR®) model and practical Floortime® strategies for everyday clinical and home settings.',
+    interestValue: 'DIR Foundation',
+  },
+  {
+    id: 'dir-progression',
+    badge: 'Subsequent DIR® Level',
+    title: 'DIR® Developmental Capacities Workshop',
+    trainerName: 'International DIR® Faculty',
+    trainerRole: 'Faculty Trainer',
+    trainerImage: IMAGES.trainerLouiseMaggs,
+    date: 'Date to be announced',
+    venue: 'Location to be announced',
+    mode: 'Duration TBA · Live Online',
+    fee: 'Fee announced upon release',
+    description:
+      'Designed for clinicians building on DIR® foundations to support emotional regulation, shared attention, and purposeful communication across diverse sensory profiles.',
+    interestValue: 'Other DIR Levels',
+  },
+];
+
+export const DIR_LEVELS = [
+  {
+    stage: 'Stage 1',
+    highlighted: true,
+    title: 'DIR® 101 Foundation',
+    description:
+      'Core introduction to the Developmental, Individual-differences, and Relationship-based framework and Floortime® interaction principles.',
+    footer: 'Open for individual registration',
+    icon: 'arrow' as const,
+  },
+  {
+    stage: 'Stage 2',
+    highlighted: false,
+    title: 'DIR® 201 / Intermediate Practice',
+    description:
+      'Applied clinical coaching on sensory-motor profiles, co-regulation, and expanding functional emotional developmental capacities.',
+    footer: 'Syllabus shared per announced cohort',
+    icon: 'arrow' as const,
+  },
+  {
+    stage: 'Stage 3',
+    highlighted: false,
+    title: 'Advanced Clinical Integration',
+    description:
+      'Case-based multidisciplinary integration for clinicians guiding families and teams through long-term developmental goals.',
+    footer: 'Available per published programme',
+    icon: 'check' as const,
+  },
+];
+
+export const DIR_CURRICULUM = [
+  {
+    title: 'Developmental capacities (FEDCs)',
+    description:
+      'Understand functional emotional developmental capacities from regulation and engagement to symbolic play and reflective thinking.',
+    icon: 'brain' as const,
+  },
+  {
+    title: 'Individual sensory-motor profiles',
+    description:
+      'Identify auditory, visual-spatial, tactile, and motor-planning differences that shape how each learner connects and communicates.',
+    icon: 'motor' as const,
+  },
+  {
+    title: 'Relationship-based Floortime®',
+    description:
+      'Follow the child’s lead with attuned affect, joyful engagement, and playful challenges to expand circles of communication.',
+    icon: 'heart' as const,
+  },
+  {
+    title: 'Multidisciplinary & family coaching',
+    description:
+      'Translate clinical observations into practical everyday routines with parents, educators, and therapy teams.',
+    icon: 'notes' as const,
+  },
+];
+
+export const DIR_FEATURED_VIDEO: VideoItem = {
+  id: 'dir-featured',
+  title: 'Experience DIR® Training: Featured Faculty Session Overview',
+  shortTitle: 'Inside an International DIR® Workshop',
+  duration: '04:15',
+  caption:
+    'Featured trainer session demonstrating how DIRFloortime® principles are taught and applied.',
+  thumbnail: IMAGES.videoThumbFeatured,
+  alt: 'Featured DIR training video',
+  vimeoUrl:
+    'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+};
+
+export const DIR_TRAINER_VIDEO: VideoItem = {
+  id: 'dir-trainer-intro',
+  title: 'Introduction to DIRFloortime® Clinical Training',
+  shortTitle: 'Watch Faculty on DIR® Clinical Practice',
+  duration: '03:30',
+  caption:
+    'Faculty overview of the developmental, individual-differences, and relationship-based approach.',
+  thumbnail: IMAGES.videoThumbFeatured,
+  alt: 'DIR trainer video thumbnail',
+  vimeoUrl:
+    'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+};
+
+export const DIR_VIDEOS: VideoItem[] = [
+  {
+    id: 'dir-v1',
+    title: 'Regulation & Shared Attention',
+    shortTitle: 'Regulation & Attention',
+    duration: '02:40',
+    caption: 'Supporting calm, regulated engagement as the foundation for interaction.',
+    thumbnail: IMAGES.optHeroTrainer,
+    alt: 'Regulation and shared attention video thumbnail',
+    vimeoUrl:
+      'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'dir-v2',
+    title: 'Understanding Sensory Profiles',
+    shortTitle: 'Sensory Profiles',
+    duration: '03:05',
+    caption: 'Tailoring interaction to each learner’s individual sensory and motor differences.',
+    thumbnail: IMAGES.pecsHeroCommunication,
+    alt: 'Understanding sensory profiles video thumbnail',
+    vimeoUrl:
+      'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'dir-v3',
+    title: 'Circles of Communication',
+    shortTitle: 'Circles of Communication',
+    duration: '02:55',
+    caption: 'Practical demonstrations of opening and closing two-way communicative loops.',
+    thumbnail: IMAGES.galleryWorkshop1,
+    alt: 'Circles of communication video thumbnail',
+    vimeoUrl:
+      'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+  {
+    id: 'dir-v4',
+    title: 'Coaching Parents in Floortime®',
+    shortTitle: 'Parent Coaching',
+    duration: '02:25',
+    caption: 'Empowering caregivers to use relationship-based strategies in daily routines.',
+    thumbnail: IMAGES.galleryWorkshop2,
+    alt: 'Parent coaching video thumbnail',
+    vimeoUrl:
+      'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+  },
+];
+
+export const DIR_GALLERY: GalleryItem[] = [
+  {
+    src: IMAGES.optGalleryVenue,
+    title: 'DIR® Training Venue',
+    subtitle: 'Floreo DIR® Workshop Series',
+    caption: 'Training Venue · Floreo DIR® Workshop Series',
+    alt: 'DIR training venue',
+  },
+  {
+    src: IMAGES.galleryWorkshop1,
+    title: 'Faculty & Participant Session',
+    subtitle: 'Interactive Clinical Seminar',
+    caption: 'Faculty & Participant Session · DIR® Seminar',
+    alt: 'Faculty and participant session',
+  },
+  {
+    src: IMAGES.galleryWorkshop2,
+    title: 'Practical Learning Session',
+    subtitle: 'Floortime® Case Practice',
+    caption: 'Practical Learning Session · Floortime® Case Practice',
+    alt: 'Practical learning session',
+  },
+  {
+    src: IMAGES.optGalleryGroup,
+    title: 'Cohort Group Photograph',
+    subtitle: 'Practitioners & Faculty',
+    caption: 'Group Photograph · Multidisciplinary Cohort',
+    alt: 'Workshop group photograph',
+  },
+  {
+    src: IMAGES.galleryWorkshop3,
+    title: 'Workshop Highlights',
+    subtitle: 'Multidisciplinary Case Collaboration',
+    caption: 'Workshop Highlights · Case Study Collaboration',
+    alt: 'Workshop highlights',
+    wide: true,
+  },
+];
+
+export const DIR_TESTIMONIALS = [
+  {
+    id: 'dir-t1',
+    role: 'Developmental Pediatrician',
+    org: 'Child Development Centre · India',
+    avatar: IMAGES.portrait3,
+    video: {
+      id: 'dir-testimonial-1',
+      title: 'Developmental Pediatrician — DIR® Participant Testimonial',
+      shortTitle: 'DIR® Participant Reflection',
+      duration: '01:50',
+      caption: 'Child Development Centre · India',
+      thumbnail: IMAGES.optGalleryVenue,
+      alt: 'Developmental Pediatrician video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
+  },
+  {
+    id: 'dir-t2',
+    role: 'Occupational Therapist',
+    org: 'Multidisciplinary Clinic · India',
+    avatar: IMAGES.portrait3,
+    video: {
+      id: 'dir-testimonial-2',
+      title: 'Occupational Therapist — DIR® Participant Testimonial',
+      shortTitle: 'DIR® Participant Reflection',
+      duration: '02:05',
+      caption: 'Multidisciplinary Clinic · India',
+      thumbnail: IMAGES.galleryWorkshop1,
+      alt: 'Occupational Therapist video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
+  },
+  {
+    id: 'dir-t3',
+    role: 'Speech-Language Pathologist',
+    org: 'Early Intervention Practice · India',
+    avatar: IMAGES.portrait3,
+    video: {
+      id: 'dir-testimonial-3',
+      title: 'Speech-Language Pathologist — DIR® Participant Testimonial',
+      shortTitle: 'DIR® Participant Reflection',
+      duration: '01:45',
+      caption: 'Early Intervention Practice · India',
+      thumbnail: IMAGES.galleryWorkshop2,
+      alt: 'Speech-Language Pathologist video testimonial thumbnail',
+      vimeoUrl:
+        'https://player.vimeo.com/video/1227670327?autoplay=1&title=0&byline=0&portrait=0',
+    },
+  },
+];
+
+export const DIR_AUDIENCE = [
+  { title: 'Speech-Language Pathologists', icon: 'speech' as const },
+  { title: 'Occupational Therapists', icon: 'ot' as const },
+  { title: 'Special Educators', icon: 'school' as const },
+  { title: 'Psychologists & Counsellors', icon: 'psychology' as const },
+  { title: 'Child Development Specialists', icon: 'child' as const },
+  { title: 'Multidisciplinary Teams', icon: 'groups' as const },
 ];

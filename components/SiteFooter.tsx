@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FLOREO_CONTACT, FLOREO_LOGO_DATA_URI } from '@/lib/trainings-data';
 
 interface SiteFooterProps {
-  activeProgramme: 'index' | 'opt' | 'pecs';
+  activeProgramme: 'index' | 'opt' | 'pecs' | 'dir';
 }
 
 export function SiteFooter({ activeProgramme }: SiteFooterProps) {
@@ -12,8 +12,8 @@ export function SiteFooter({ activeProgramme }: SiteFooterProps) {
           { label: 'All Trainings', href: '/', isRoute: true },
           { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
           { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+          { label: 'DIR® Training', href: '/dir', isRoute: true },
           { label: 'Upcoming Cohorts', href: '#upcoming' },
-          { label: 'International Faculty', href: '#faculty' },
           { label: 'Enquiry & Registration', href: '#enquiry' },
         ]
       : activeProgramme === 'opt'
@@ -21,18 +21,27 @@ export function SiteFooter({ activeProgramme }: SiteFooterProps) {
             { label: 'All Trainings', href: '/', isRoute: true },
             { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
             { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+            { label: 'DIR® Training', href: '/dir', isRoute: true },
             { label: 'About OPT', href: '#about-opt' },
             { label: 'Upcoming Programmes', href: '#upcoming-opt' },
-            { label: 'Previous Trainings', href: '#gallery' },
           ]
-        : [
-            { label: 'All Trainings', href: '/', isRoute: true },
-            { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
-            { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
-            { label: 'About PECS®', href: '#about-pecs' },
-            { label: 'Upcoming Training', href: '#upcoming-pecs' },
-            { label: 'Certification Pathway', href: '#pathway' },
-          ];
+        : activeProgramme === 'pecs'
+          ? [
+              { label: 'All Trainings', href: '/', isRoute: true },
+              { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
+              { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+              { label: 'DIR® Training', href: '/dir', isRoute: true },
+              { label: 'About PECS®', href: '#about-pecs' },
+              { label: 'Upcoming Training', href: '#upcoming-pecs' },
+            ]
+          : [
+              { label: 'All Trainings', href: '/', isRoute: true },
+              { label: 'OPT – Oral Placement Therapy', href: '/opt', isRoute: true },
+              { label: 'PECS® Level 1 Training', href: '/pecs', isRoute: true },
+              { label: 'DIR® Training', href: '/dir', isRoute: true },
+              { label: 'About DIR®', href: '#about-dir' },
+              { label: 'Upcoming Programmes', href: '#upcoming-dir' },
+            ];
 
   return (
     <footer className="bg-prime-gray py-16 text-on-prime-gray">
