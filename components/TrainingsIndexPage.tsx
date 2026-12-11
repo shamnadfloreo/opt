@@ -128,7 +128,7 @@ export function TrainingsIndexPage() {
                 <p className="max-w-prose text-[20px] leading-[30px] text-[#f5e29e] text-pretty">
                   Learn from experts. Build skills. Shape your future.
                 </p>
-                <p className="text-[18px] font-bold tracking-wider text-[#f5e29e]">
+                <p className="text-[18px] font-bold tracking-wider text-[#46bc96]">
                   Official OPT (TalkTools®), PECS® (Pyramid) &amp; DIRFloortime® Programmes.
                 </p>
 
