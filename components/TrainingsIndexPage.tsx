@@ -24,6 +24,7 @@ import {
   PECS_VIDEOS,
   type VideoItem,
 } from '@/lib/trainings-data';
+import { EnquiryModal } from './EnquiryModal';
 import { EnquirySection } from './EnquirySection';
 import { GalleryLightbox } from './GalleryLightbox';
 import { HorizontalCarousel } from './HorizontalCarousel';
@@ -67,18 +68,19 @@ export function TrainingsIndexPage() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
 
   function handleSelectCohortAction(interestValue: string) {
     setSelectedInterest(interestValue);
-    const el = document.getElementById('enquiry');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setIsRegisterModalOpen(true);
   }
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white">
-      <SiteHeader activeProgramme="index" />
+      <SiteHeader
+        activeProgramme="index"
+        onRegisterClick={() => setIsRegisterModalOpen(true)}
+      />
 
       <main>
         {/* SECTION 1: HERO */}
@@ -112,7 +114,7 @@ export function TrainingsIndexPage() {
           </div>
 
           {/* gradiant tint */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#B2EAD3]/80 via-[#B2EAD3]/60 to-[#B2EAD3]/25" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#000000]/80 via-[#000000]/60 to-[#000000]/25" />
 
           <div className="relative z-10 flex flex-1 items-center">
             <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
@@ -120,30 +122,42 @@ export function TrainingsIndexPage() {
                 <p className="text-[16px] font-semibold tracking-normal text-primary-30">
                   Floreo international clinical trainings
                 </p>
-                <h1 className="text-[42px] font-bold leading-[1.12] tracking-[-0.5px] text-prime-gray text-balance md:text-[76px] md:leading-[84px] md:tracking-[-1px]">
-                  Empowering Clinicians. Transforming Communication.
+                <h1 className="text-[42px] font-bold leading-[1.12] tracking-[-0.5px] text-[#fcf9ec] text-balance md:text-[76px] md:leading-[84px] md:tracking-[-1px]">
+                  India's Destination for Professional Excellence
                 </h1>
-                <p className="text-[20px] font-bold tracking-wider text-primary-30">
+                <p className="max-w-prose text-[20px] leading-[30px] text-[#f5e29e] text-pretty">
+                  Learn from experts. Build skills. Shape your future.
+                </p>
+                <p className="text-[20px] font-bold tracking-wider text-[#f5e29e]">
                   Official OPT (TalkTools®), PECS® (Pyramid) &amp; DIRFloortime® Programmes.
                 </p>
-                <p className="max-w-prose text-[20px] leading-[30px] text-light-on-surface-variant text-pretty">
-                  Advance your clinical practice through accredited Oral Placement Therapy,
-                  Picture Exchange Communication System, and DIRFloortime® training led by
-                  international faculty.
-                </p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link href="/opt" className="ctaBtn">
+
+                <div className="flex flex-col gap-4 pt-2">
+                  {/* First row */}
+                  <div className="flex gap-4">
+                    <Link href="/opt" className="ctaBtn flex-1 text-center">
                     Explore OPT Trainings
                   </Link>
-                  <Link href="/pecs" className="ctaBtn">
+
+                    <Link href="/pecs" className="ctaBtn flex-1 text-center">
                     Explore PECS® Level 1
                   </Link>
-                  <Link href="/dir" className="ctaBtn">
+                  </div>
+
+                  {/* Second row */}
+                  <div className="flex gap-4">
+                    <Link href="/dir" className="ctaBtn flex-1 text-center">
                     Explore DIR® Training
                   </Link>
-                  <a href="#upcoming" className="ctaBtn">
+
+                    <button
+                      type="button"
+                      onClick={() => setIsRegisterModalOpen(true)}
+                      className="ctaBtn flex-1 text-center !bg-[#f5e29e] !text-[#000000]"
+                    >
                     Register Now
-                  </a>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -191,14 +205,14 @@ export function TrainingsIndexPage() {
                     <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                       Integrates tactile-proprioceptive input into structured clinical
                       hierarchies to build jaw, lip, and tongue stability for speech clarity
-                      and safe feeding.
+                      and safe feeding.and safe feeding.and safe feeding.and safe feeding.and safe feeding.and safe feeding.and safe feeding.
                     </p>
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
                       Speech-Language Pathologists
                     </div>
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
                       Occupational &amp; Feeding Teams
                     </div>
                   </div>
@@ -230,22 +244,22 @@ export function TrainingsIndexPage() {
                   </div>
                   <div>
                     <p className="text-[16px] font-semibold text-primary-30">
-                      Pyramid Educational Consultants · Official Collaboration
+                      Pyramid Educational Consultants
                     </p>
                     <h3 className="mt-1 text-[20px] font-bold leading-[28px]">
-                      PECS® Level 1 Foundation Training
+                      PECS Level 1 Foundation
                     </h3>
                     <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                       Grounded in the Pyramid Approach to Education, teaching the complete
                       six-phase protocol for spontaneous, functional communication across
-                      home, school, and clinic.
+                      home, school, and clinic.home, school, and clinic.Education, teaching the complete teaching the complete
                     </p>
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
-                      Speech &amp; Language Clinicians
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
+                      Speech &amp; Language
                     </div>
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
                       Special Educators &amp; Teams
                     </div>
                   </div>
@@ -277,7 +291,7 @@ export function TrainingsIndexPage() {
                   </div>
                   <div>
                     <p className="text-[16px] font-semibold text-primary-30">
-                      International DIR® Faculty · Relationship-Based
+                      International DIR® Faculty
                     </p>
                     <h3 className="mt-1 text-[20px] font-bold leading-[28px]">
                       DIR® – DIRFloortime® Training
@@ -285,14 +299,14 @@ export function TrainingsIndexPage() {
                     <p className="mt-2 text-[18px] leading-[28px] text-light-on-surface-variant">
                       Applies the Developmental, Individual-differences, and
                       Relationship-based model to nurture regulation, shared attention,
-                      and purposeful communication.
+                      purposeful communication.and purposeful communication.purposeful communication.purposeful Individual-differences, and
                     </p>
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
                       Speech &amp; OT Clinicians
                     </div>
-                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-2.5 text-[18px] font-semibold">
+                    <div className="rounded-[10px] bg-[#FCF9EC] px-4 py-1 text-[14px] font-semibold">
                       Educators &amp; Child Teams
                     </div>
                   </div>
@@ -382,7 +396,7 @@ export function TrainingsIndexPage() {
         </section>
 
         {/* SECTION 3: UPCOMING COHORTS */}
-        <section id="upcoming" className="bg-[#B2EAD3]/40 py-14">
+        <section id="upcoming" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -897,6 +911,23 @@ export function TrainingsIndexPage() {
       <SiteFooter activeProgramme="index" />
 
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      <EnquiryModal
+        isOpen={isRegisterModalOpen}
+        onClose={() => setIsRegisterModalOpen(false)}
+        programme="GENERAL"
+        title="Register for Floreo Trainings"
+        interestOptions={[
+          'OPT Level 1',
+          'Other OPT Levels',
+          'PECS Level 1',
+          'Future PECS Training',
+          'DIR Foundation',
+          'Other DIR Levels',
+          'General Enquiry',
+        ]}
+        selectedInterest={selectedInterest}
+        onInterestChange={setSelectedInterest}
+      />
       <GalleryLightbox
         items={COMBINED_GALLERY}
         activeIndex={lightboxIndex}

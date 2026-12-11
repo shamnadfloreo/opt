@@ -28,6 +28,7 @@ import {
   IMAGES,
   type VideoItem,
 } from '@/lib/trainings-data';
+import { EnquiryModal } from './EnquiryModal';
 import { EnquirySection } from './EnquirySection';
 import { GalleryLightbox } from './GalleryLightbox';
 import { HorizontalCarousel } from './HorizontalCarousel';
@@ -74,18 +75,22 @@ export function DirTrainingPage() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
 
   function handleSelectCohortAction(interestValue: string) {
     setSelectedInterest(interestValue);
-    const el = document.getElementById('enquiry');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setIsRegisterModalOpen(true);
   }
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white">
-      <SiteHeader activeProgramme="dir" />
+      <SiteHeader
+        activeProgramme="dir"
+        onRegisterClick={() => {
+          setSelectedInterest('DIR Foundation');
+          setIsRegisterModalOpen(true);
+        }}
+      />
 
       <main>
         {/* SECTION 1: HERO SECTION */}
@@ -178,7 +183,7 @@ export function DirTrainingPage() {
         </section>
 
         {/* SECTION 3: UPCOMING DIR TRAININGS */}
-        <section id="upcoming-dir" className="bg-[#B2EAD3] py-14">
+        <section id="upcoming-dir" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -270,13 +275,13 @@ export function DirTrainingPage() {
                     >
                       Register Now
                     </button>
-                    <button
+                    {/* <button
                       type="button"
                       onClick={() => handleSelectCohortAction(cohort.interestValue)}
                       className="ctaBtn whitespace-nowrap shrink-0"
                     >
                       Pay Now
-                    </button>
+                    </button> */}
                     <a href="#levels" className="ctaBtn whitespace-nowrap shrink-0">
                       View Training Details
                     </a>
@@ -465,7 +470,7 @@ export function DirTrainingPage() {
         </section>
 
         {/* SECTION 7: WATCH DIR IN ACTION */}
-        <section id="videos" className="bg-[#B2EAD3] py-14">
+        <section id="videos" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -595,7 +600,7 @@ export function DirTrainingPage() {
         </section>
 
         {/* SECTION 9: PARTICIPANT TESTIMONIALS */}
-        <section id="testimonials" className="bg-[#B2EAD3] py-14">
+        <section id="testimonials" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
@@ -698,6 +703,15 @@ export function DirTrainingPage() {
       <SiteFooter activeProgramme="dir" />
 
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      <EnquiryModal
+        isOpen={isRegisterModalOpen}
+        onClose={() => setIsRegisterModalOpen(false)}
+        programme="DIR"
+        title="Register for DIR® Training"
+        interestOptions={['DIR Foundation', 'Other DIR Levels', 'General Enquiry']}
+        selectedInterest={selectedInterest}
+        onInterestChange={setSelectedInterest}
+      />
       <GalleryLightbox
         items={DIR_GALLERY}
         activeIndex={lightboxIndex}
