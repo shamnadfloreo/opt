@@ -119,7 +119,7 @@ export function TrainingsIndexPage() {
           <div className="relative z-10 flex flex-1 items-center">
             <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
               <div className="flex max-w-[700px] flex-col gap-3">
-                <p className="text-[16px] font-semibold tracking-normal text-primary-30">
+                <p className="text-[16px] font-semibold tracking-normal text-[#46bc96]">
                   Floreo international clinical trainings
                 </p>
                 <h1 className="text-[42px] font-bold leading-[1.12] tracking-[-0.5px] text-[#fcf9ec] text-balance md:text-[76px] md:leading-[84px] md:tracking-[-1px]">
@@ -128,7 +128,7 @@ export function TrainingsIndexPage() {
                 <p className="max-w-prose text-[20px] leading-[30px] text-[#f5e29e] text-pretty">
                   Learn from experts. Build skills. Shape your future.
                 </p>
-                <p className="text-[20px] font-bold tracking-wider text-[#f5e29e]">
+                <p className="text-[18px] font-bold tracking-wider text-[#f5e29e]">
                   Official OPT (TalkTools®), PECS® (Pyramid) &amp; DIRFloortime® Programmes.
                 </p>
 
