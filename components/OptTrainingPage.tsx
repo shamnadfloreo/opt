@@ -29,6 +29,7 @@ import {
   OPT_VIDEOS,
   type VideoItem,
 } from '@/lib/trainings-data';
+import { EnquiryModal } from './EnquiryModal';
 import { EnquirySection } from './EnquirySection';
 import { GalleryLightbox } from './GalleryLightbox';
 import { HorizontalCarousel } from './HorizontalCarousel';
@@ -76,18 +77,22 @@ export function OptTrainingPage() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
 
   function handleSelectCohortAction(interestValue: string) {
     setSelectedInterest(interestValue);
-    const el = document.getElementById('enquiry');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setIsRegisterModalOpen(true);
   }
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white ">
-      <SiteHeader activeProgramme="opt" />
+      <SiteHeader
+        activeProgramme="opt"
+        onRegisterClick={() => {
+          setSelectedInterest('OPT Level 1');
+          setIsRegisterModalOpen(true);
+        }}
+      />
 
       <main>
         {/* SECTION 1: HERO SECTION */}
@@ -204,7 +209,7 @@ export function OptTrainingPage() {
         </section>
 
         {/* SECTION 3: UPCOMING OPT TRAININGS */}
-        <section id="upcoming-opt" className="bg-[#B2EAD3] py-14">
+        <section id="upcoming-opt" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -503,7 +508,7 @@ export function OptTrainingPage() {
         {/* SECTION 7: WATCH OPT IN ACTION */}
         <section
           id="videos"
-          className="bg-[#B2EAD3] py-14"
+          className="bg-[#B2EAD3]/30 py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
@@ -642,7 +647,7 @@ export function OptTrainingPage() {
         {/* SECTION 9: PARTICIPANT TESTIMONIALS */}
         <section
           id="testimonials"
-          className="bg-[#B2EAD3] py-14"
+          className="bg-[#B2EAD3]/30 py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
@@ -744,6 +749,15 @@ export function OptTrainingPage() {
       <SiteFooter activeProgramme="opt" />
 
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      <EnquiryModal
+        isOpen={isRegisterModalOpen}
+        onClose={() => setIsRegisterModalOpen(false)}
+        programme="OPT"
+        title="Register for OPT Training"
+        interestOptions={['OPT Level 1', 'Other OPT Levels', 'General Enquiry']}
+        selectedInterest={selectedInterest}
+        onInterestChange={setSelectedInterest}
+      />
       <GalleryLightbox
         items={OPT_GALLERY}
         activeIndex={lightboxIndex}

@@ -8,7 +8,6 @@ import {
   Award,
   Baby,
   Brain,
-  Download,
   Footprints,
   GraduationCap,
   Info,
@@ -24,6 +23,7 @@ import {
 import {
   IMAGES,
   PECS_AUDIENCE,
+  PECS_COHORTS,
   PECS_FEATURED_VIDEO,
   PECS_GALLERY,
   PECS_PATHWAY,
@@ -33,6 +33,7 @@ import {
   PECS_VIDEOS,
   type VideoItem,
 } from '@/lib/trainings-data';
+import { EnquiryModal } from './EnquiryModal';
 import { EnquirySection } from './EnquirySection';
 import { GalleryLightbox } from './GalleryLightbox';
 import { HorizontalCarousel } from './HorizontalCarousel';
@@ -88,13 +89,11 @@ export function PecsTrainingPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [selectedInterest, setSelectedInterest] = useState<string>('');
   const [brochureNotice, setBrochureNotice] = useState<string | null>(null);
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
 
   function handleActionScroll(interest: string) {
     setSelectedInterest(interest);
-    const el = document.getElementById('enquiry');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setIsRegisterModalOpen(true);
   }
 
   function handleDownloadBrochure() {
@@ -153,7 +152,13 @@ export function PecsTrainingPage() {
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-bloom-white text-[#303E36]">
-      <SiteHeader activeProgramme="pecs" />
+      <SiteHeader
+        activeProgramme="pecs"
+        onRegisterClick={() => {
+          setSelectedInterest('PECS Level 1');
+          setIsRegisterModalOpen(true);
+        }}
+      />
 
       <main>
         {/* SECTION 1: HERO SECTION */}
@@ -250,7 +255,7 @@ export function PecsTrainingPage() {
         </section>
 
         {/* SECTION 3: UPCOMING TRAINING */}
-        <section id="upcoming-pecs" className="bg-[#B2EAD3] py-14">
+        <section id="upcoming-pecs" className="bg-[#B2EAD3]/30 py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -262,117 +267,102 @@ export function PecsTrainingPage() {
 
             </div>
 
-            <article className="flex flex-col justify-between rounded-[10px] bg-[#FCF9EC] p-8 transition-shadow duration-150 hover:shadow-md">
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                <div className="flex flex-col justify-between gap-6 lg:col-span-7">
+            <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+              {PECS_COHORTS.map((cohort) => (
+                <article
+                  key={cohort.id}
+                  className="flex h-full flex-col justify-between rounded-[10px] bg-[#FCF9EC] p-8 transition-shadow duration-150 hover:shadow-md"
+                >
                   <div>
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-primary-30">
-                        Level 1 · Official Pyramid® Curriculum
-                      </span>
+                    <header className="mb-6">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-primary-30">
+                          {cohort.badge}
+                        </span>
+                      </div>
+                      <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
+                        {cohort.title}
+                      </h3>
+                    </header>
 
+                    {/* Trainer Row */}
+                    <div className="mb-6 flex items-center gap-4 rounded-[10px] bg-bloom-white p-4">
+                      <ResilientImage
+                        src={cohort.trainerImage}
+                        alt={cohort.trainerName}
+                        containerClassName="h-30 w-40 shrink-0"
+                        className="object-top rounded-[10px]"
+                        sizes="160px"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-light-on-surface-variant">
+                          {cohort.trainerRole}
+                        </p>
+                        <p className="text-[18px] font-semibold">
+                          {cohort.trainerName}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-[20px] font-bold leading-[28px] tracking-[-0.25px]">
-                      PECS® Level 1 Foundation Training
-                    </h3>
-                    <p className="mt-4 max-w-prose text-[18px] leading-[28px] text-light-on-surface-variant">
-                      A comprehensive foundation workshop covering the six phases of PECS®,
-                      reinforcement principles, error correction strategies, and practical
-                      implementation across clinical and educational teams.
+
+                    {/* Event Metadata Grid */}
+                    <dl className="mb-6 grid grid-cols-1 gap-3 py-4 sm:grid-cols-2">
+                      <div>
+                        <dt className="text-xs font-semibold text-light-on-surface-variant">
+                          Date
+                        </dt>
+                        <dd className="text-[18px] font-semibold">
+                          {cohort.date}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-light-on-surface-variant">
+                          Venue / Location
+                        </dt>
+                        <dd className="text-[18px] font-semibold">
+                          {cohort.venue}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-light-on-surface-variant">
+                          Duration &amp; Mode
+                        </dt>
+                        <dd className="text-[18px] font-semibold">
+                          {cohort.mode}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-light-on-surface-variant">
+                          Training Fee
+                        </dt>
+                        <dd className="text-[18px] font-semibold">
+                          {cohort.fee}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <p className="mb-6 text-[18px] leading-[28px] text-light-on-surface-variant">
+                      {cohort.description}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {PECS_TRAINERS.map((trainer) => (
-                      <div
-                        key={trainer.name}
-                        className="flex items-center gap-4 rounded-[10px] bg-bloom-white p-4"
-                      >
-                        <ResilientImage
-                          src={trainer.image}
-                          alt={trainer.name}
-                          containerClassName="h-14 w-14 shrink-0 rounded-full"
-                          className="object-top"
-                          sizes="56px"
-                        />
-                        <div>
-                          <p className="text-[18px] font-semibold">
-                            {trainer.name}
-                          </p>
-                          <p className="text-xs font-semibold text-light-on-surface-variant">
-                            {trainer.shortRole}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-col justify-between  gap-6 rounded-[10px] bg-[#f5e29e] p-6 lg:col-span-5">
-                  <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <dt className="text-xs font-semibold text-light-on-surface-variant">
-                        Date
-                      </dt>
-                      <dd className="text-[18px] font-semibold">
-                        Date to be announced
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold text-light-on-surface-variant">
-                        Venue / Location
-                      </dt>
-                      <dd className="text-[18px] font-semibold">
-                        Venue to be announced
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold text-light-on-surface-variant">
-                        Duration &amp; Mode
-                      </dt>
-                      <dd className="text-[18px] font-semibold">
-                        Duration TBA · Live Online
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-semibold text-light-on-surface-variant">
-                        Training Fee
-                      </dt>
-                      <dd className="text-[18px] font-semibold">
-                        Fee announced upon release
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div className="flex flex-col gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleActionScroll('PECS Level 1')}
-                        className="ctaBtn flex-1 whitespace-nowrap shrink-0"
-                      >
-                        Register Now
-                      </button>
-                      {/* <button
-                        type="button"
-                        onClick={() => handleActionScroll('PECS Level 1')}
-                        className="ctaBtn flex-1 whitespace-nowrap shrink-0"
-                      >
-                        Pay Now
-                      </button> */}
-                    </div>
+                  <footer className="flex flex-wrap items-center gap-2 pt-2">
                     <button
                       type="button"
-                      onClick={handleDownloadBrochure}
-                      className="ctaBtn gap-2 whitespace-nowrap shrink-0"
+                      onClick={() => handleActionScroll(cohort.interestValue)}
+                      className="ctaBtn whitespace-nowrap shrink-0"
                     >
-                      <Download className="h-4 w-4 text-primary-30" aria-hidden="true" />
-                      <span>Download Brochure</span>
+                      Register Now
                     </button>
-                  </div>
-                </div>
-              </div>
-            </article>
+                    <a
+                      href="#phases"
+                      className="ctaBtn whitespace-nowrap shrink-0"
+                    >
+                      View Training Details
+                    </a>
+                  </footer>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -550,7 +540,7 @@ export function PecsTrainingPage() {
         {/* SECTION 7: FEATURED TRAINING VIDEO */}
         <section
           id="videos"
-          className="bg-[#B2EAD3] py-14"
+          className="bg-[#B2EAD3]/30 py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
@@ -685,7 +675,7 @@ export function PecsTrainingPage() {
         {/* SECTION 9: TESTIMONIALS */}
         <section
           id="testimonials"
-          className="bg-[#B2EAD3] py-14"
+          className="bg-[#B2EAD3]/30 py-14"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
@@ -792,6 +782,19 @@ export function PecsTrainingPage() {
       <SiteFooter activeProgramme="pecs" />
 
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      <EnquiryModal
+        isOpen={isRegisterModalOpen}
+        onClose={() => setIsRegisterModalOpen(false)}
+        programme="PECS"
+        title="Register for PECS® Level 1"
+        interestOptions={[
+          'PECS Level 1',
+          'Future PECS Training',
+          'General Enquiry',
+        ]}
+        selectedInterest={selectedInterest}
+        onInterestChange={setSelectedInterest}
+      />
       <GalleryLightbox
         items={PECS_GALLERY}
         activeIndex={lightboxIndex}

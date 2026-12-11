@@ -107,7 +107,18 @@ export function SiteFooter({ activeProgramme }: SiteFooterProps) {
 
           <div className="flex flex-col gap-2 md:col-span-4">
             <h4 className="text-base font-semibold text-bloom-white">Contact &amp; Social</h4>
-            <p className="text-sm text-secondary-90 tabular-nums">{FLOREO_CONTACT.phone}</p>
+            <a
+              href={`tel:${FLOREO_CONTACT.phone.replace(/\s+/g, '')}`}
+              className="text-sm text-secondary-90 tabular-nums transition-colors hover:text-blossom-green"
+            >
+              {FLOREO_CONTACT.phone}
+            </a>
+            <a
+              href={FLOREO_CONTACT.landlineHref}
+              className="text-sm text-secondary-90 tabular-nums transition-colors hover:text-blossom-green"
+            >
+              {FLOREO_CONTACT.landline}
+            </a>
             <a
               href={`mailto:${FLOREO_CONTACT.email}`}
               className="text-sm text-blossom-green hover:underline"

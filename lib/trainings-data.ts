@@ -4,6 +4,8 @@ export const FLOREO_LOGO_DATA_URI =
 export const FLOREO_CONTACT = {
   email: 'trainings@floreo.in',
   phone: '+91 73564 71121',
+  landline: '+91 495 31020351',
+  landlineHref: 'tel:+9149531020351',
   whatsapp: '+91 73564 71121',
   address:
     'Floreo – #2508, Tower 2, Hilite Business Park, Palazhi, Kozhikode, Kerala 673014, India',
@@ -352,6 +354,39 @@ export const OPT_AUDIENCE = [
   { title: 'Behaviour & Developmental Therapists', icon: 'psychology' as const },
   { title: 'Pediatric Rehab Specialists', icon: 'child' as const },
   { title: 'Multidisciplinary Clinical Teams', icon: 'groups' as const },
+];
+
+export const PECS_COHORTS = [
+  {
+    id: 'pecs-level-1',
+    badge: 'PECS® Level 1 · Official Pyramid® Curriculum',
+    title: 'PECS® Level 1 Foundation Training',
+    trainerName: 'Louise Maggs & Julia Hoffman',
+    trainerRole: 'Pyramid® Faculty Trainers',
+    trainerImage: IMAGES.trainerLouiseMaggs,
+    date: 'Date to be announced',
+    venue: 'Venue to be announced',
+    mode: 'Duration TBA · Live Online',
+    fee: 'Fee announced upon release',
+    description:
+      'A comprehensive foundation workshop covering the six phases of PECS®, reinforcement principles, error correction strategies, and practical implementation across clinical and educational teams.',
+    interestValue: 'PECS Level 1',
+  },
+  {
+    id: 'pecs-level-2',
+    badge: 'Subsequent PECS® Level',
+    title: 'PECS® Level 2 Advanced Training',
+    trainerName: 'Louise Maggs & Julia Hoffman',
+    trainerRole: 'Pyramid® Faculty Trainers',
+    trainerImage: IMAGES.trainerJuliaHoffman,
+    date: 'Date to be announced',
+    venue: 'Venue to be announced',
+    mode: 'Duration TBA · Live Online',
+    fee: 'Fee announced upon release',
+    description:
+      'Designed for practitioners continuing from Level 1 to expand attributes, commenting, and functional communication across classroom, clinical, and home environments.',
+    interestValue: 'Future PECS Training',
+  },
 ];
 
 export const PECS_PHASES = [

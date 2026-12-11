@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 interface EnquiryPayload {
+  profession?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -13,6 +14,7 @@ interface EnquiryPayload {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as EnquiryPayload;
+    const profession = typeof body.profession === 'string' ? body.profession.trim() : '';
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
@@ -27,6 +29,13 @@ export async function POST(req: NextRequest) {
           : body.programme === 'GENERAL'
             ? 'GEN'
             : 'OPT';
+
+    if (!profession) {
+      return NextResponse.json(
+        { error: 'Please select your profession.' },
+        { status: 400 }
+      );
+    }
 
     if (!name || name.length < 2) {
       return NextResponse.json(
@@ -69,6 +78,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       referenceId,
+      profession,
       name,
       email,
       location,
