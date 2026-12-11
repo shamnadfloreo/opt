@@ -295,7 +295,7 @@ export function EnquirySection({
 
   return (
     <section id="enquiry" className="bg-[#B2EAD3]/40 py-16">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:col-span-5">
           <div className="flex flex-col gap-4">
             <p className="text-[16px] font-semibold tracking-wide text-primary-30">

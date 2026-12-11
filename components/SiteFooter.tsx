@@ -45,7 +45,7 @@ export function SiteFooter({ activeProgramme }: SiteFooterProps) {
 
   return (
     <footer className="bg-prime-gray py-16 text-on-prime-gray">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-secondary-20 pb-8 md:grid-cols-12">
           <div className="flex flex-col gap-4 md:col-span-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}

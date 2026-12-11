@@ -105,7 +105,7 @@ export function DirTrainingPage() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#B2EAD3]/95 via-[#B2EAD3]/80 to-[#B2EAD3]/30" />
 
           <div className="relative z-10 flex flex-1 items-center">
-            <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
+            <div className="mx-auto w-full max-w-[1380px] px-6 py-14 lg:px-8">
               <div className="flex max-w-[650px] flex-col gap-2">
                 <p className="text-[16px] font-semibold tracking-normal text-primary-30">
                   International professional training
@@ -140,7 +140,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 2: ABOUT DIR */}
         <section id="about-dir" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
             <div className="overflow-hidden rounded-[10px] lg:col-span-6">
               <ResilientImage
                 src={IMAGES.optAboutTherapy}
@@ -184,7 +184,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 3: UPCOMING DIR TRAININGS */}
         <section id="upcoming-dir" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -294,7 +294,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 4: TRAINING LEVELS */}
         <section id="levels" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Structured pathway
@@ -359,7 +359,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 5: MEET YOUR FACULTY */}
         <section id="trainer" className="bg-prime-gray py-14 text-on-prime-gray">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5 overflow-hidden rounded-[10px]">
               <div className="overflow-hidden rounded-[10px]">
                 <ResilientImage
@@ -434,7 +434,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 6: WHAT YOU WILL LEARN */}
         <section id="learn" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 What you will learn
@@ -471,7 +471,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 7: WATCH DIR IN ACTION */}
         <section id="videos" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -559,7 +559,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 8: PREVIOUS DIR TRAININGS */}
         <section id="gallery" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -601,7 +601,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 9: PARTICIPANT TESTIMONIALS */}
         <section id="testimonials" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Participant testimonials
@@ -662,7 +662,7 @@ export function DirTrainingPage() {
 
         {/* SECTION 10: WHO SHOULD ATTEND */}
         <section id="audience" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Who should attend

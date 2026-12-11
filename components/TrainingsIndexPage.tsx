@@ -103,10 +103,10 @@ export function TrainingsIndexPage() {
           />
 
           {/* DESKTOP VIMEO VIDEO */}
-          <div className="absolute inset-0 -z-10 hidden overflow-hidden md:block">
+          <div className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden md:block">
             <iframe
               src="https://player.vimeo.com/video/1227670327?background=1&autoplay=1&loop=1&muted=1&autopause=0"
-              className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[max(100%,56.25vw)] min-h-full w-[max(100%,177.78vh,1400px)] min-w-full -translate-x-1/2 -translate-y-1/2"
               allow="autoplay; fullscreen; picture-in-picture"
               title="Oral Placement Therapy Training"
               loading="eager"
@@ -114,10 +114,10 @@ export function TrainingsIndexPage() {
           </div>
 
           {/* gradiant tint */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#000000]/80 via-[#000000]/60 to-[#000000]/25" />
+          <div className="pointer-events-none absolute inset-0 z-0 h-full w-full bg-gradient-to-r from-[#000000]/80 via-[#000000]/60 to-[#000000]/25" />
 
           <div className="relative z-10 flex flex-1 items-center">
-            <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
+            <div className="mx-auto w-full max-w-[1380px] px-6 py-14 lg:px-8">
               <div className="flex max-w-[700px] flex-col gap-3">
                 <p className="text-[16px] font-semibold tracking-normal text-[#46bc96]">
                   Floreo international clinical trainings
@@ -128,7 +128,7 @@ export function TrainingsIndexPage() {
                 <p className="max-w-prose text-[20px] leading-[30px] text-[#f5e29e] text-pretty">
                   Learn from experts. Build skills. Shape your future.
                 </p>
-                <p className="text-[18px] font-bold tracking-wider text-[#46bc96]">
+                <p className="text-[18px] font-bold tracking-wider text-[#46bc96] max-w-[450px]">
                   Official OPT (TalkTools®), PECS® (Pyramid) &amp; DIRFloortime® Programmes.
                 </p>
 
@@ -166,7 +166,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 2: OUR PROGRAMMES */}
         <section id="programmes" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -331,7 +331,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 7: TESTIMONIALS */}
         <section id="testimonials" className="bg-secondary-20 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-[#46bc74]">
                 Participant testimonials
@@ -397,7 +397,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 3: UPCOMING COHORTS */}
         <section id="upcoming" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -648,7 +648,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 4: INTERNATIONAL FACULTY */}
         <section id="faculty" className="bg-secondary-20 py-14 text-on-prime-gray">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-blossom-green">
                 International faculty
@@ -789,7 +789,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 5: WATCH TRAININGS IN ACTION */}
         <section id="videos" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Watch trainings in action
@@ -843,7 +843,7 @@ export function TrainingsIndexPage() {
 
         {/* SECTION 6: PREVIOUS TRAININGS GALLERY */}
         <section id="gallery" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -887,7 +887,7 @@ export function TrainingsIndexPage() {
         </section>
 
 
-
+              
         {/* SECTION 8: ENQUIRY & REGISTRATION */}
         <EnquirySection
           programme="GENERAL"

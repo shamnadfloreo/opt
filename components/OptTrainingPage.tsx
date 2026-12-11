@@ -124,7 +124,7 @@ export function OptTrainingPage() {
 
           {/* Content */}
           <div className="relative z-10 flex flex-1 items-center">
-            <div className="mx-auto w-full max-w-7xl px-6 py-14 lg:px-8">
+            <div className="mx-auto w-full max-w-[1380px] px-6 py-14 lg:px-8">
 
               <div className="flex max-w-[650px] flex-col gap-2 text-[#b2ead3]">
 
@@ -166,7 +166,7 @@ export function OptTrainingPage() {
           id="about-opt"
           className="  bg-[#FCF9EC] py-14"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
             <div className="overflow-hidden rounded-[10px] lg:col-span-6">
               <ResilientImage
                 src={IMAGES.optAboutTherapy}
@@ -210,7 +210,7 @@ export function OptTrainingPage() {
 
         {/* SECTION 3: UPCOMING OPT TRAININGS */}
         <section id="upcoming-opt" className="bg-[#B2EAD3]/30 py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -334,7 +334,7 @@ export function OptTrainingPage() {
           id="levels"
           className="bg-[#FCF9EC] py-14"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Structured pathway
@@ -398,7 +398,7 @@ export function OptTrainingPage() {
 
         {/* SECTION 5: MEET YOUR TRAINER */}
         <section id="trainer" className="bg-secondary-20 py-14 text-on-prime-gray">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5 overflow-hidden rounded-[10px]">
               <ResilientImage
                 src={IMAGES.trainerMonicaPurdy}
@@ -470,7 +470,7 @@ export function OptTrainingPage() {
 
         {/* SECTION 6: WHAT YOU WILL LEARN */}
         <section id="learn" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 What you will learn
@@ -510,7 +510,7 @@ export function OptTrainingPage() {
           id="videos"
           className="bg-[#B2EAD3]/30 py-14"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -602,7 +602,7 @@ export function OptTrainingPage() {
 
         {/* SECTION 8: PREVIOUS OPT TRAININGS */}
         <section id="gallery" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <p className="text-[16px] font-semibold text-primary-30">
@@ -649,7 +649,7 @@ export function OptTrainingPage() {
           id="testimonials"
           className="bg-[#B2EAD3]/30 py-14"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Participant testimonials
@@ -708,7 +708,7 @@ export function OptTrainingPage() {
 
         {/* SECTION 10: WHO SHOULD ATTEND */}
         <section id="audience" className="bg-[#FCF9EC] py-14">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-[1380px] px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <p className="text-[16px] font-semibold text-primary-30">
                 Who should attend
