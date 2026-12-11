@@ -40,7 +40,7 @@ export function SiteHeader({ activeProgramme, onRegisterClick }: SiteHeaderProps
 
   return (
     <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-bloom-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 py-4 ">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-4 lg:gap-8 lg:px-8">
         {/* Zone 1: Brand Wordmark */}
         <Link
           href="/"
@@ -87,8 +87,23 @@ export function SiteHeader({ activeProgramme, onRegisterClick }: SiteHeaderProps
           )}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Zone 3: Mobile Menu Trigger (first on mobile/tablet) + Primary Action */}
+        <div className="flex shrink-0 items-center gap-3">
+          <button
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest transition-colors duration-150 hover:bg-secondary-95 lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+
           <div className="hidden sm:block">
             {onRegisterClick ? (
               <button
@@ -107,21 +122,6 @@ export function SiteHeader({ activeProgramme, onRegisterClick }: SiteHeaderProps
               </a>
             )}
           </div>
-
-          <button
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label="Toggle navigation menu"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest  transition-colors duration-150 hover:bg-secondary-95 lg:hidden"
-          >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
         </div>
       </div>
 
