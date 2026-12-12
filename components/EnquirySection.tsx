@@ -60,9 +60,9 @@ export function EnquiryForm({
     feedback ??
     (externalNotice
       ? {
-          title: 'Brochure & Programme Details',
-          detail: externalNotice,
-        }
+        title: 'Brochure & Programme Details',
+        detail: externalNotice,
+      }
       : null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -294,7 +294,7 @@ export function EnquirySection({
       : 'bg-[#FCF9EC]';
 
   return (
-    <section id="enquiry" className="bg-[#B2EAD3]/40 py-16">
+    <section id="enquiry" className="bg-[#B2EAD3]/30 py-16">
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:col-span-5">
           <div className="flex flex-col gap-4">

@@ -18,6 +18,7 @@ export const IMAGES = {
   videoThumbFeatured: '/images/services/women_in_studio.png',
   galleryWorkshop1: '/images/courses/p1.jpg.jpeg',
   galleryWorkshop2: '/images/courses/p2.jpg.jpeg',
+  galleryWorkshop4: '/images/courses/p4.jpg.jpeg',
   optGalleryVenue: '/images/services/working_on_desk.png',
   optGalleryGroup: '/images/services/190.png',
   galleryWorkshop3: '/images/courses/p3.jpg.jpeg',
@@ -931,3 +932,662 @@ export const DIR_AUDIENCE = [
   { title: 'Child Development Specialists', icon: 'child' as const },
   { title: 'Multidisciplinary Teams', icon: 'groups' as const },
 ];
+
+export type ProgrammeSlug = 'opt' | 'pecs' | 'dir';
+
+export interface GalleryCohortEvent {
+  id: string;
+  slug: string;
+  title: string;
+  location: string;
+  date: string;
+  subtitle: string;
+  coverImage: string;
+  coverAlt: string;
+  photoCount: number;
+  basePhotos: GalleryItem[];
+  videos?: VideoItem[];
+}
+
+export function getPaginatedEventPhotos(
+  event: GalleryCohortEvent,
+  page: number,
+  pageSize = 20
+): GalleryItem[] {
+  const start = Math.max(0, (page - 1) * pageSize);
+  const end = Math.min(event.photoCount, start + pageSize);
+  const items: GalleryItem[] = [];
+  for (let i = start; i < end; i++) {
+    const base = event.basePhotos[i % event.basePhotos.length];
+    items.push({
+      ...base,
+      title: `${base.title} #${i + 1}`,
+      caption: `${event.title} (${event.date}) · Photo ${i + 1}`,
+    });
+  }
+  return items;
+}
+
+export interface GalleryLevelCategory {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  coverImage: string;
+  coverAlt: string;
+  events: GalleryCohortEvent[];
+}
+
+export const PROGRAMME_GALLERY_DATA: Record<
+  ProgrammeSlug,
+  {
+    programmeName: string;
+    backHref: string;
+    levels: GalleryLevelCategory[];
+  }
+> = {
+  opt: {
+    programmeName: 'OPT – Oral Placement Therapy',
+    backHref: '/opt#gallery',
+    levels: [
+      {
+        slug: 'level-1',
+        title: 'OPT Level 1',
+        subtitle: 'Assessment & Programme Plan Cohorts',
+        description:
+          'Photographs from OPT Level 1 workshops across Kozhikode, Kochi, and Bengaluru.',
+        coverImage: IMAGES.galleryWorkshop1,
+        coverAlt: 'OPT Level 1 workshop participants',
+        events: [
+          {
+            id: 'opt-l1-kozhikode',
+            slug: 'kozhikode',
+            title: 'OPT Level 1 — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Oct 25, 2026',
+            subtitle: 'Oral Placement Assessment & Tool Hierarchy',
+            coverImage: IMAGES.galleryWorkshop1,
+            coverAlt: 'OPT Level 1 Kozhikode workshop',
+            photoCount: 220,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(0, 3),
+          },
+          {
+            id: 'opt-l1-kochi',
+            slug: 'kochi',
+            title: 'OPT Level 1 — Kochi',
+            location: 'Kochi',
+            date: 'Jan 2026',
+            subtitle: 'Foundational Tactile-Proprioceptive Workshop',
+            coverImage: IMAGES.optGalleryVenue,
+            coverAlt: 'OPT Level 1 Kochi workshop',
+            photoCount: 215,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(1, 4),
+          },
+          {
+            id: 'opt-l1-bengaluru',
+            slug: 'bengaluru',
+            title: 'OPT Level 1 — Bengaluru',
+            location: 'Bengaluru',
+            date: 'Mar 2026',
+            subtitle: 'Clinical Assessment & Multidisciplinary Practice',
+            coverImage: IMAGES.optGalleryGroup,
+            coverAlt: 'OPT Level 1 Bengaluru workshop',
+            photoCount: 210,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(0, 2),
+          },
+        ],
+      },
+      {
+        slug: 'level-2',
+        title: 'OPT Level 2',
+        subtitle: 'Clinical Progression & Feeding Cohorts',
+        description:
+          'Moments from OPT Level 2 cohorts across Kochi and Bengaluru.',
+        coverImage: IMAGES.galleryWorkshop2,
+        coverAlt: 'OPT Level 2 clinical progression workshop',
+        events: [
+          {
+            id: 'opt-l2-kochi',
+            slug: 'kochi',
+            title: 'OPT Level 2 — Kochi',
+            location: 'Kochi',
+            date: 'Nov 2026',
+            subtitle: 'Clinical Progression & Case Integration',
+            coverImage: IMAGES.galleryWorkshop2,
+            coverAlt: 'OPT Level 2 Kochi workshop',
+            photoCount: 205,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(2, 5),
+          },
+          {
+            id: 'opt-l2-bengaluru',
+            slug: 'bengaluru',
+            title: 'OPT Level 2 — Bengaluru',
+            location: 'Bengaluru',
+            date: 'Dec 2026',
+            subtitle: 'Multidisciplinary Feeding & Speech Practice',
+            coverImage: IMAGES.optGalleryGroup,
+            coverAlt: 'OPT Level 2 Bengaluru workshop',
+            photoCount: 210,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(0, 2),
+          },
+        ],
+      },
+      {
+        slug: 'level-3',
+        title: 'OPT Level 3',
+        subtitle: 'Advanced Clinical Practice Cohorts',
+        description:
+          'Photographs from OPT Level 3 cohorts across Kozhikode and Kochi.',
+        coverImage: IMAGES.galleryWorkshop3,
+        coverAlt: 'OPT Level 3 advanced clinical practice workshop',
+        events: [
+          {
+            id: 'opt-l3-kozhikode',
+            slug: 'kozhikode',
+            title: 'OPT Level 3 — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Dec 2026',
+            subtitle: 'Advanced Case Integration & Mentoring',
+            coverImage: IMAGES.galleryWorkshop3,
+            coverAlt: 'OPT Level 3 Kozhikode workshop',
+            photoCount: 208,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(0, 3),
+          },
+          {
+            id: 'opt-l3-kochi',
+            slug: 'kochi',
+            title: 'OPT Level 3 — Kochi',
+            location: 'Kochi',
+            date: 'Feb 2026',
+            subtitle: 'Specialised Speech & Feeding Caseloads',
+            coverImage: IMAGES.optGalleryVenue,
+            coverAlt: 'OPT Level 3 Kochi workshop',
+            photoCount: 212,
+            basePhotos: OPT_GALLERY,
+            videos: OPT_VIDEOS.slice(1, 3),
+          },
+        ],
+      },
+    ],
+  },
+  pecs: {
+    programmeName: 'PECS® Training',
+    backHref: '/pecs#gallery',
+    levels: [
+      {
+        slug: 'level-1',
+        title: 'PECS® Level 1',
+        subtitle: 'Foundation Training Cohorts',
+        description:
+          'Photographs from official PECS® Level 1 Foundation Training workshops across Kozhikode and Kochi.',
+        coverImage: IMAGES.pecsAboutCards,
+        coverAlt: 'PECS Level 1 foundation training workshop',
+        events: [
+          {
+            id: 'pecs-l1-kozhikode',
+            slug: 'kozhikode',
+            title: 'PECS® Level 1 — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Oct 25, 2026',
+            subtitle: 'Conducted in Kozhikode · Six Phases Foundation Workshop',
+            coverImage: IMAGES.galleryWorkshop1,
+            coverAlt: 'PECS Level 1 Kozhikode workshop',
+            photoCount: 225,
+            basePhotos: PECS_GALLERY,
+            videos: PECS_VIDEOS.slice(0, 3),
+          },
+          {
+            id: 'pecs-l1-kochi',
+            slug: 'kochi',
+            title: 'PECS® Level 1 — Kochi',
+            location: 'Kochi',
+            date: 'Jan 2026',
+            subtitle: 'Conducted in Kochi · Official Pyramid® Curriculum',
+            coverImage: IMAGES.optGalleryVenue,
+            coverAlt: 'PECS Level 1 Kochi workshop',
+            photoCount: 240,
+            basePhotos: PECS_GALLERY,
+            videos: PECS_VIDEOS,
+          },
+        ],
+      },
+      {
+        slug: 'level-2',
+        title: 'PECS® Level 2',
+        subtitle: 'Advanced Implementation Cohorts',
+        description:
+          'Photographs from PECS® Level 2 workshops across Kozhikode and Kochi.',
+        coverImage: IMAGES.galleryWorkshop3,
+        coverAlt: 'PECS Level 2 advanced training workshop',
+        events: [
+          {
+            id: 'pecs-l2-kozhikode',
+            slug: 'kozhikode',
+            title: 'PECS® Level 2 — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Dec 2026',
+            subtitle: 'Advanced Functional Communication & Attributes',
+            coverImage: IMAGES.galleryWorkshop3,
+            coverAlt: 'PECS Level 2 Kozhikode workshop',
+            photoCount: 215,
+            basePhotos: PECS_GALLERY,
+            videos: PECS_VIDEOS.slice(0, 2),
+          },
+          {
+            id: 'pecs-l2-kochi',
+            slug: 'kochi',
+            title: 'PECS® Level 2 — Kochi',
+            location: 'Kochi',
+            date: 'Feb 2026',
+            subtitle: 'Expanding Language & School Integration',
+            coverImage: IMAGES.optGalleryGroup,
+            coverAlt: 'PECS Level 2 Kochi workshop',
+            photoCount: 205,
+            basePhotos: PECS_GALLERY,
+            videos: PECS_VIDEOS.slice(1, 4),
+          },
+        ],
+      },
+      {
+        slug: 'level-3',
+        title: 'PECS® Level 3',
+        subtitle: 'Specialised Implementation Cohorts',
+        description:
+          'Cohort galleries for PECS® Level 3 will be published here as sessions are conducted.',
+        coverImage: IMAGES.pecsHeroCommunication,
+        coverAlt: 'PECS Level 3 training',
+        events: [],
+      },
+    ],
+  },
+  dir: {
+    programmeName: 'DIRFloortime® Training',
+    backHref: '/dir#gallery',
+    levels: [
+      {
+        slug: 'dir-101-foundation',
+        title: 'DIR 101 – Foundation',
+        subtitle: 'Foundation & Floortime® Cohorts',
+        description:
+          'Photographs from DIR 101 Foundation cohorts across Kozhikode and Kochi.',
+        coverImage: IMAGES.pecsHeroCommunication,
+        coverAlt: 'DIR 101 Foundation workshop',
+        events: [
+          {
+            id: 'dir-101-kozhikode',
+            slug: 'kozhikode',
+            title: 'DIR 101 – Foundation — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Oct 2026',
+            subtitle: 'Regulation, Engagement & Floortime® Practice',
+            coverImage: IMAGES.galleryWorkshop1,
+            coverAlt: 'DIR 101 Foundation Kozhikode workshop',
+            photoCount: 215,
+            basePhotos: DIR_GALLERY,
+            videos: DIR_VIDEOS.slice(0, 3),
+          },
+          {
+            id: 'dir-101-kochi',
+            slug: 'kochi',
+            title: 'DIR 101 – Foundation — Kochi',
+            location: 'Kochi',
+            date: 'Jan 2026',
+            subtitle: 'Sensory-Motor Profiles & Co-Regulation',
+            coverImage: IMAGES.optGalleryVenue,
+            coverAlt: 'DIR 101 Foundation Kochi workshop',
+            photoCount: 220,
+            basePhotos: DIR_GALLERY,
+            videos: DIR_VIDEOS.slice(1, 4),
+          },
+        ],
+      },
+      {
+        slug: 'dir-201-intermediate',
+        title: 'DIR 201 – Intermediate',
+        subtitle: 'Applied Clinical Coaching Cohorts',
+        description:
+          'Photographs from DIR 201 Intermediate cohorts across Kozhikode and Kochi.',
+        coverImage: IMAGES.galleryWorkshop2,
+        coverAlt: 'DIR 201 Intermediate workshop',
+        events: [
+          {
+            id: 'dir-201-kozhikode',
+            slug: 'kozhikode',
+            title: 'DIR 201 – Intermediate — Kozhikode',
+            location: 'Kozhikode',
+            date: 'Nov 2026',
+            subtitle: 'Applied Clinical Coaching & Case Reviews',
+            coverImage: IMAGES.galleryWorkshop2,
+            coverAlt: 'DIR 201 Intermediate Kozhikode workshop',
+            photoCount: 210,
+            basePhotos: DIR_GALLERY,
+            videos: DIR_VIDEOS.slice(0, 2),
+          },
+          {
+            id: 'dir-201-kochi',
+            slug: 'kochi',
+            title: 'DIR 201 – Intermediate — Kochi',
+            location: 'Kochi',
+            date: 'Dec 2026',
+            subtitle: 'Parent Coaching & Multidisciplinary Integration',
+            coverImage: IMAGES.optGalleryGroup,
+            coverAlt: 'DIR 201 Intermediate Kochi workshop',
+            photoCount: 205,
+            basePhotos: DIR_GALLERY,
+            videos: DIR_VIDEOS.slice(2, 4),
+          },
+        ],
+      },
+      {
+        slug: 'advanced',
+        title: 'Advanced DIR Training',
+        subtitle: 'Advanced Clinical Practice Cohorts',
+        description:
+          'Cohort galleries for Advanced DIR Training will be published here as sessions are conducted.',
+        coverImage: IMAGES.galleryWorkshop3,
+        coverAlt: 'Advanced DIR Training',
+        events: [],
+      },
+    ],
+  },
+};
+
+export interface TrainingCohortDetail {
+  id: string;
+  programme: ProgrammeSlug;
+  programmeLabel: string;
+  backHref: string;
+  badge: string;
+  title: string;
+  trainerName: string;
+  trainerRole: string;
+  trainerImage: string;
+  date: string;
+  venue: string;
+  mode: string;
+  fee: string;
+  description: string;
+  interestValue: string;
+  interestOptions: string[];
+  overview: string[];
+  modules: { title: string; detail: string }[];
+  whoShouldAttend: string[];
+  certification: string;
+}
+
+const COHORT_EXTRA_DETAILS: Record<
+  string,
+  Pick<
+    TrainingCohortDetail,
+    'overview' | 'modules' | 'whoShouldAttend' | 'certification'
+  >
+> = {
+  'opt-level-1': {
+    overview: [
+      'OPT Level 1: Assessment & Programme Plan introduces clinicians to Oral Placement Therapy (OPT) using a structured tactile-proprioceptive hierarchy.',
+      'Participants learn how to assess jaw, lip, and tongue stability and build individualised, measurable therapy plans for speech clarity and feeding readiness.',
+    ],
+    modules: [
+      {
+        title: 'Oral Placement Assessment',
+        detail:
+          'Systematic evaluation of jaw grading, lip closure, tongue dissociation, and oral-motor stability.',
+      },
+      {
+        title: 'Tactile-Proprioceptive Hierarchy',
+        detail:
+          'Sequencing TalkTools® instruments and sensory-motor cues to support speech sound production.',
+      },
+      {
+        title: 'Feeding & Speech Integration',
+        detail:
+          'Linking oral-motor stability to safe biting, chewing, swallowing readiness, and articulation goals.',
+      },
+      {
+        title: 'Home Programme & Documentation',
+        detail:
+          'Writing clear clinical goals and coaching caregivers for consistent daily carry-over.',
+      },
+    ],
+    whoShouldAttend: [
+      'Speech-Language Pathologists (SLPs)',
+      'Occupational & Feeding Therapists',
+      'Multidisciplinary Pediatric Rehabilitation Teams',
+      'Special Educators supporting oral-motor and communication goals',
+    ],
+    certification:
+      'Participants receive an official Certificate of Attendance upon completing the OPT Level 1 workshop.',
+  },
+  'opt-progression': {
+    overview: [
+      'The OPT Clinical Progression Workshop supports practitioners continuing beyond Level 1 into complex speech and feeding caseloads.',
+      'Focuses on advanced clinical reasoning, troubleshooting plateaus, and adapting hierarchies across diverse client profiles.',
+    ],
+    modules: [
+      {
+        title: 'Complex Caseload Reasoning',
+        detail:
+          'Refining assessment hypotheses for clients with apraxia, hypotonia, or sensory-motor differences.',
+      },
+      {
+        title: 'Advanced Tool Sequencing',
+        detail:
+          'Progressing and fading tactile prompts toward independent speech production.',
+      },
+      {
+        title: 'Multidisciplinary Case Reviews',
+        detail:
+          'Coordinating speech, feeding, and occupational therapy goals across clinical teams.',
+      },
+      {
+        title: 'Outcome Measurement',
+        detail:
+          'Tracking measurable clinical progress and updating long-term programme plans.',
+      },
+    ],
+    whoShouldAttend: [
+      'Clinicians who have completed OPT Level 1',
+      'Senior Speech-Language Pathologists',
+      'Pediatric Feeding & Occupational Therapy Leads',
+    ],
+    certification:
+      'Participants receive a Certificate of Attendance for the completed progression module.',
+  },
+  'pecs-level-1': {
+    overview: [
+      'Official PECS® Level 1 Foundation Training is delivered in partnership with Pyramid Educational Consultants and grounded in the Pyramid Approach to Education.',
+      'Across the workshop, participants learn the complete six-phase PECS® protocol, reinforcement principles, and error-correction strategies through live demonstrations and guided practice.',
+    ],
+    modules: [
+      {
+        title: 'Pyramid Approach & Reinforcement',
+        detail:
+          'Establishing functional communication environments and identifying powerful reinforcers.',
+      },
+      {
+        title: 'Phases I–III: Initiation & Discrimination',
+        detail:
+          'Teaching spontaneous picture exchange, distance/persistence, and symbol discrimination.',
+      },
+      {
+        title: 'Phases IV–VI: Sentence Structure & Commenting',
+        detail:
+          'Building "I want" sentence strips, answering questions, and spontaneous commenting.',
+      },
+      {
+        title: 'Error Correction & Implementation',
+        detail:
+          'Applying 4-step error correction and coordinating PECS® across home, school, and clinic.',
+      },
+    ],
+    whoShouldAttend: [
+      'Speech-Language Therapists',
+      'Special Educators & School Teams',
+      'Occupational & Behaviour Therapists',
+      'Child Development Professionals & Parents',
+    ],
+    certification:
+      'Participants receive a Certificate of Attendance upon completion; the PECS® Level 1 Certified Implementer credential is awarded separately upon passing the Level 1 knowledge examination.',
+  },
+  'pecs-level-2': {
+    overview: [
+      'PECS® Level 2 Advanced Training builds directly on Level 1 foundations to expand learners’ functional communication repertoire.',
+      'Clinicians and educators learn advanced prompting, attributes, commenting, and team-wide implementation strategies across complex classroom and clinic settings.',
+    ],
+    modules: [
+      {
+        title: 'Expanding Attributes & Vocabulary',
+        detail:
+          'Teaching size, colour, shape, and descriptive requests within functional routines.',
+      },
+      {
+        title: 'Advanced Commenting & Conversation',
+        detail:
+          'Moving beyond requesting into varied communicative functions and spontaneous comments.',
+      },
+      {
+        title: 'Troubleshooting & Protocol Fidelity',
+        detail:
+          'Addressing common implementation plateaus and maintaining clean prompting hierarchies.',
+      },
+      {
+        title: 'Team & School Integration',
+        detail:
+          'Supporting consistent PECS® use across teachers, therapists, and families.',
+      },
+    ],
+    whoShouldAttend: [
+      'Practitioners who have completed PECS® Level 1',
+      'Speech-Language Pathologists & Special Educators',
+      'Behaviour Analysts & Clinical Supervisors',
+    ],
+    certification:
+      'Participants receive an official Certificate of Attendance upon completing PECS® Level 2.',
+  },
+  'dir-level-1': {
+    overview: [
+      'DIRFloortime® Foundation & Clinical Application introduces the Developmental, Individual-differences, and Relationship-based (DIR®) framework.',
+      'Participants explore how sensory-motor profiles and attuned caregiver-clinician interactions support regulation, engagement, and purposeful communication.',
+    ],
+    modules: [
+      {
+        title: 'Functional Emotional Developmental Capacities',
+        detail:
+          'Understanding the developmental ladder from shared attention and regulation to symbolic play.',
+      },
+      {
+        title: 'Individual Sensory-Motor Profiles',
+        detail:
+          'Identifying auditory, visual-spatial, tactile, and motor-planning differences.',
+      },
+      {
+        title: 'Floortime® Interaction Principles',
+        detail:
+          'Following the child’s lead and opening/closing circles of communication.',
+      },
+      {
+        title: 'Family & Team Coaching',
+        detail:
+          'Embedding relationship-based strategies into everyday home and school routines.',
+      },
+    ],
+    whoShouldAttend: [
+      'Speech-Language Pathologists & Occupational Therapists',
+      'Special Educators & Psychologists',
+      'Developmental Pediatricians & Child Development Teams',
+    ],
+    certification:
+      'Participants receive a Certificate of Attendance upon completing the DIR® Foundation training.',
+  },
+  'dir-progression': {
+    overview: [
+      'The DIR® Developmental Capacities Workshop extends foundational DIRFloortime® knowledge into deeper case formulation and clinical mentoring.',
+      'Designed for clinicians supporting learners with complex regulation, sensory, and social-communication profiles.',
+    ],
+    modules: [
+      {
+        title: 'Case Formulation & Profiling',
+        detail:
+          'Synthesising developmental capacities and sensory-motor profiles into clear intervention plans.',
+      },
+      {
+        title: 'Co-Regulation & Affective Attunement',
+        detail:
+          'Using pacing, affect, and sensory supports to sustain shared engagement.',
+      },
+      {
+        title: 'Expanding Symbolic & Reflective Play',
+        detail:
+          'Supporting higher-level emotional ideas and problem-solving in clinical sessions.',
+      },
+      {
+        title: 'Multidisciplinary Collaboration',
+        detail:
+          'Aligning therapy goals across SLPs, OTs, educators, and families.',
+      },
+    ],
+    whoShouldAttend: [
+      'Clinicians who have completed DIR® 101 Foundation',
+      'Occupational Therapists, SLPs & Psychologists',
+      'Early Intervention & Multidisciplinary Leads',
+    ],
+    certification:
+      'Participants receive a Certificate of Attendance upon completing the intermediate workshop.',
+  },
+};
+
+export function getTrainingCohortDetail(
+  programme: ProgrammeSlug,
+  cohortId: string
+): TrainingCohortDetail | null {
+  const config =
+    programme === 'opt'
+      ? {
+          cohorts: OPT_COHORTS,
+          programmeLabel: 'OPT – Oral Placement Therapy',
+          backHref: '/opt',
+          interestOptions: ['OPT Level 1', 'Other OPT Levels', 'General Enquiry'],
+        }
+      : programme === 'pecs'
+        ? {
+            cohorts: PECS_COHORTS,
+            programmeLabel: 'PECS® Training',
+            backHref: '/pecs',
+            interestOptions: [
+              'PECS Level 1',
+              'Future PECS Training',
+              'General Enquiry',
+            ],
+          }
+        : {
+            cohorts: DIR_COHORTS,
+            programmeLabel: 'DIRFloortime® Training',
+            backHref: '/dir',
+            interestOptions: [
+              'DIR Foundation',
+              'Other DIR Levels',
+              'General Enquiry',
+            ],
+          };
+
+  const cohort = config.cohorts.find((c) => c.id === cohortId);
+  if (!cohort) return null;
+
+  const extras = COHORT_EXTRA_DETAILS[cohort.id];
+  if (!extras) return null;
+
+  return {
+    ...cohort,
+    programme,
+    programmeLabel: config.programmeLabel,
+    backHref: config.backHref,
+    interestOptions: config.interestOptions,
+    ...extras,
+  };
+}
