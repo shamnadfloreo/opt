@@ -136,26 +136,26 @@ export function TrainingsIndexPage() {
                   {/* First row */}
                   <div className="flex gap-4">
                     <Link href="/opt" className="ctaBtn flex-1 text-center">
-                    Explore OPT Trainings
-                  </Link>
+                      Explore OPT Trainings
+                    </Link>
 
                     <Link href="/pecs" className="ctaBtn flex-1 text-center">
-                    Explore PECS® Level 1
-                  </Link>
+                      Explore PECS® Level 1
+                    </Link>
                   </div>
 
                   {/* Second row */}
                   <div className="flex gap-4">
                     <Link href="/dir" className="ctaBtn flex-1 text-center">
-                    Explore DIR® Training
-                  </Link>
+                      Explore DIR® Training
+                    </Link>
 
                     <button
                       type="button"
                       onClick={() => setIsRegisterModalOpen(true)}
                       className="ctaBtn flex-1 text-center !bg-[#f5e29e] !text-[#000000]"
                     >
-                    Register Now
+                      Register Now
                     </button>
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export function TrainingsIndexPage() {
                     >
                       Pay Now
                     </button> */}
-                    <Link href="/opt" className="ctaBtn whitespace-nowrap shrink-0">
+                    <Link href={`/trainings/opt/${cohort.id}`} className="ctaBtn whitespace-nowrap shrink-0">
                       Details
                     </Link>
                   </footer>
@@ -567,7 +567,7 @@ export function TrainingsIndexPage() {
                   >
                     Pay Now
                   </button> */}
-                  <Link href="/pecs" className="ctaBtn whitespace-nowrap shrink-0">
+                  <Link href="/trainings/pecs/pecs-level-1" className="ctaBtn whitespace-nowrap shrink-0">
                     Details
                   </Link>
                 </footer>
@@ -637,7 +637,7 @@ export function TrainingsIndexPage() {
                   >
                     Register Now
                   </button>
-                  <Link href="/dir" className="ctaBtn whitespace-nowrap shrink-0">
+                  <Link href={`/trainings/dir/${DIR_COHORTS[0].id}`} className="ctaBtn whitespace-nowrap shrink-0">
                     Details
                   </Link>
                 </footer>
@@ -854,35 +854,56 @@ export function TrainingsIndexPage() {
                 </h2>
               </div>
             </div>
+            
 
-            <HorizontalCarousel
-              leftLabel="Scroll previous trainings left"
-              rightLabel="Scroll previous trainings right"
-              paused={Boolean(activeVideo) || lightboxIndex !== null}
-            >
-              {COMBINED_GALLERY.map((item, idx) => (
-                <button
-                  key={`${item.title}-${idx}`}
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[10px] bg-[#B2EAD3] text-left focus-visible:outline-2 focus-visible:outline-prime-gray sm:w-[320px] lg:w-[calc((100%-48px)/3)]"
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {[
+                {
+                  title: 'OPT Training Gallery',
+                  subtitle: 'OPT Level 1 & Level 2 Cohorts',
+                  image: OPT_GALLERY[0].src,
+                  alt: OPT_GALLERY[0].alt,
+                  href: '/opt#gallery',
+                },
+                {
+                  title: 'PECS® Training Gallery',
+                  subtitle: 'PECS® Level 1 & Level 2 Cohorts',
+                  image: PECS_GALLERY[1].src,
+                  alt: PECS_GALLERY[0].alt,
+                  href: '/pecs#gallery',
+                },
+                {
+                  title: 'DIR® Training Gallery',
+                  subtitle: 'DIR® 101 & 201 Cohorts',
+                  image: DIR_GALLERY[3].src,
+                  alt: DIR_GALLERY[0].alt,
+                  href: '/dir#gallery',
+                },
+              ].map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-[#B2EAD3] text-left transition-shadow duration-150 hover:shadow-md focus-visible:outline-2 focus-visible:outline-prime-gray"
                 >
                   <ResilientImage
-                    src={item.src}
-                    alt={item.alt}
+                    src={card.image}
+                    alt={card.alt}
                     containerClassName="aspect-square w-full shrink-0 overflow-hidden"
                     className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 33vw"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="flex flex-1 flex-col p-4">
-                    <p className="text-[18px] font-semibold">{item.title}</p>
-                    <p className="text-[18px] text-light-on-surface-variant">
-                      {item.subtitle}
-                    </p>
+                  <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                    <div>
+                      <p className="text-[20px] font-bold">{card.title}</p>
+                      <p className="mt-1 text-[18px] text-light-on-surface-variant">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                    <span className="ctaBtn w-fit">Explore Gallery</span>
                   </div>
-                </button>
+                </Link>
               ))}
-            </HorizontalCarousel>
+            </div>
           </div>
         </section>
 
